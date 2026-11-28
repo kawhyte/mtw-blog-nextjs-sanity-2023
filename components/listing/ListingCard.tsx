@@ -1,5 +1,6 @@
 import SanityImage from 'components/SanityImage'
 import type { ListingItem } from 'lib/reviewListing'
+import { RefreshCw } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { getRankBadgeStyle } from 'utils/arena/rankBadgeStyles'
@@ -92,6 +93,14 @@ export default function ListingCard({
               Whytes’ favourite
             </span>
           ))}
+        {!!item.revisitCount && (
+          <span className="absolute bottom-2.5 left-2.5 flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-foreground shadow">
+            <RefreshCw className="h-3 w-3" aria-hidden="true" />
+            {item.revisitCount === 1
+              ? 'Revisited'
+              : `${item.revisitCount + 1} visits`}
+          </span>
+        )}
       </div>
       <div className="flex flex-col gap-0.5">
         <span

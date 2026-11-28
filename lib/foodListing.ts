@@ -54,5 +54,6 @@ export function buildFoodListing(rows: RawFoodListingRow[]): ListingItem[] {
       date: row.date ?? null,
       coverImage: row.coverImage ?? null,
       rating: foodRowRating(row),
+      revisitCount: row.revisits?.length ?? 0,
     }))
 }

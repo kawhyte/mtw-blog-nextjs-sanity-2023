@@ -1,8 +1,10 @@
 import { PortableText } from '@portabletext/react'
 import { format, parseISO } from 'date-fns'
-import { CalendarCheck, History, TrendingDown, TrendingUp } from 'lucide-react'
+import { ArrowRight, CalendarCheck, History } from 'lucide-react'
 
 import { Separator } from '@/components/ui/separator'
+
+import DeltaPill from './review/DeltaPill'
 
 interface TimelineDelta {
   label: string
@@ -48,35 +50,25 @@ const portableTextComponents = {
   },
 }
 
+// Scores are stored 0 to 10; the site shows them 0 to 5 everywhere else
 function DeltaRow({ delta }: { delta: TimelineDelta }) {
-  const isPositive = delta.diff > 0
-  const isNegative = delta.diff < 0
-
+  const before = delta.before / 2
+  const after = delta.after / 2
   return (
     <div className="flex items-center gap-3 text-sm">
       <span className="w-32 truncate font-medium text-foreground">
         {delta.label}
       </span>
-      <span className="text-muted-foreground">
-        {delta.before} → {delta.after}
+      <span className="flex items-center gap-1.5 tabular-nums text-muted-foreground">
+        <span className="sr-only">was </span>
+        {before.toFixed(1)}
+        <ArrowRight className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
+        <span className="sr-only">now </span>
+        <span className="font-semibold text-foreground">
+          {after.toFixed(1)}
+        </span>
       </span>
-      <span
-        className={`flex items-center gap-0.5 font-semibold ${
-          isPositive
-            ? 'text-success'
-            : isNegative
-              ? 'text-destructive'
-              : 'text-muted-foreground'
-        }`}
-      >
-        {isPositive ? (
-          <TrendingUp className="h-3.5 w-3.5" />
-        ) : (
-          <TrendingDown className="h-3.5 w-3.5" />
-        )}
-        {isPositive ? '+' : ''}
-        {delta.diff}
-      </span>
+      {delta.diff !== 0 && <DeltaPill diff={delta.diff / 2} />}
     </div>
   )
 }
@@ -115,7 +107,11 @@ export default function RevisitTimeline({
   if (!entries.length) return null
 
   return (
-    <section aria-label="Visit History" className="space-y-6">
+    <section
+      id="visit-history"
+      aria-label="Visit History"
+      className="scroll-mt-24 space-y-6"
+    >
       <div className="flex items-center gap-2">
         <History className="h-5 w-5 text-muted-foreground" />
         <h2 className="text-title font-bold tracking-tight">Visit History</h2>

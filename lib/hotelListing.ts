@@ -46,5 +46,6 @@ export function buildHotelListing(rows: RawHotelListingRow[]): ListingItem[] {
       date: row.date ?? null,
       coverImage: row.coverImage ?? null,
       rating: hotelRowRating(row),
+      revisitCount: row.revisits?.length ?? 0,
     }))
 }

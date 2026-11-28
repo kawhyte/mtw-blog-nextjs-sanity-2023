@@ -15,6 +15,8 @@ export interface ListingItem {
   date: string | null
   coverImage: { asset?: { _ref?: string }; hotspot?: any; crop?: any } | null
   rating: { value: number; display: string; text: string } | null
+  /** How many revisits are logged (0 or missing = one visit only) */
+  revisitCount?: number
 }
 
 export type ListingRating = ListingItem['rating']

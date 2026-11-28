@@ -14,6 +14,7 @@ import * as demo from 'lib/demo.data'
 import { withInternetRating } from 'lib/mbpsToRating'
 import { computeTimelineEntries, getEffectiveRating } from 'lib/mergeRatings'
 import { HOTEL_WEIGHTS } from 'lib/ratingWeights'
+import { revisitSummary } from 'lib/revisitSummary'
 import type { HotelReview, Settings } from 'lib/sanity.queries'
 import {
   Bath,
@@ -303,6 +304,11 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
                     </>
                   ) : undefined
                 }
+                revisit={revisitSummary(
+                  hotelReview.revisits,
+                  originalRatingResult?.displayRating,
+                  overall?.displayRating,
+                )}
                 arenasInCity={arenasInCity}
                 cityGuideHref={
                   arenasInCity[0]?.location
@@ -338,6 +344,8 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
                   title="Ratings at a glance"
                   reviewType="hotel"
                   variant="glance"
+                  firstVisitRatings={baseRatingWithInternet}
+                  firstVisitLabel="First stay"
                 />
               )}
 
