@@ -5,7 +5,7 @@ import { useId, useState } from 'react'
 
 import { Separator } from '@/components/ui/separator'
 
-import DeltaPill from './review/DeltaPill'
+import DeltaPill, { roundScore } from './review/DeltaPill'
 
 interface TimelineDelta {
   label: string
@@ -53,8 +53,9 @@ const portableTextComponents = {
 
 // Scores are stored 0 to 10; the site shows them 0 to 5 everywhere else
 function DeltaRow({ delta }: { delta: TimelineDelta }) {
-  const before = delta.before / 2
-  const after = delta.after / 2
+  const before = roundScore(delta.before / 2)
+  const after = roundScore(delta.after / 2)
+  const diff = roundScore(after - before)
   return (
     <div className="flex items-center gap-3 text-sm">
       <span className="w-32 truncate font-medium text-foreground">
@@ -69,7 +70,7 @@ function DeltaRow({ delta }: { delta: TimelineDelta }) {
           {after.toFixed(1)}
         </span>
       </span>
-      {delta.diff !== 0 && <DeltaPill diff={delta.diff / 2} />}
+      <DeltaPill diff={diff} />
     </div>
   )
 }
@@ -105,6 +106,10 @@ function RevisitEntry({
   entry: TimelineEntry
   latest?: boolean
 }) {
+  // Skip changes too small to show on the 0 to 5 scale (8 to 7.9 is 4.0 both ways)
+  const visibleDeltas = entry.deltas.filter(
+    (d) => roundScore(d.before / 2) !== roundScore(d.after / 2),
+  )
   return (
     <li className="relative flex gap-4">
       {/* Dot */}
@@ -130,7 +135,7 @@ function RevisitEntry({
 
         {/* Notes */}
         {entry.notes && entry.notes.length > 0 && (
-          <div className="prose-sm max-w-none">
+          <div className="prose-sm max-w-none space-y-3">
             <PortableText
               value={entry.notes}
               components={portableTextComponents}
@@ -139,9 +144,9 @@ function RevisitEntry({
         )}
 
         {/* Deltas */}
-        {entry.deltas.length > 0 && (
+        {visibleDeltas.length > 0 && (
           <div className="mt-2 space-y-1.5 rounded-md border border-border bg-muted/30 px-3 py-2">
-            {entry.deltas.map((delta, j) => (
+            {visibleDeltas.map((delta, j) => (
               <DeltaRow key={j} delta={delta} />
             ))}
           </div>

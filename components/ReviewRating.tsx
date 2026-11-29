@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import { ReactElement, useState } from 'react'
 
 import ProgressRating from './ProgressRating'
-import DeltaPill from './review/DeltaPill'
+import DeltaPill, { roundScore } from './review/DeltaPill'
 
 // Maps a text rating label to design-system Tailwind classes.
 // Three semantic bands: success (green) / warning (orange) / destructive (red).
@@ -119,10 +119,10 @@ function RatingsGlance({
     for (const [key, now] of ratingRows(ratings)) {
       const before = firstVisitRatings[key]
       if (typeof before !== 'number' || typeof now !== 'number') continue
-      if (before === now) continue
+      if (roundScore(before / 2) === roundScore(now / 2)) continue
       if (OPTIONAL_AMENITIES.includes(key) && (before === 0 || now === 0))
         continue
-      changes.set(key, before / 2)
+      changes.set(key, roundScore(before / 2))
     }
   }
   const hasChanges = changes.size > 0
@@ -182,7 +182,7 @@ function RatingsGlance({
       )}
       <div className="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
         {ratingRows(shown).map(([name, value]) => {
-          const score = (value ?? 0) / 2
+          const score = roundScore((value ?? 0) / 2)
           const unavailable =
             value === 0 && OPTIONAL_AMENITIES.includes(name)
           const was = markChanges ? changes.get(name) : undefined

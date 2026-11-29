@@ -1,5 +1,8 @@
 import { ArrowDown, ArrowUp } from 'lucide-react'
 
+/** Round a 0 to 5 score to one decimal, so shown numbers and pills agree */
+export const roundScore = (n: number) => Math.round(n * 10) / 10
+
 interface DeltaPillProps {
   /** Change on the 0 to 5 display scale, e.g. -1 or 0.5 */
   diff: number
