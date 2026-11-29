@@ -507,7 +507,11 @@ export const independentHotelReviewFields = groq`
       ...,
       caption,
       category,
-      asset->{ _id, metadata { lqip, dimensions { width, height } } }
+      asset->{ _id, metadata { lqip, dimensions { width, height } } },
+      compareWith {
+        ...,
+        asset->{ _id, metadata { lqip, dimensions { width, height } } }
+      }
     },
     ratingUpdates
   },
@@ -598,7 +602,11 @@ export const independentFoodReviewFields = groq`
       ...,
       caption,
       category,
-      asset->{ _id, metadata { lqip, dimensions { width, height } } }
+      asset->{ _id, metadata { lqip, dimensions { width, height } } },
+      compareWith {
+        ...,
+        asset->{ _id, metadata { lqip, dimensions { width, height } } }
+      }
     },
     foodRatingUpdates,
     takeoutRatingUpdates

@@ -15,6 +15,8 @@ export interface GalleryImage {
   alt?: string
   caption?: string
   category?: string
+  /** Revisit photos only: the earlier photo of the same spot */
+  compareWith?: GalleryImage
   asset?: {
     _ref: string
     _type: 'reference'
@@ -73,7 +75,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   other: 'Additional Photos',
 }
 
-function getCategoryLabel(value: string): string {
+export function getCategoryLabel(value: string): string {
   return CATEGORY_LABELS[value] ?? value
 }
 

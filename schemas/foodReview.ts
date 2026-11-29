@@ -10,10 +10,10 @@ import { VerdictHeadlineGeneratorInput } from '../plugins/VerdictHeadlineGenerat
 import {
   archivedField,
   galleryField,
-  galleryImageItem,
   heroPhotosField,
   negativesField,
   positivesField,
+  revisitPhotoItem,
   verdictField,
 } from './sharedReviewFields'
 
@@ -482,7 +482,7 @@ export default defineType({
               description:
                 'New photos taken on this revisit. They show in the revisit section and in "Show all photos" tagged with this visit\'s month, kept apart from the original photos.',
               type: 'array',
-              of: [galleryImageItem(...GALLERY_ARGS)],
+              of: [revisitPhotoItem(...GALLERY_ARGS)],
             }),
             defineField({
               // Keys must match the `foodRating` object's field names exactly.
