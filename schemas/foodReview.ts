@@ -440,10 +440,20 @@ export default defineType({
               validation: (rule) => rule.required(),
             }),
             defineField({
+              name: 'summary',
+              title: 'Summary',
+              description:
+                'One or two sentences shown in Visit History near the top of the page, e.g. "Back for 4 nights in Nov 2026. The 6th floor fixed the noise, but amenities slipped." The full story goes in What Changed? below.',
+              type: 'text',
+              rows: 2,
+              validation: (rule) =>
+                rule.max(200).warning('Keep it to one or two short sentences'),
+            }),
+            defineField({
               name: 'notes',
               title: 'What Changed?',
               description:
-                'Describe what improved or declined since the original visit.',
+                'The full revisit story. With a Summary filled in, this shows in its own section lower on the page.',
               type: 'array',
               of: [{ type: 'block' }],
               validation: (rule) => rule.required(),

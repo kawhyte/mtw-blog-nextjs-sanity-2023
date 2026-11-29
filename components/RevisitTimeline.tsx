@@ -1,6 +1,13 @@
 import { PortableText } from '@portabletext/react'
 import { format, parseISO } from 'date-fns'
-import { ArrowRight, CalendarCheck, ChevronDown, History } from 'lucide-react'
+import { revisitAnchor } from 'lib/revisitSummary'
+import {
+  ArrowDown,
+  ArrowRight,
+  CalendarCheck,
+  ChevronDown,
+  History,
+} from 'lucide-react'
 import { useId, useState } from 'react'
 
 import DeltaPill, { roundScore } from './review/DeltaPill'
@@ -14,6 +21,7 @@ interface TimelineDelta {
 
 interface TimelineEntry {
   visitDate: string
+  summary?: string
   notes?: any[]
   displayRating: string
   textRating: string
@@ -50,25 +58,25 @@ const portableTextComponents = {
 }
 
 // Scores are stored 0 to 10; the site shows them 0 to 5 everywhere else
-function DeltaRow({ delta }: { delta: TimelineDelta }) {
+function DeltaCell({ delta }: { delta: TimelineDelta }) {
   const before = roundScore(delta.before / 2)
   const after = roundScore(delta.after / 2)
   const diff = roundScore(after - before)
   return (
-    <div className="flex items-center gap-3 text-sm">
-      <span className="w-[120px] shrink-0 truncate font-semibold text-foreground">
+    <div className="min-w-0">
+      <div className="truncate text-xs font-semibold text-muted-foreground">
         {delta.label}
-      </span>
-      <span className="flex items-center gap-1.5 tabular-nums text-muted-foreground">
+      </div>
+      <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[15px] tabular-nums text-muted-foreground">
         <span className="sr-only">was </span>
         {before.toFixed(1)}
         <ArrowRight className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
         <span className="sr-only">now </span>
-        <span className="font-bold text-foreground">
+        <span className="font-extrabold text-foreground">
           {after.toFixed(1)}
         </span>
-      </span>
-      <DeltaPill diff={diff} />
+        <DeltaPill diff={diff} />
+      </div>
     </div>
   )
 }
@@ -129,21 +137,26 @@ function RevisitEntry({
           </span>
         </div>
 
-        {/* Notes */}
-        {entry.notes && entry.notes.length > 0 && (
+        {/* A short summary when there is one; the full story lives lower
+            on the page. Older revisits without a summary show their notes. */}
+        {entry.summary ? (
+          <p className="text-[15px] leading-relaxed text-foreground">
+            {entry.summary}
+          </p>
+        ) : entry.notes && entry.notes.length > 0 ? (
           <div className="prose-sm max-w-none space-y-3">
             <PortableText
               value={entry.notes}
               components={portableTextComponents}
             />
           </div>
-        )}
+        ) : null}
 
-        {/* Deltas */}
+        {/* Changed scores, a few per row */}
         {visibleDeltas.length > 0 && (
-          <div className="space-y-1.5 rounded-[10px] border border-stone-200 bg-stone-50 px-3 py-2.5">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-3.5 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3.5 min-[360px]:grid-cols-2 sm:grid-cols-3">
             {visibleDeltas.map((delta, j) => (
-              <DeltaRow key={j} delta={delta} />
+              <DeltaCell key={j} delta={delta} />
             ))}
           </div>
         )}
@@ -154,6 +167,18 @@ function RevisitEntry({
           textRating={entry.textRating}
           color={entry.color}
         />
+
+        {entry.summary && entry.notes && entry.notes.length > 0 && (
+          <a
+            href={`#${revisitAnchor(entry.visitDate)}`}
+            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-primary hover:underline"
+          >
+            Read the full revisit
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10">
+              <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
+          </a>
+        )}
       </div>
     </li>
   )

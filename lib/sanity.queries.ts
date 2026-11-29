@@ -498,6 +498,7 @@ export const independentHotelReviewFields = groq`
   "revisitCount": count(revisits),
   revisits[] {
     visitDate,
+    summary,
     notes,
     ratingUpdates
   },
@@ -580,6 +581,7 @@ export const independentFoodReviewFields = groq`
   "revisitCount": count(revisits),
   revisits[] {
     visitDate,
+    summary,
     notes,
     foodRatingUpdates,
     takeoutRatingUpdates
@@ -694,6 +696,7 @@ export interface HotelReview {
   revisitCount?: number
   revisits?: Array<{
     visitDate: string
+    summary?: string
     notes?: any[]
     ratingUpdates?: Partial<{
       Location: number
@@ -745,6 +748,7 @@ export interface FoodReview {
   revisitCount?: number
   revisits?: Array<{
     visitDate: string
+    summary?: string
     notes?: any[]
     foodRatingUpdates?: Partial<{
       Flavor_and_Taste: number
