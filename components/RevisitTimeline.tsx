@@ -3,7 +3,6 @@ import { format, parseISO } from 'date-fns'
 import { revisitAnchor } from 'lib/revisitSummary'
 import {
   ArrowDown,
-  ArrowRight,
   CalendarCheck,
   ChevronDown,
   History,
@@ -68,10 +67,9 @@ function DeltaCell({ delta }: { delta: TimelineDelta }) {
         {delta.label}
       </div>
       <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[15px] tabular-nums text-muted-foreground">
-        <span className="sr-only">was </span>
-        {before.toFixed(1)}
-        <ArrowRight className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
-        <span className="sr-only">now </span>
+        {/* New score and the change; the old score is easy to work out,
+            so only screen readers hear it */}
+        <span className="sr-only">was {before.toFixed(1)}, now </span>
         <span className="font-extrabold text-foreground">
           {after.toFixed(1)}
         </span>
