@@ -21,16 +21,20 @@ export const TAKEOUT_WEIGHTS = {
   accuracy: 0.05, // 5% - Order correctness
 }
 
+// Reranked Nov 2026 (preview sheet "MTW Hotel Weights: now vs new"). Every
+// category is at least 3% so a great or poor gym, pool or Wi-Fi shows in the
+// score. Tier (Economy, Mid-Scale, Luxury) changes what earns a high score,
+// not these weights.
 export const HOTEL_WEIGHTS = {
-  Location: 0.25, // 25% - Very important
-  Bed_Comfort: 0.25, // 25% - Very important
-  Service: 0.15, // 15%
-  Value: 0.15, // 15%
-  Room_Cleanliness: 0.1, // 10%
-  Room_Amenities: 0.05, // 5%
-  Internet_Speed: 0.03, // 3%
-  Gym: 0.01, // 1%
-  Pool: 0.01, // 1%
+  Location: 0.2, // 20%
+  Bed_Comfort: 0.18, // 18%
+  Service: 0.14, // 14%
+  Room_Cleanliness: 0.13, // 13%
+  Value: 0.12, // 12% - did it live up to the price and the brand's promise
+  Room_Amenities: 0.08, // 8%
+  Internet_Speed: 0.07, // 7%
+  Gym: 0.05, // 5%
+  Pool: 0.03, // 3%
 }
 
 // Sports_Fan is shown as its own badge and is left out of the overall score
