@@ -200,17 +200,12 @@ function RatingsGlance({
                 ) : changed ? (
                   <span className="flex shrink-0 items-center gap-2 tabular-nums">
                     <DeltaPill diff={score - was} />
-                    <span className="font-medium text-muted-foreground">
-                      <span className="sr-only">was </span>
-                      {was.toFixed(1)}
-                    </span>
-                    <ArrowRight
-                      className="h-3 w-3 text-muted-foreground"
-                      strokeWidth={2.5}
-                      aria-hidden="true"
-                    />
+                    {/* New score only; the old one is easy to work out,
+                        so only screen readers hear it */}
                     <span>
-                      <span className="sr-only">now </span>
+                      <span className="sr-only">
+                        was {was.toFixed(1)}, now{' '}
+                      </span>
                       {score.toFixed(1)}
                     </span>
                   </span>
