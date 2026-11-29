@@ -9,6 +9,8 @@ import DeltaPill from './DeltaPill'
 interface StoryEntry {
   visitDate: string
   summary?: string
+  headline?: string
+  highlights?: string[]
   notes?: any[]
   displayRating: string
 }
@@ -66,11 +68,22 @@ export default function RevisitStories({
             </div>
             <h2
               id={`${revisitAnchor(entry.visitDate)}-title`}
-              className="font-epilogue text-2xl font-extrabold leading-tight tracking-tight text-foreground"
+              className="mt-1 font-epilogue text-2xl font-extrabold sm:text-[26px] leading-tight tracking-tight text-foreground"
             >
               Our {format(parseISO(entry.visitDate), 'MMM yyyy')} revisit
+              {entry.headline ? `: ${entry.headline}` : ''}
             </h2>
-            <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-muted py-1 pl-3 pr-1.5 text-sm font-semibold tabular-nums text-foreground">
+            {/* Quick facts first, then the overall score change */}
+            <ul className="mt-3 flex flex-wrap items-center gap-2">
+              {(entry.highlights ?? []).filter(Boolean).map((fact) => (
+                <li
+                  key={fact}
+                  className="inline-flex min-h-[32px] items-center rounded-full bg-muted px-3 text-sm font-semibold text-foreground"
+                >
+                  {fact}
+                </li>
+              ))}
+              <li className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full bg-muted py-1 pl-3 pr-1.5 text-sm font-semibold tabular-nums text-foreground">
               <span className="sr-only">Overall score went from </span>
               {before}
               <ArrowRight className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
@@ -78,7 +91,8 @@ export default function RevisitStories({
               {entry.displayRating}
               <span className="text-muted-foreground"> / 5</span>
               {diff !== 0 && <DeltaPill diff={diff} />}
-            </div>
+              </li>
+            </ul>
             <div className="mt-4">
               <PostBody content={entry.notes} flush />
             </div>

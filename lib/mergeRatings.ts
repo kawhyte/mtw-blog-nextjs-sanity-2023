@@ -59,6 +59,8 @@ export interface TimelineDelta {
 export interface TimelineEntry {
   visitDate: string
   summary?: string
+  headline?: string
+  highlights?: string[]
   notes?: any[]
   deltas: TimelineDelta[]
   accumulatedState: Record<string, number | undefined>
@@ -74,6 +76,8 @@ export function computeTimelineEntries(
   revisits: Array<{
     visitDate: string
     summary?: string
+    headline?: string
+    highlights?: string[]
     notes?: any[]
     ratingUpdates?: Record<string, number | undefined>
   }>,
@@ -112,6 +116,8 @@ export function computeTimelineEntries(
     entries.push({
       visitDate: revisit.visitDate,
       summary: revisit.summary,
+      headline: revisit.headline,
+      highlights: revisit.highlights,
       notes: revisit.notes,
       deltas,
       accumulatedState: { ...currentState },

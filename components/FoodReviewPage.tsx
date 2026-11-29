@@ -118,6 +118,8 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
   const revisitsForMerge = (foodReview.revisits ?? []).map((r) => ({
     visitDate: r.visitDate,
     summary: r.summary,
+    headline: r.headline,
+    highlights: r.highlights,
     notes: r.notes,
     ratingUpdates: (isTakeout
       ? r.takeoutRatingUpdates
@@ -154,6 +156,8 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
           return {
             visitDate: entry.visitDate,
             summary: entry.summary,
+            headline: entry.headline,
+            highlights: entry.highlights,
             notes: entry.notes,
             deltas: entry.deltas,
             displayRating: result.displayRating,

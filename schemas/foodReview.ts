@@ -450,6 +450,23 @@ export default defineType({
                 rule.max(200).warning('Keep it to one or two short sentences'),
             }),
             defineField({
+              name: 'headline',
+              title: 'Headline (optional)',
+              description:
+                'Added after the date in the full revisit section, e.g. "5.5 years later" shows as "Our Nov 2026 revisit: 5.5 years later".',
+              type: 'string',
+              validation: (rule) => rule.max(60),
+            }),
+            defineField({
+              name: 'highlights',
+              title: 'Quick facts (optional)',
+              description:
+                'Up to 3 short chips under the headline, e.g. "4 nights · Nov 26 to 30", "Room 0602, 6th floor", "$146 a night".',
+              type: 'array',
+              of: [{ type: 'string', validation: (rule) => rule.max(40) }],
+              validation: (rule) => rule.max(3),
+            }),
+            defineField({
               name: 'notes',
               title: 'What Changed?',
               description:

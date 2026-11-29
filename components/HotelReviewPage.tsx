@@ -151,6 +151,8 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
           (hotelReview.revisits ?? []).map((r) => ({
             visitDate: r.visitDate,
             summary: r.summary,
+            headline: r.headline,
+            highlights: r.highlights,
             notes: r.notes,
             ratingUpdates: r.ratingUpdates as Record<
               string,
@@ -166,6 +168,8 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
           return {
             visitDate: entry.visitDate,
             summary: entry.summary,
+            headline: entry.headline,
+            highlights: entry.highlights,
             notes: entry.notes,
             deltas: entry.deltas,
             displayRating: result.displayRating,
