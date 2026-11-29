@@ -1,8 +1,10 @@
 import { format, parseISO } from 'date-fns'
 import { revisitAnchor } from 'lib/revisitSummary'
-import { ArrowRight, ArrowUp } from 'lucide-react'
+import { revisitPhotoKey } from 'lib/visitPhotoGroups'
+import { ArrowRight, ArrowUp, Images } from 'lucide-react'
 
 import PostBody from '@/components/PostBody'
+import SanityImage from '@/components/SanityImage'
 
 import DeltaPill from './DeltaPill'
 
@@ -12,6 +14,7 @@ interface StoryEntry {
   headline?: string
   highlights?: string[]
   notes?: any[]
+  photos?: any[]
   displayRating: string
 }
 
@@ -19,6 +22,98 @@ interface RevisitStoriesProps {
   /** Revisits newest first, as the timeline gets them */
   entries: StoryEntry[]
   originalDisplayRating: string
+  /** Opens "Show all photos" on one visit's photos */
+  onOpenPhotos?: (visitKey: string) => void
+}
+
+/** Split the write-up after its first section, so photos sit near the top */
+function splitNotes(notes: any[]): [any[], any[]] {
+  const isHeading = (b: any) =>
+    b?._type === 'block' && ['h2', 'h3', 'h4'].includes(b.style)
+  const firstHeading = notes.findIndex(isHeading)
+  const next = notes.findIndex((b, i) => i > firstHeading && isHeading(b))
+  if (next > 0) return [notes.slice(0, next), notes.slice(next)]
+  return [notes.slice(0, 1), notes.slice(1)]
+}
+
+function VisitPhotos({
+  photos,
+  month,
+  onOpen,
+}: {
+  photos: any[]
+  month: string
+  onOpen?: () => void
+}) {
+  const shown = photos.slice(0, 3)
+  const tile = (photo: any, i: number, className: string, sizes: string) => (
+    <button
+      key={photo._key || i}
+      type="button"
+      onClick={onOpen}
+      aria-label={`Open ${month} photos${photo.alt ? `: ${photo.alt}` : ''}`}
+      className={`group relative overflow-hidden rounded-xl bg-muted ${className}`}
+    >
+      <SanityImage
+        image={photo}
+        width={900}
+        sizes={sizes}
+        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+        alt=""
+        loading="lazy"
+      />
+    </button>
+  )
+  return (
+    <div className="my-6">
+      <div className="mb-3 flex items-baseline justify-between gap-3">
+        <h3 className="text-base font-extrabold text-foreground">
+          Photos from this visit
+        </h3>
+        <span className="text-sm font-medium text-muted-foreground">
+          {photos.length} {photos.length === 1 ? 'photo' : 'photos'}
+        </span>
+      </div>
+      {/* Phones: swipe through. Larger screens: one big photo, two small */}
+      <div className="-mx-5 flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 pb-1 scrollbar-hide sm:hidden">
+        {photos.map((p, i) =>
+          tile(p, i, 'h-44 w-60 shrink-0 snap-start', '240px'),
+        )}
+      </div>
+      <div
+        className={`hidden gap-2 sm:grid ${
+          shown.length === 1
+            ? 'grid-cols-1'
+            : shown.length === 2
+              ? 'grid-cols-2'
+              : 'grid-cols-[2fr_1fr] grid-rows-2'
+        }`}
+      >
+        {shown.map((p, i) =>
+          tile(
+            p,
+            i,
+            shown.length === 3 && i === 0
+              ? 'row-span-2 h-[296px]'
+              : shown.length === 3
+                ? 'h-[144px]'
+                : 'h-64',
+            i === 0 ? '(max-width: 1024px) 66vw, 560px' : '280px',
+          ),
+        )}
+      </div>
+      {onOpen && (
+        <button
+          type="button"
+          onClick={onOpen}
+          className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-muted px-4 text-sm font-bold text-foreground transition-colors hover:bg-border"
+        >
+          <Images className="h-4 w-4" aria-hidden="true" />
+          See all {photos.length} {month} photos
+        </button>
+      )}
+    </div>
+  )
 }
 
 /**
@@ -29,6 +124,7 @@ interface RevisitStoriesProps {
 export default function RevisitStories({
   entries,
   originalDisplayRating,
+  onOpenPhotos,
 }: RevisitStoriesProps) {
   const stories = entries
     .map((entry, i) => ({
@@ -93,9 +189,27 @@ export default function RevisitStories({
               {diff !== 0 && <DeltaPill diff={diff} />}
               </li>
             </ul>
-            <div className="mt-4">
-              <PostBody content={entry.notes} flush />
-            </div>
+            {(() => {
+              const photos = (entry.photos ?? []).filter((p) => p?.asset)
+              const month = format(parseISO(entry.visitDate), 'MMM yyyy')
+              const open = onOpenPhotos
+                ? () => onOpenPhotos(revisitPhotoKey(entry.visitDate))
+                : undefined
+              if (!photos.length)
+                return (
+                  <div className="mt-4">
+                    <PostBody content={entry.notes} flush />
+                  </div>
+                )
+              const [first, rest] = splitNotes(entry.notes ?? [])
+              return (
+                <div className="mt-4">
+                  <PostBody content={first} flush />
+                  <VisitPhotos photos={photos} month={month} onOpen={open} />
+                  {rest.length > 0 && <PostBody content={rest} flush />}
+                </div>
+              )
+            })()}
           </section>
         )
       })}
