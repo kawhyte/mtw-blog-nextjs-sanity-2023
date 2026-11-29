@@ -19,6 +19,7 @@ import { FOOD_WEIGHTS, TAKEOUT_WEIGHTS } from 'lib/ratingWeights'
 import { revisitSummary } from 'lib/revisitSummary'
 import { urlForImage } from 'lib/sanity.image'
 import type { FoodReview, Settings } from 'lib/sanity.queries'
+import { buildVisitPhotoGroups } from 'lib/visitPhotoGroups'
 import {
   CheckCircle,
   ChevronRight,
@@ -33,6 +34,7 @@ import {
   Utensils,
 } from 'lucide-react'
 import Link from 'next/link'
+import { useState } from 'react'
 import { locationToSlug } from 'utils/locationSlug'
 
 import BreadcrumbStructuredData from './BreadcrumbStructuredData'
@@ -106,6 +108,23 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
       ...(foodReview.gallery || []),
     ])
 
+  // Revisit photos stay apart from the original ones in "Show all photos"
+  const visitPhotoGroups = buildVisitPhotoGroups(
+    foodReview.date,
+    galleryImages,
+    foodReview.revisits,
+    'first visit',
+  )
+  const [galleryVisit, setGalleryVisit] = useState('all')
+  const openAllPhotos = () => {
+    setGalleryVisit('all')
+    openModal()
+  }
+  const openVisitPhotos = (key: string) => {
+    setGalleryVisit(key)
+    openModal()
+  }
+
   const isTakeout = foodReview.diningType === 'takeout'
   const weights = isTakeout ? TAKEOUT_WEIGHTS : FOOD_WEIGHTS
   const labelMap = isTakeout ? TAKEOUT_RATING_LABELS : FOOD_RATING_LABELS
@@ -120,6 +139,7 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
     summary: r.summary,
     headline: r.headline,
     highlights: r.highlights,
+    photos: r.photos,
     notes: r.notes,
     ratingUpdates: (isTakeout
       ? r.takeoutRatingUpdates
@@ -158,6 +178,7 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
             summary: entry.summary,
             headline: entry.headline,
             highlights: entry.highlights,
+            photos: entry.photos,
             notes: entry.notes,
             deltas: entry.deltas,
             displayRating: result.displayRating,
@@ -262,7 +283,7 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
               <div className="min-w-0 xl:col-start-2 xl:row-start-1">
                 <HeroPhotoGallery
                   images={heroImages}
-                  onShowAllPhotos={openModal}
+                  onShowAllPhotos={openAllPhotos}
                   bare
                 />
               </div>
@@ -395,6 +416,7 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
                   <RevisitStories
                     entries={timelineEntries}
                     originalDisplayRating={originalRatingResult.displayRating}
+                    onOpenPhotos={openVisitPhotos}
                   />
                 </Section>
               )}
@@ -433,9 +455,12 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
                 </Section>
               )}
 
-              {galleryImages.length > 0 && (
+              {(galleryImages.length > 0 || visitPhotoGroups.length > 0) && (
                 <ImageGallery
                   images={galleryImages}
+                  visitGroups={visitPhotoGroups}
+                  visitFilter={galleryVisit}
+                  onVisitFilterChange={setGalleryVisit}
                   isOpen={isOpen}
                   openModal={openModal}
                   closeModal={closeModal}

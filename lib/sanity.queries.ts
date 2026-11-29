@@ -1,3 +1,4 @@
+import type { GalleryImage } from 'components/ImageGallery'
 import type { ListingRating } from 'lib/reviewListing'
 import { groq } from 'next-sanity'
 
@@ -502,6 +503,12 @@ export const independentHotelReviewFields = groq`
     headline,
     highlights,
     notes,
+    photos[] {
+      ...,
+      caption,
+      category,
+      asset->{ _id, metadata { lqip, dimensions { width, height } } }
+    },
     ratingUpdates
   },
   nearestArena-> {
@@ -587,6 +594,12 @@ export const independentFoodReviewFields = groq`
     headline,
     highlights,
     notes,
+    photos[] {
+      ...,
+      caption,
+      category,
+      asset->{ _id, metadata { lqip, dimensions { width, height } } }
+    },
     foodRatingUpdates,
     takeoutRatingUpdates
   },
@@ -704,6 +717,7 @@ export interface HotelReview {
     headline?: string
     highlights?: string[]
     notes?: any[]
+    photos?: GalleryImage[]
     ratingUpdates?: Partial<{
       Location: number
       Bed_Comfort: number
@@ -758,6 +772,7 @@ export interface FoodReview {
     headline?: string
     highlights?: string[]
     notes?: any[]
+    photos?: GalleryImage[]
     foodRatingUpdates?: Partial<{
       Flavor_and_Taste: number
       Food_Value: number

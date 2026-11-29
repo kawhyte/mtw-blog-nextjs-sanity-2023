@@ -16,6 +16,7 @@ import { computeTimelineEntries, getEffectiveRating } from 'lib/mergeRatings'
 import { HOTEL_WEIGHTS } from 'lib/ratingWeights'
 import { revisitSummary } from 'lib/revisitSummary'
 import type { HotelReview, Settings } from 'lib/sanity.queries'
+import { buildVisitPhotoGroups } from 'lib/visitPhotoGroups'
 import {
   Bath,
   Bed,
@@ -30,6 +31,7 @@ import {
   Wifi,
 } from 'lucide-react'
 import Link from 'next/link'
+import { useState } from 'react'
 
 import BreadcrumbStructuredData from './BreadcrumbStructuredData'
 import HelpfulTip from './HelpfulTip'
@@ -153,6 +155,7 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
             summary: r.summary,
             headline: r.headline,
             highlights: r.highlights,
+            photos: r.photos,
             notes: r.notes,
             ratingUpdates: r.ratingUpdates as Record<
               string,
@@ -170,6 +173,7 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
             summary: entry.summary,
             headline: entry.headline,
             highlights: entry.highlights,
+            photos: entry.photos,
             notes: entry.notes,
             deltas: entry.deltas,
             displayRating: result.displayRating,
@@ -184,6 +188,23 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
       hotelReview.coverImage,
       ...(hotelReview.gallery || []),
     ])
+
+  // Revisit photos stay apart from the original ones in "Show all photos"
+  const visitPhotoGroups = buildVisitPhotoGroups(
+    hotelReview.date,
+    galleryImages,
+    hotelReview.revisits,
+    'first stay',
+  )
+  const [galleryVisit, setGalleryVisit] = useState('all')
+  const openAllPhotos = () => {
+    setGalleryVisit('all')
+    openModal()
+  }
+  const openVisitPhotos = (key: string) => {
+    setGalleryVisit(key)
+    openModal()
+  }
 
   // Summary panel: overall score, the place's name (for Directions/Share)
   // and the key facts as chips
@@ -281,7 +302,7 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
               <div className="min-w-0 xl:col-start-2 xl:row-start-1">
                 <HeroPhotoGallery
                   images={heroImages}
-                  onShowAllPhotos={openModal}
+                  onShowAllPhotos={openAllPhotos}
                   bare
                 />
               </div>
@@ -410,6 +431,7 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
                   <RevisitStories
                     entries={timelineEntries}
                     originalDisplayRating={originalRatingResult.displayRating}
+                    onOpenPhotos={openVisitPhotos}
                   />
                 </Section>
               )}
@@ -448,9 +470,12 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
                 </Section>
               )}
 
-              {galleryImages.length > 0 && (
+              {(galleryImages.length > 0 || visitPhotoGroups.length > 0) && (
                 <ImageGallery
                   images={galleryImages}
+                  visitGroups={visitPhotoGroups}
+                  visitFilter={galleryVisit}
+                  onVisitFilterChange={setGalleryVisit}
                   isOpen={isOpen}
                   openModal={openModal}
                   closeModal={closeModal}

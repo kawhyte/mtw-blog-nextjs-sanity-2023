@@ -9,6 +9,7 @@ import { VerdictHeadlineGeneratorInput } from '../plugins/VerdictHeadlineGenerat
 import {
   archivedField,
   galleryField,
+  galleryImageItem,
   heroPhotosField,
   negativesField,
   positivesField,
@@ -582,6 +583,14 @@ export default defineType({
               type: 'array',
               of: [{ type: 'block' }],
               validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: 'photos',
+              title: 'Photos from this visit',
+              description:
+                'New photos taken on this revisit. They show in the revisit section and in "Show all photos" tagged with this visit\'s month, kept apart from the original photos.',
+              type: 'array',
+              of: [galleryImageItem(...GALLERY_ARGS)],
             }),
             defineField({
               // Keys must match the `hotelRating` object's field names exactly

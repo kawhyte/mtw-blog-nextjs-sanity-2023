@@ -62,6 +62,7 @@ export interface TimelineEntry {
   headline?: string
   highlights?: string[]
   notes?: any[]
+  photos?: any[]
   deltas: TimelineDelta[]
   accumulatedState: Record<string, number | undefined>
 }
@@ -79,6 +80,7 @@ export function computeTimelineEntries(
     headline?: string
     highlights?: string[]
     notes?: any[]
+    photos?: any[]
     ratingUpdates?: Record<string, number | undefined>
   }>,
   labelMap: Record<string, string>,
@@ -118,6 +120,7 @@ export function computeTimelineEntries(
       summary: revisit.summary,
       headline: revisit.headline,
       highlights: revisit.highlights,
+      photos: revisit.photos,
       notes: revisit.notes,
       deltas,
       accumulatedState: { ...currentState },
