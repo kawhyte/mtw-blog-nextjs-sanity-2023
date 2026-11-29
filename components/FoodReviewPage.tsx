@@ -43,6 +43,7 @@ import { ReviewActionBar } from './review/ReviewActions'
 import ReviewSummaryPanel, {
   type ReviewChip,
 } from './review/ReviewSummaryPanel'
+import RevisitStories from './review/RevisitStories'
 import ReviewRating from './ReviewRating'
 import ReviewStructuredData from './ReviewStructuredData'
 import RevisitTimeline from './RevisitTimeline'
@@ -116,6 +117,7 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
   // Build revisit updates using the appropriate rating field
   const revisitsForMerge = (foodReview.revisits ?? []).map((r) => ({
     visitDate: r.visitDate,
+    summary: r.summary,
     notes: r.notes,
     ratingUpdates: (isTakeout
       ? r.takeoutRatingUpdates
@@ -151,6 +153,7 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
           )
           return {
             visitDate: entry.visitDate,
+            summary: entry.summary,
             notes: entry.notes,
             deltas: entry.deltas,
             displayRating: result.displayRating,
@@ -379,6 +382,16 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
               {foodReview.content && foodReview.content.length > 0 && (
                 <Section spacing="tight" as="div">
                   <PostBody content={foodReview.content} />
+                </Section>
+              )}
+
+              {/* Full revisit write-ups; Visit History links down here */}
+              {timelineEntries.length > 0 && originalRatingResult && (
+                <Section spacing="tight" as="div">
+                  <RevisitStories
+                    entries={timelineEntries}
+                    originalDisplayRating={originalRatingResult.displayRating}
+                  />
                 </Section>
               )}
 

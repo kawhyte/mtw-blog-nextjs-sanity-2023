@@ -40,6 +40,7 @@ import { ReviewActionBar } from './review/ReviewActions'
 import ReviewSummaryPanel, {
   type ReviewChip,
 } from './review/ReviewSummaryPanel'
+import RevisitStories from './review/RevisitStories'
 import ReviewBlurb from './ReviewBlurb'
 import ReviewRating from './ReviewRating'
 import ReviewStructuredData from './ReviewStructuredData'
@@ -149,6 +150,7 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
           baseRatingWithInternet,
           (hotelReview.revisits ?? []).map((r) => ({
             visitDate: r.visitDate,
+            summary: r.summary,
             notes: r.notes,
             ratingUpdates: r.ratingUpdates as Record<
               string,
@@ -163,6 +165,7 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
           )
           return {
             visitDate: entry.visitDate,
+            summary: entry.summary,
             notes: entry.notes,
             deltas: entry.deltas,
             displayRating: result.displayRating,
@@ -394,6 +397,16 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
               {hotelReview.content && hotelReview.content.length > 0 && (
                 <Section spacing="tight" as="div">
                   <PostBody content={hotelReview.content} />
+                </Section>
+              )}
+
+              {/* Full revisit write-ups; Visit History links down here */}
+              {timelineEntries.length > 0 && originalRatingResult && (
+                <Section spacing="tight" as="div">
+                  <RevisitStories
+                    entries={timelineEntries}
+                    originalDisplayRating={originalRatingResult.displayRating}
+                  />
                 </Section>
               )}
 

@@ -24,3 +24,8 @@ export function revisitSummary(
     href: '#visit-history',
   }
 }
+
+/** Page anchor for a revisit's full write-up, e.g. "revisit-2026-11-26" */
+export function revisitAnchor(visitDate: string): string {
+  return `revisit-${visitDate.slice(0, 10)}`
+}
