@@ -3,10 +3,12 @@ import { revisitAnchor } from 'lib/revisitSummary'
 import { revisitPhotoKey } from 'lib/visitPhotoGroups'
 import { ArrowRight, ArrowUp, Images } from 'lucide-react'
 
+import { getCategoryLabel } from '@/components/ImageGallery'
 import PostBody from '@/components/PostBody'
 import SanityImage from '@/components/SanityImage'
 
 import DeltaPill from './DeltaPill'
+import ThenNowSlider, { type ThenNowPair } from './ThenNowSlider'
 
 interface StoryEntry {
   visitDate: string
@@ -22,6 +24,8 @@ interface RevisitStoriesProps {
   /** Revisits newest first, as the timeline gets them */
   entries: StoryEntry[]
   originalDisplayRating: string
+  /** Original visit date, labels the earlier side of Then & now pairs */
+  originalDate?: string
   /** Opens "Show all photos" on one visit's photos */
   onOpenPhotos?: (visitKey: string) => void
 }
@@ -124,6 +128,7 @@ function VisitPhotos({
 export default function RevisitStories({
   entries,
   originalDisplayRating,
+  originalDate,
   onOpenPhotos,
 }: RevisitStoriesProps) {
   const stories = entries
@@ -202,10 +207,42 @@ export default function RevisitStories({
                   </div>
                 )
               const [first, rest] = splitNotes(entry.notes ?? [])
+              // Photos with a "Compare with" pick become Then & now pairs
+              const pairs: ThenNowPair[] = photos
+                .filter((p) => p.compareWith?.asset)
+                .map((p, i) => ({
+                  key: p._key || String(i),
+                  // "Additional Photos" says nothing about the spot
+                  label:
+                    p.category && p.category !== 'other'
+                      ? getCategoryLabel(p.category)
+                      : `Spot ${i + 1}`,
+                  caption: p.caption,
+                  before: p.compareWith,
+                  after: p,
+                }))
+              // Two pairs in the same room become "Bathroom" and "Bathroom 2"
+              const seen: Record<string, number> = {}
+              pairs.forEach((pair) => {
+                seen[pair.label] = (seen[pair.label] ?? 0) + 1
+                if (seen[pair.label] > 1)
+                  pair.label = `${pair.label} ${seen[pair.label]}`
+              })
               return (
                 <div className="mt-4">
                   <PostBody content={first} flush />
                   <VisitPhotos photos={photos} month={month} onOpen={open} />
+                  {pairs.length > 0 && (
+                    <ThenNowSlider
+                      pairs={pairs}
+                      beforeLabel={
+                        originalDate
+                          ? format(parseISO(originalDate), 'MMM yyyy')
+                          : 'Before'
+                      }
+                      afterLabel={month}
+                    />
+                  )}
                   {rest.length > 0 && <PostBody content={rest} flush />}
                 </div>
               )

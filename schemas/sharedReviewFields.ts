@@ -120,6 +120,33 @@ export const galleryImageItem = (
   },
 })
 
+/**
+ * A revisit photo: the usual gallery photo plus an optional "Compare with"
+ * photo of the same spot from an earlier visit. Pairs show as a Then & now
+ * slider in the revisit section; with no pair picked nothing extra shows.
+ */
+export const revisitPhotoItem = (
+  categoryDescription: string,
+  categories: GalleryCategoryOption[],
+  previewLabels: Record<string, string>,
+) => {
+  const base = galleryImageItem(categoryDescription, categories, previewLabels)
+  return {
+    ...base,
+    fields: [
+      ...base.fields,
+      {
+        name: 'compareWith',
+        type: 'image',
+        title: 'Compare with (optional)',
+        description:
+          'Pick the earlier photo of the same spot (Select, then Browse, to reuse one from the original review). Adds a Then & now slider to the revisit section. Leave empty for no slider.',
+        options: { hotspot: true },
+      },
+    ],
+  }
+}
+
 export const HERO_PHOTOS_MAX = 5
 
 /**

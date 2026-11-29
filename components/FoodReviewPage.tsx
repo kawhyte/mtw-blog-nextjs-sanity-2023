@@ -417,6 +417,7 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
                     entries={timelineEntries}
                     originalDisplayRating={originalRatingResult.displayRating}
                     onOpenPhotos={openVisitPhotos}
+                    originalDate={foodReview.date}
                   />
                 </Section>
               )}

@@ -432,6 +432,7 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
                     entries={timelineEntries}
                     originalDisplayRating={originalRatingResult.displayRating}
                     onOpenPhotos={openVisitPhotos}
+                    originalDate={hotelReview.date}
                   />
                 </Section>
               )}
