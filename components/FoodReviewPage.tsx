@@ -16,6 +16,7 @@ import { calculateRating } from 'lib/calculateRating'
 import * as demo from 'lib/demo.data'
 import { computeTimelineEntries, getEffectiveRating } from 'lib/mergeRatings'
 import { FOOD_WEIGHTS, TAKEOUT_WEIGHTS } from 'lib/ratingWeights'
+import { revisitSummary } from 'lib/revisitSummary'
 import { urlForImage } from 'lib/sanity.image'
 import type { FoodReview, Settings } from 'lib/sanity.queries'
 import {
@@ -285,6 +286,11 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
                     </>
                   ) : undefined
                 }
+                revisit={revisitSummary(
+                  foodReview.revisits,
+                  originalRatingResult?.displayRating,
+                  overall?.displayRating,
+                )}
                 arenasInCity={arenasInCity}
                 cityGuideHref={
                   arenasInCity[0]?.location
@@ -321,6 +327,10 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
                   title="Ratings at a glance"
                   reviewType="food"
                   variant="glance"
+                  firstVisitRatings={
+                    baseRating as Record<string, number | undefined> | undefined
+                  }
+                  firstVisitLabel="First visit"
                 />
               )}
 

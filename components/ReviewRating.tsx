@@ -1,8 +1,10 @@
 import { calculateRating } from 'lib/calculateRating'
 import { FOOD_WEIGHTS, HOTEL_WEIGHTS, TAKEOUT_WEIGHTS } from 'lib/ratingWeights'
-import { ReactElement } from 'react'
+import { ArrowRight } from 'lucide-react'
+import { ReactElement, useState } from 'react'
 
 import ProgressRating from './ProgressRating'
+import DeltaPill, { roundScore } from './review/DeltaPill'
 
 // Maps a text rating label to design-system Tailwind classes.
 // Three semantic bands: success (green) / warning (orange) / destructive (red).
@@ -61,11 +63,194 @@ interface ReviewRatingProps {
   variant?: 'full' | 'glance'
   /** Display names by rating key, e.g. { Restaurant_Cleanliness: 'Cleanliness' } */
   labels?: Record<string, string>
+  /**
+   * Glance only: the scores from the first visit, before any revisit
+   * updates. When some differ from `ratings`, changed rows get a delta
+   * pill and a diff bar, plus a Now / first-visit switch.
+   */
+  firstVisitRatings?: { [key: string]: number | undefined }
+  /** Switch label for the first visit, e.g. "First stay" */
+  firstVisitLabel?: string
+  /** Where "What changed" links to */
+  historyHref?: string
 }
 
 // Bar colour for one category, on the displayed 0 to 5 scale
 const glanceBarClass = (score: number) =>
   score >= 4 ? 'bg-success' : score >= 3 ? 'bg-warning' : 'bg-destructive'
+
+const OPTIONAL_AMENITIES = ['Pool', 'Gym', 'Internet_Speed']
+
+/** Rating rows worth showing (no Mbps value, no empty scores) */
+const ratingRows = (ratings: { [key: string]: number | undefined }) =>
+  Object.entries(ratings).filter(
+    ([key, value]) =>
+      key !== '_type' &&
+      key !== 'internetSpeed' &&
+      value !== null &&
+      value !== undefined,
+  )
+
+interface RatingsGlanceProps {
+  title: string
+  ratings: { [key: string]: number | undefined }
+  ratingIcons: { [key: string]: ReactElement }
+  labels?: Record<string, string>
+  firstVisitRatings?: { [key: string]: number | undefined }
+  firstVisitLabel: string
+  historyHref: string
+}
+
+/** "Ratings at a glance": a compact bar grid, with revisit changes marked */
+function RatingsGlance({
+  title,
+  ratings,
+  ratingIcons,
+  labels,
+  firstVisitRatings,
+  firstVisitLabel,
+  historyHref,
+}: RatingsGlanceProps) {
+  const [showFirst, setShowFirst] = useState(false)
+
+  // Scores (0 to 5) a revisit changed; N/A amenities are left out
+  const changes = new Map<string, number>()
+  if (firstVisitRatings) {
+    for (const [key, now] of ratingRows(ratings)) {
+      const before = firstVisitRatings[key]
+      if (typeof before !== 'number' || typeof now !== 'number') continue
+      if (roundScore(before / 2) === roundScore(now / 2)) continue
+      if (OPTIONAL_AMENITIES.includes(key) && (before === 0 || now === 0))
+        continue
+      changes.set(key, roundScore(before / 2))
+    }
+  }
+  const hasChanges = changes.size > 0
+  const shown = hasChanges && showFirst ? firstVisitRatings! : ratings
+  const markChanges = hasChanges && !showFirst
+
+  const switchButton = (label: string, active: boolean, first: boolean) => (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={() => setShowFirst(first)}
+      className={`min-h-9 rounded-full px-3 text-sm font-bold transition-colors ${
+        active
+          ? 'bg-card text-foreground shadow-sm ring-1 ring-black/5'
+          : 'text-muted-foreground hover:text-foreground'
+      }`}
+    >
+      {label}
+    </button>
+  )
+
+  return (
+    <section className="rounded-3xl border-[3px] border-border-bold bg-card p-6 sm:p-7">
+      {hasChanges ? (
+        <div className="mb-6 flex flex-col gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-title font-extrabold text-foreground">
+              {title}
+            </h2>
+            <div
+              role="group"
+              aria-label="Which visit"
+              className="inline-flex gap-0.5 rounded-full bg-muted p-[3px]"
+            >
+              {switchButton('Now', !showFirst, false)}
+              {switchButton(firstVisitLabel, showFirst, true)}
+            </div>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            {changes.size === 1
+              ? '1 score changed'
+              : `${changes.size} scores changed`}{' '}
+            since our {firstVisitLabel.toLowerCase()}.{' '}
+            <a
+              href={historyHref}
+              className="inline-flex items-center gap-0.5 font-bold text-foreground underline underline-offset-[3px] hover:text-primary"
+            >
+              What changed
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </p>
+        </div>
+      ) : (
+        <h2 className="mb-6 text-title font-extrabold text-foreground">
+          {title}
+        </h2>
+      )}
+      <div className="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
+        {ratingRows(shown).map(([name, value]) => {
+          const score = roundScore((value ?? 0) / 2)
+          const unavailable =
+            value === 0 && OPTIONAL_AMENITIES.includes(name)
+          const was = markChanges ? changes.get(name) : undefined
+          const changed = was !== undefined
+          const low = changed ? Math.min(score, was) : score
+          return (
+            <div key={name}>
+              <div className="flex items-center justify-between gap-2 text-sm font-semibold text-foreground">
+                <span className="flex items-center">
+                  {ratingIcons[name]}
+                  {labels?.[name] ?? formatRatingName(name)}
+                </span>
+                {unavailable ? (
+                  <span>N/A</span>
+                ) : changed ? (
+                  <span className="flex shrink-0 items-center gap-2 tabular-nums">
+                    <DeltaPill diff={score - was} />
+                    <span className="font-medium text-muted-foreground">
+                      <span className="sr-only">was </span>
+                      {was.toFixed(1)}
+                    </span>
+                    <ArrowRight
+                      className="h-3 w-3 text-muted-foreground"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span>
+                      <span className="sr-only">now </span>
+                      {score.toFixed(1)}
+                    </span>
+                  </span>
+                ) : (
+                  <span className="tabular-nums">{score.toFixed(1)}</span>
+                )}
+              </div>
+              {unavailable ? (
+                <span className="text-xs italic text-muted-foreground">
+                  {getUnavailableText(name)}
+                </span>
+              ) : (
+                <div className="mt-2.5 flex h-2 overflow-hidden rounded-full bg-muted">
+                  <div
+                    className={`h-full ${glanceBarClass(score)}`}
+                    style={{ width: `${Math.min(100, (low / 5) * 100)}%` }}
+                  />
+                  {/* Diff segment: striped where a score dropped, bright
+                      green where it went up */}
+                  {changed && (
+                    <div
+                      className={`h-full ${score > was ? 'bg-green-400' : ''}`}
+                      style={{
+                        width: `${(Math.abs(score - was) / 5) * 100}%`,
+                        ...(score < was && {
+                          background:
+                            'repeating-linear-gradient(135deg, #F7C9C4 0 3px, #FDE7E5 3px 6px)',
+                        }),
+                      }}
+                    />
+                  )}
+                </div>
+              )}
+            </div>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
 
 export default function ReviewRating({
   ratings,
@@ -74,6 +259,9 @@ export default function ReviewRating({
   reviewType = 'food', // Default to food if not specified
   variant = 'full',
   labels,
+  firstVisitRatings,
+  firstVisitLabel = 'First visit',
+  historyHref = '#visit-history',
 }: ReviewRatingProps) {
   if (!ratings) {
     return null
@@ -126,39 +314,15 @@ export default function ReviewRating({
 
   if (variant === 'glance') {
     return (
-      <section className="rounded-3xl border-[3px] border-border-bold bg-card p-6 sm:p-7">
-        <h2 className="mb-6 text-title font-extrabold text-foreground">{title}</h2>
-        <div className="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
-          {ratingEntries.map(([name, value]) => {
-            const score = (value ?? 0) / 2
-            const unavailable =
-              value === 0 && ['Pool', 'Gym', 'Internet_Speed'].includes(name)
-            return (
-              <div key={name}>
-                <div className="flex items-center justify-between text-sm font-semibold text-foreground">
-                  <span className="flex items-center">
-                    {ratingIcons[name]}
-                    {labels?.[name] ?? formatRatingName(name)}
-                  </span>
-                  <span>{unavailable ? 'N/A' : score.toFixed(1)}</span>
-                </div>
-                {unavailable ? (
-                  <span className="text-xs italic text-muted-foreground">
-                    {getUnavailableText(name)}
-                  </span>
-                ) : (
-                  <div className="mt-2.5 h-2 rounded-full bg-muted">
-                    <div
-                      className={`h-full rounded-full ${glanceBarClass(score)}`}
-                      style={{ width: `${Math.min(100, (score / 5) * 100)}%` }}
-                    />
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-      </section>
+      <RatingsGlance
+        title={title}
+        ratings={ratings}
+        ratingIcons={ratingIcons}
+        labels={labels}
+        firstVisitRatings={firstVisitRatings}
+        firstVisitLabel={firstVisitLabel}
+        historyHref={historyHref}
+      />
     )
   }
 

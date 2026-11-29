@@ -1,7 +1,9 @@
 import { scoreCircleClass, scoreTextClass } from 'components/ui/score-circle'
+import { ChevronRight } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 
+import DeltaPill from './DeltaPill'
 import { ReviewActionButtons } from './ReviewActions'
 
 export interface ReviewChip {
@@ -24,6 +26,11 @@ interface ReviewSummaryPanelProps {
   cityGuideHref?: string
   /** Extra box at the bottom, e.g. the arena page's "Game day in …" */
   children?: ReactNode
+  /**
+   * Set when we went back: latest revisit month ("Oct 2026"), the overall
+   * score change since the first visit (0 to 5 scale) and the Visit History link
+   */
+  revisit?: { month: string; diff: number; href: string }
 }
 
 const CHIP_TONES: Record<NonNullable<ReviewChip['tone']>, string> = {
@@ -51,21 +58,37 @@ export default function ReviewSummaryPanel({
   arenasInCity,
   cityGuideHref,
   children,
+  revisit,
 }: ReviewSummaryPanelProps) {
+  const scoreDiff = revisit && Math.round(revisit.diff * 10) / 10
   return (
     <div className="flex flex-col gap-6 xl:rounded-3xl xl:border-[3px] xl:border-border-bold xl:bg-card xl:p-6 xl:shadow-brutalist">
       {/* One title, placed by the grid: beside the score on phones, below
           it (full width) on large screens */}
       <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-1 xl:gap-y-4">
         {score && (
-          <div
-            // pt-[0.2em]: Epilogue's digits sit ~0.1em above the line box's
-            // centre, so nudge them down to look optically centred
-            className={`font-heading-family row-span-2 flex h-16 w-16 shrink-0 items-center justify-center rounded-full pt-[0.2em] text-section font-extrabold tracking-tight xl:row-span-1 xl:h-[5.5rem] xl:w-[5.5rem] xl:text-page ${scoreCircleClass(score.textRating)}`}
-            role="img"
-            aria-label={`Rated ${score.displayRating} out of 5, ${score.textRating}`}
-          >
-            {score.displayRating}
+          <div className="relative row-span-2 shrink-0 xl:row-span-1">
+            <div
+              // pt-[0.2em]: Epilogue's digits sit ~0.1em above the line box's
+              // centre, so nudge them down to look optically centred
+              className={`font-heading-family flex h-16 w-16 items-center justify-center rounded-full pt-[0.2em] text-section font-extrabold tracking-tight xl:h-[5.5rem] xl:w-[5.5rem] xl:text-page ${scoreCircleClass(score.textRating)}`}
+              role="img"
+              aria-label={`Rated ${score.displayRating} out of 5, ${score.textRating}${
+                scoreDiff
+                  ? `, ${scoreDiff > 0 ? 'up' : 'down'} ${Math.abs(scoreDiff).toFixed(1)} since our first visit`
+                  : ''
+              }`}
+            >
+              {score.displayRating}
+            </div>
+            {!!scoreDiff && (
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-1.5 -right-1.5 rounded-full border-[3px] border-card leading-none xl:border-card"
+              >
+                <DeltaPill diff={scoreDiff} />
+              </span>
+            )}
           </div>
         )}
         <h1
@@ -89,6 +112,37 @@ export default function ReviewSummaryPanel({
           )}
         </div>
       </div>
+
+      {revisit && (
+        <a
+          href={revisit.href}
+          className="-mt-2 inline-flex items-center gap-2 self-start rounded-full bg-muted py-1 pl-3 pr-1 text-sm font-semibold text-foreground transition-colors hover:bg-border"
+        >
+          <span
+            aria-hidden="true"
+            className={`h-2 w-2 shrink-0 rounded-full ring-[3px] ${
+              !scoreDiff
+                ? 'bg-muted-foreground ring-muted-foreground/20'
+                : scoreDiff > 0
+                  ? 'bg-green-700 ring-green-700/20'
+                  : 'bg-red-700 ring-red-700/20'
+            }`}
+          />
+          <span className="whitespace-nowrap">
+            Revisited {revisit.month}
+            {!scoreDiff && (
+              <span className="font-normal text-muted-foreground">
+                {' '}
+                · same score
+              </span>
+            )}
+          </span>
+          {!!scoreDiff && <DeltaPill diff={scoreDiff} />}
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-card">
+            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </span>
+        </a>
+      )}
 
       {subtitle && <div className="-mt-2">{subtitle}</div>}
 
