@@ -1,6 +1,7 @@
 import { PortableText } from '@portabletext/react'
 import { format, parseISO } from 'date-fns'
-import { ArrowRight, CalendarCheck, History } from 'lucide-react'
+import { ArrowRight, CalendarCheck, ChevronDown, History } from 'lucide-react'
+import { useId, useState } from 'react'
 
 import { Separator } from '@/components/ui/separator'
 
@@ -97,6 +98,66 @@ function RatingPill({
   )
 }
 
+function RevisitEntry({
+  entry,
+  latest = false,
+}: {
+  entry: TimelineEntry
+  latest?: boolean
+}) {
+  return (
+    <li className="relative flex gap-4">
+      {/* Dot */}
+      <div className="mt-1 h-3.5 w-3.5 shrink-0 rounded-full border-2 border-foreground bg-background" />
+
+      <div className="flex-1 space-y-2 pb-2">
+        {/* Header row */}
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+            <CalendarCheck className="h-4 w-4 text-muted-foreground" />
+            {formatVisitDate(entry.visitDate)}
+          </div>
+          {latest ? (
+            <span className="rounded-sm bg-foreground px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-background">
+              Latest revisit
+            </span>
+          ) : (
+            <span className="rounded-sm bg-muted px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Revisit
+            </span>
+          )}
+        </div>
+
+        {/* Notes */}
+        {entry.notes && entry.notes.length > 0 && (
+          <div className="prose-sm max-w-none">
+            <PortableText
+              value={entry.notes}
+              components={portableTextComponents}
+            />
+          </div>
+        )}
+
+        {/* Deltas */}
+        {entry.deltas.length > 0 && (
+          <div className="mt-2 space-y-1.5 rounded-md border border-border bg-muted/30 px-3 py-2">
+            {entry.deltas.map((delta, j) => (
+              <DeltaRow key={j} delta={delta} />
+            ))}
+          </div>
+        )}
+
+        {/* Current rating after this revisit */}
+        <RatingPill
+          displayRating={entry.displayRating}
+          textRating={entry.textRating}
+          color={entry.color}
+        />
+      </div>
+    </li>
+  )
+}
+
 export default function RevisitTimeline({
   originalDate,
   originalDisplayRating,
@@ -104,7 +165,17 @@ export default function RevisitTimeline({
   originalColor,
   entries,
 }: RevisitTimelineProps) {
+  const [showEarlier, setShowEarlier] = useState(false)
+  const earlierId = useId()
   if (!entries.length) return null
+
+  // Entries arrive newest first
+  const [latestEntry, ...earlier] = entries
+  const earlierMonths = earlier
+    .map((e) => formatVisitDate(e.visitDate))
+    .reverse()
+    .join(' · ')
+  const visitCount = entries.length + 1
 
   return (
     <section
@@ -116,58 +187,61 @@ export default function RevisitTimeline({
         <History className="h-5 w-5 text-muted-foreground" />
         <h2 className="text-title font-bold tracking-tight">Visit History</h2>
       </div>
+      {earlier.length > 0 && (
+        <p className="-mt-4 text-sm text-muted-foreground">
+          {visitCount} visits since {formatVisitDate(originalDate)}
+        </p>
+      )}
 
       <div className="relative">
         {/* Vertical line */}
         <div className="absolute left-[7px] top-3 bottom-3 w-px bg-border" />
 
         <ol className="space-y-6">
-          {/* Revisit entries, newest first */}
-          {entries.map((entry, i) => (
-            <li key={i} className="relative flex gap-4">
-              {/* Dot */}
-              <div className="mt-1 h-3.5 w-3.5 shrink-0 rounded-full border-2 border-foreground bg-background" />
+          {/* Newest revisit always shows in full */}
+          <RevisitEntry entry={latestEntry} latest={earlier.length > 0} />
 
-              <div className="flex-1 space-y-2 pb-2">
-                {/* Header row */}
-                <div className="flex flex-wrap items-center gap-2">
-                  <div className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
-                    <CalendarCheck className="h-4 w-4 text-muted-foreground" />
-                    {formatVisitDate(entry.visitDate)}
-                  </div>
-                  <span className="rounded-sm bg-muted px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Revisit
-                  </span>
-                </div>
-
-                {/* Notes */}
-                {entry.notes && entry.notes.length > 0 && (
-                  <div className="prose-sm max-w-none">
-                    <PortableText
-                      value={entry.notes}
-                      components={portableTextComponents}
-                    />
-                  </div>
-                )}
-
-                {/* Deltas */}
-                {entry.deltas.length > 0 && (
-                  <div className="mt-2 space-y-1.5 rounded-md border border-border bg-muted/30 px-3 py-2">
-                    {entry.deltas.map((delta, j) => (
-                      <DeltaRow key={j} delta={delta} />
-                    ))}
-                  </div>
-                )}
-
-                {/* Current rating after this revisit */}
-                <RatingPill
-                  displayRating={entry.displayRating}
-                  textRating={entry.textRating}
-                  color={entry.color}
+          {/* Older revisits fold away so the section stays short */}
+          {earlier.length > 0 && (
+            <li className="relative pl-[30px]">
+              <button
+                type="button"
+                aria-expanded={showEarlier}
+                aria-controls={earlierId}
+                onClick={() => setShowEarlier((v) => !v)}
+                className="inline-flex min-h-[44px] max-w-full items-center gap-2 rounded-full bg-muted px-4 text-sm font-semibold text-foreground transition-colors hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span className="truncate">
+                  {showEarlier
+                    ? 'Hide earlier visits'
+                    : `Show ${earlier.length} earlier ${
+                        earlier.length === 1 ? 'visit' : 'visits'
+                      }`}
+                  {!showEarlier && (
+                    <span className="hidden font-medium text-muted-foreground sm:inline">
+                      {' '}
+                      · {earlierMonths}
+                    </span>
+                  )}
+                </span>
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 transition-transform ${
+                    showEarlier ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
                 />
-              </div>
+              </button>
             </li>
-          ))}
+          )}
+          {earlier.length > 0 && (
+            <li id={earlierId} hidden={!showEarlier}>
+              <ol className="space-y-6">
+                {earlier.map((entry, i) => (
+                  <RevisitEntry key={i} entry={entry} />
+                ))}
+              </ol>
+            </li>
+          )}
 
           <Separator className="ml-6" />
 
