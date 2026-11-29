@@ -3,8 +3,6 @@ import { format, parseISO } from 'date-fns'
 import { ArrowRight, CalendarCheck, ChevronDown, History } from 'lucide-react'
 import { useId, useState } from 'react'
 
-import { Separator } from '@/components/ui/separator'
-
 import DeltaPill, { roundScore } from './review/DeltaPill'
 
 interface TimelineDelta {
@@ -58,7 +56,7 @@ function DeltaRow({ delta }: { delta: TimelineDelta }) {
   const diff = roundScore(after - before)
   return (
     <div className="flex items-center gap-3 text-sm">
-      <span className="w-32 truncate font-medium text-foreground">
+      <span className="w-[120px] shrink-0 truncate font-semibold text-foreground">
         {delta.label}
       </span>
       <span className="flex items-center gap-1.5 tabular-nums text-muted-foreground">
@@ -66,7 +64,7 @@ function DeltaRow({ delta }: { delta: TimelineDelta }) {
         {before.toFixed(1)}
         <ArrowRight className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
         <span className="sr-only">now </span>
-        <span className="font-semibold text-foreground">
+        <span className="font-bold text-foreground">
           {after.toFixed(1)}
         </span>
       </span>
@@ -87,8 +85,12 @@ function RatingPill({
   return (
     <div className="flex items-center gap-2">
       <span
-        className="rounded-full px-2.5 py-0.5 text-xs font-bold text-white"
-        style={{ backgroundColor: color }}
+        className="rounded-full px-2.5 py-0.5 text-xs font-bold"
+        style={{
+          backgroundColor: color,
+          // Only the red "Horrible" colour is dark enough for white text
+          color: color.toUpperCase() === '#EF4444' ? '#FFFFFF' : '#111827',
+        }}
       >
         {displayRating} / 5
       </span>
@@ -122,15 +124,9 @@ function RevisitEntry({
             <CalendarCheck className="h-4 w-4 text-muted-foreground" />
             {formatVisitDate(entry.visitDate)}
           </div>
-          {latest ? (
-            <span className="rounded-sm bg-foreground px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-background">
-              Latest revisit
-            </span>
-          ) : (
-            <span className="rounded-sm bg-muted px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Revisit
-            </span>
-          )}
+          <span className="rounded bg-stone-200/70 px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-stone-600">
+            {latest ? 'Latest revisit' : 'Revisit'}
+          </span>
         </div>
 
         {/* Notes */}
@@ -145,7 +141,7 @@ function RevisitEntry({
 
         {/* Deltas */}
         {visibleDeltas.length > 0 && (
-          <div className="mt-2 space-y-1.5 rounded-md border border-border bg-muted/30 px-3 py-2">
+          <div className="space-y-1.5 rounded-[10px] border border-stone-200 bg-stone-50 px-3 py-2.5">
             {visibleDeltas.map((delta, j) => (
               <DeltaRow key={j} delta={delta} />
             ))}
@@ -188,15 +184,17 @@ export default function RevisitTimeline({
       aria-label="Visit History"
       className="scroll-mt-24 space-y-6"
     >
-      <div className="flex items-center gap-2">
-        <History className="h-5 w-5 text-muted-foreground" />
-        <h2 className="text-title font-bold tracking-tight">Visit History</h2>
+      <div>
+        <div className="flex items-center gap-2">
+          <History className="h-5 w-5 text-muted-foreground" />
+          <h2 className="text-title font-bold tracking-tight">Visit History</h2>
+        </div>
+        {earlier.length > 0 && (
+          <p className="mt-1 text-sm text-muted-foreground">
+            {visitCount} visits since {formatVisitDate(originalDate)}
+          </p>
+        )}
       </div>
-      {earlier.length > 0 && (
-        <p className="-mt-4 text-sm text-muted-foreground">
-          {visitCount} visits since {formatVisitDate(originalDate)}
-        </p>
-      )}
 
       <div className="relative">
         {/* Vertical line */}
@@ -206,38 +204,7 @@ export default function RevisitTimeline({
           {/* Newest revisit always shows in full */}
           <RevisitEntry entry={latestEntry} latest={earlier.length > 0} />
 
-          {/* Older revisits fold away so the section stays short */}
-          {earlier.length > 0 && (
-            <li className="relative pl-[30px]">
-              <button
-                type="button"
-                aria-expanded={showEarlier}
-                aria-controls={earlierId}
-                onClick={() => setShowEarlier((v) => !v)}
-                className="inline-flex min-h-[44px] max-w-full items-center gap-2 rounded-full bg-muted px-4 text-sm font-semibold text-foreground transition-colors hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <span className="truncate">
-                  {showEarlier
-                    ? 'Hide earlier visits'
-                    : `Show ${earlier.length} earlier ${
-                        earlier.length === 1 ? 'visit' : 'visits'
-                      }`}
-                  {!showEarlier && (
-                    <span className="hidden font-medium text-muted-foreground sm:inline">
-                      {' '}
-                      · {earlierMonths}
-                    </span>
-                  )}
-                </span>
-                <ChevronDown
-                  className={`h-4 w-4 shrink-0 transition-transform ${
-                    showEarlier ? 'rotate-180' : ''
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
-            </li>
-          )}
+          {/* Older revisits open in place; the button follows them */}
           {earlier.length > 0 && (
             <li id={earlierId} hidden={!showEarlier}>
               <ol className="space-y-6">
@@ -247,8 +214,49 @@ export default function RevisitTimeline({
               </ol>
             </li>
           )}
+          {earlier.length > 0 && (
+            <li className="relative flex gap-4">
+              {/* Three dots on the rail stand in for the folded visits */}
+              <div
+                className="flex w-3.5 shrink-0 flex-col items-center gap-[3px] pt-2.5"
+                aria-hidden="true"
+              >
+                <span className="h-1 w-1 rounded-full bg-muted-foreground" />
+                <span className="h-1 w-1 rounded-full bg-muted-foreground" />
+                <span className="h-1 w-1 rounded-full bg-muted-foreground" />
+              </div>
+              <button
+                type="button"
+                aria-expanded={showEarlier}
+                aria-controls={earlierId}
+                onClick={() => setShowEarlier((v) => !v)}
+                className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-2.5 rounded-full bg-stone-100 pl-4 pr-2 text-sm font-bold text-foreground transition-colors hover:bg-stone-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span className="truncate">
+                  {showEarlier
+                    ? 'Hide earlier visits'
+                    : `Show ${earlier.length} earlier ${
+                        earlier.length === 1 ? 'visit' : 'visits'
+                      }`}
+                </span>
+                {!showEarlier && (
+                  <span className="hidden truncate font-medium text-muted-foreground sm:inline">
+                    {earlierMonths}
+                  </span>
+                )}
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white">
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform ${
+                      showEarlier ? 'rotate-180' : ''
+                    }`}
+                    aria-hidden="true"
+                  />
+                </span>
+              </button>
+            </li>
+          )}
 
-          <Separator className="ml-6" />
+          <li aria-hidden="true" className="ml-[30px] h-px bg-stone-200" />
 
           {/* Original visit, always at bottom */}
           <li className="relative flex gap-4">
@@ -260,8 +268,8 @@ export default function RevisitTimeline({
                   <CalendarCheck className="h-4 w-4 text-muted-foreground" />
                   {formatVisitDate(originalDate)}
                 </div>
-                <span className="rounded-sm bg-accent px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-accent-foreground">
-                  Original Visit
+                <span className="rounded bg-pink-100 px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-pink-800">
+                  Original visit
                 </span>
               </div>
 
