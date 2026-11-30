@@ -514,7 +514,7 @@ export default defineType({
                 },
                 {
                   name: 'Memorability',
-                  title: 'Memorability',
+                  title: 'Atmosphere',
                   type: 'number',
                   validation: (rule) => rule.min(0).max(10),
                 },
