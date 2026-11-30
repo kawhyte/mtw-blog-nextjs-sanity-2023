@@ -8,32 +8,19 @@ import {
 } from '../../lib/gemini-voice'
 import {
   ARENA_WEIGHTS,
+  FOOD_WEIGHTS as SHARED_FOOD_WEIGHTS,
   HOTEL_WEIGHTS as SHARED_HOTEL_WEIGHTS,
+  TAKEOUT_WEIGHTS as SHARED_TAKEOUT_WEIGHTS,
 } from '../../lib/ratingWeights'
 
-// --- Weight configs (arena weights come from lib/ratingWeights.ts) ---
+// --- Weight configs (all come from lib/ratingWeights.ts) ---
 
 // One shared set, so the verdict always matches the score on the page
 const HOTEL_WEIGHTS: Record<string, number> = SHARED_HOTEL_WEIGHTS
 
-const FOOD_WEIGHTS: Record<string, number> = {
-  Flavor_and_Taste: 0.3,
-  Food_Value: 0.2,
-  Restaurant_Service: 0.15,
-  Memorability: 0.15,
-  Presentation_on_Plate: 0.1,
-  Restaurant_Cleanliness: 0.05,
-  Restaurant_Location: 0.05,
-}
+const FOOD_WEIGHTS: Record<string, number> = SHARED_FOOD_WEIGHTS
 
-const TAKEOUT_WEIGHTS: Record<string, number> = {
-  tasteAndFlavor: 0.35,
-  foodValue: 0.25,
-  overallSatisfaction: 0.2,
-  presentation: 0.1,
-  packaging: 0.05,
-  accuracy: 0.05,
-}
+const TAKEOUT_WEIGHTS: Record<string, number> = SHARED_TAKEOUT_WEIGHTS
 
 // --- Human-readable labels ---
 
@@ -62,7 +49,7 @@ const FOOD_LABELS: Record<string, string> = {
   Flavor_and_Taste: 'Flavor & Taste',
   Food_Value: 'Value',
   Restaurant_Service: 'Service',
-  Memorability: 'Would We Return?',
+  Memorability: 'Atmosphere (decor and vibe)',
   Presentation_on_Plate: 'Presentation',
   Restaurant_Cleanliness: 'Cleanliness',
   Restaurant_Location: 'Location',

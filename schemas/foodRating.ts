@@ -48,8 +48,8 @@ export default defineType({
       initialValue: 6,
     }),
     defineField({
-      title: 'Would we return to this Restaurant?',
-      description: '10 = Absolutely / 0 = Never again',
+      title: 'Atmosphere',
+      description: 'Decor and vibe. 10 = A great room to be in / 0 = Nowhere you want to sit',
       name: 'Memorability',
       type: 'number',
       validation: (Rule) => Rule.required().min(0).max(10),

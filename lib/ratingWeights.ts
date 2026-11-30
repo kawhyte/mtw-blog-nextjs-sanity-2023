@@ -1,24 +1,29 @@
 // Simple weight configurations for different review types
 
+// Dine-in and takeout reranked Nov 2026 (preview sheet "MTW Restaurant
+// Weights: now vs new").
+
 // For dine-in food experiences (foodRating schema)
 export const FOOD_WEIGHTS = {
   Flavor_and_Taste: 0.3, // 30% - Most important
-  Food_Value: 0.2, // 20%
-  Restaurant_Service: 0.15, // 15%
-  Memorability: 0.15, // 15%
-  Presentation_on_Plate: 0.1, // 10%
-  Restaurant_Cleanliness: 0.05, // 5%
-  Restaurant_Location: 0.05, // 5%
+  Food_Value: 0.22, // 22%
+  Restaurant_Service: 0.16, // 16%
+  Presentation_on_Plate: 0.12, // 12%
+  Restaurant_Cleanliness: 0.09, // 9%
+  // Shown as "Atmosphere" (decor and vibe). The field keeps its old name so
+  // existing scores carry over.
+  Memorability: 0.08, // 8%
+  Restaurant_Location: 0.03, // 3%
 }
 
 // For takeout food experiences (takeOutFoodRating schema)
 export const TAKEOUT_WEIGHTS = {
   tasteAndFlavor: 0.35, // 35% - Most important for takeout
-  foodValue: 0.25, // 25% - Value is very important for delivery
-  overallSatisfaction: 0.2, // 20% - Would order again?
-  presentation: 0.1, // 10% - How it looks when delivered
+  overallSatisfaction: 0.25, // 25% - Would we order it again?
+  foodValue: 0.18, // 18%
+  accuracy: 0.12, // 12% - Order correctness
+  presentation: 0.05, // 5% - How it looks when delivered
   packaging: 0.05, // 5% - Packaging quality
-  accuracy: 0.05, // 5% - Order correctness
 }
 
 // Reranked Nov 2026 (preview sheet "MTW Hotel Weights: now vs new"). Every
