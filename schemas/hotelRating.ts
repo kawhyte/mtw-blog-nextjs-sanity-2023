@@ -72,6 +72,8 @@ export default defineType({
     defineField({
       title: `Value · ${pct('Value')}`,
       name: 'Value',
+      description:
+        "Did it live up to what we paid and the brand's promise? Judge the price we paid that night, not the usual rate. On points, use the cash price.",
       type: 'number',
       validation: (Rule) => Rule.required().min(0).max(10),
       initialValue: 6,
