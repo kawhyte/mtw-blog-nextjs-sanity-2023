@@ -1,13 +1,13 @@
 import { format, parseISO } from 'date-fns'
 import { revisitAnchor } from 'lib/revisitSummary'
 import { revisitPhotoKey } from 'lib/visitPhotoGroups'
-import { ArrowRight, ArrowUp, Images } from 'lucide-react'
+import { ArrowUp, Images } from 'lucide-react'
 
 import { getCategoryLabel } from '@/components/ImageGallery'
 import PostBody from '@/components/PostBody'
 import SanityImage from '@/components/SanityImage'
 
-import DeltaPill from './DeltaPill'
+import ScoreChangePill from './ScoreChangePill'
 import ThenNowSlider, { type ThenNowPair } from './ThenNowSlider'
 
 interface StoryEntry {
@@ -144,10 +144,6 @@ export default function RevisitStories({
   return (
     <div className="space-y-10">
       {stories.map(({ entry, before }) => {
-        const diff =
-          Math.round(
-            (parseFloat(entry.displayRating) - parseFloat(before)) * 10,
-          ) / 10
         return (
           <section
             key={entry.visitDate}
@@ -184,14 +180,8 @@ export default function RevisitStories({
                   {fact}
                 </li>
               ))}
-              <li className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full bg-muted py-1 pl-3 pr-1.5 text-sm font-semibold tabular-nums text-foreground">
-              <span className="sr-only">Overall score went from </span>
-              {before}
-              <ArrowRight className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
-              <span className="sr-only"> to </span>
-              {entry.displayRating}
-              <span className="text-muted-foreground"> / 5</span>
-              {diff !== 0 && <DeltaPill diff={diff} />}
+              <li>
+                <ScoreChangePill from={before} to={entry.displayRating} />
               </li>
             </ul>
             {(() => {

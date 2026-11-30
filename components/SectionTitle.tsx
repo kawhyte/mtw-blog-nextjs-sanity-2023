@@ -1,4 +1,5 @@
 import cn from 'classnames'
+import type { ReactNode } from 'react'
 
 interface SectionTitleProps {
   header: string
@@ -7,6 +8,8 @@ interface SectionTitleProps {
   /** Drop the container + side padding when the title sits inside a column
       that already has its own padding (e.g. the hotel review column) */
   flush?: boolean
+  /** Shown after the title, e.g. a visit date chip */
+  badge?: ReactNode
 }
 
 export default function SectionTitle({
@@ -14,6 +17,7 @@ export default function SectionTitle({
   description,
   align = 'left',
   flush = false,
+  badge,
 }: SectionTitleProps) {
   const isCentered = align === 'center'
 
@@ -27,9 +31,11 @@ export default function SectionTitle({
         className={cn(
           'text-sm font-bold uppercase tracking-widest border-b-4 border-foreground pb-2 mb-6',
           { 'mx-auto max-w-fit': isCentered },
+          { 'flex flex-wrap items-center gap-x-3 gap-y-1': !!badge },
         )}
       >
         {header}
+        {badge}
       </h2>
 
       {description && (
