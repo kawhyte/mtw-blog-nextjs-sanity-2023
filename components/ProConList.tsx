@@ -10,6 +10,7 @@ import React from 'react'
 
 import { Spoiler } from '@/components/ui/spoiler'
 
+import { VisitDateChip } from './review/FirstStay'
 import SectionTitle from './SectionTitle'
 
 const VerdictText = ({ content }: { content: any }) => (
@@ -148,11 +149,14 @@ export default function ProConList({
   negatives,
   verdict2,
   layout = 'columns',
+  visitLabel,
 }: {
   positives?: string[]
   negatives?: string[]
   verdict2?: any
   layout?: 'columns' | 'verdictFirst'
+  /** On revisited reviews, e.g. "Apr 2021 stay" */
+  visitLabel?: string
 }) {
   const showPositives = positives && positives.length > 0
   const showNegatives = negatives && negatives.length > 0
@@ -165,7 +169,11 @@ export default function ProConList({
   if (layout === 'verdictFirst') {
     return (
       <section className="@container my-10">
-        <SectionTitle header={'The Bottom Line'} flush />
+        <SectionTitle
+          header={'The Bottom Line'}
+          flush
+          badge={visitLabel && <VisitDateChip label={visitLabel} />}
+        />
         <div className="flex flex-col gap-6">
           {showVerdict && (
             <InfoBox
@@ -202,7 +210,10 @@ export default function ProConList({
 
   return (
     <section className="my-12">
-      <SectionTitle header={'The Bottom Line'} />
+      <SectionTitle
+        header={'The Bottom Line'}
+        badge={visitLabel && <VisitDateChip label={visitLabel} />}
+      />
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {showPositives && (

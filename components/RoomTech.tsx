@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import React from 'react'
 
+import { VisitDateChip } from './review/FirstStay'
 import SectionTitle from './SectionTitle'
 
 // --- Themed Data Definitions ---
@@ -172,12 +173,15 @@ const RoomTech = ({
   roomAmenitiesAvailiable,
   parking,
   breakfast,
+  visitMonth,
 }: {
   speed?: number
   techAvailable?: any
   roomAmenitiesAvailiable?: any
   parking?: { parkingType?: string; dailyCost?: number }
   breakfast?: string
+  /** On revisited reviews, the first visit's month, e.g. "Apr 2021" */
+  visitMonth?: string
 }) => {
   const speedTier =
     speedTiers.find((tier) => speed >= tier.threshold) ||
@@ -195,7 +199,11 @@ const RoomTech = ({
     // @container: the card grid follows the width this section actually gets
     // (narrow next to the hotel review's side panel), not the screen width
     <section className="@container my-12">
-      <SectionTitle header={'Technology & Amenities'} flush />
+      <SectionTitle
+        header={'Technology & Amenities'}
+        flush
+        badge={visitMonth && <VisitDateChip label={`${visitMonth} stay`} />}
+      />
       <div>
         <div className="grid grid-cols-1 gap-6 @2xl:grid-cols-2 @5xl:grid-cols-3">
           {/* --- Internet Speed Card --- */}
@@ -217,6 +225,11 @@ const RoomTech = ({
                 Mbps
               </span>
             </div>
+            {visitMonth && (
+              <p className="mt-2 text-xs font-semibold text-muted-foreground">
+                Tested {visitMonth}
+              </p>
+            )}
             <p className="mt-4 mb-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
               Can you...
             </p>

@@ -9,13 +9,14 @@ import PostTitle from 'components/PostTitle'
 import ProConList from 'components/ProConList'
 import RoomTech from 'components/RoomTech'
 import VideoPlayer from 'components/Youtube'
+import { format, parseISO } from 'date-fns'
 import { calculateRating } from 'lib/calculateRating'
 import * as demo from 'lib/demo.data'
 import { isHotelTier } from 'lib/hotelTierGuide'
 import { withInternetRating } from 'lib/mbpsToRating'
 import { computeTimelineEntries, getEffectiveRating } from 'lib/mergeRatings'
 import { HOTEL_WEIGHTS } from 'lib/ratingWeights'
-import { revisitSummary } from 'lib/revisitSummary'
+import { revisitAnchor, revisitSummary } from 'lib/revisitSummary'
 import type { HotelReview, Settings } from 'lib/sanity.queries'
 import { buildVisitPhotoGroups } from 'lib/visitPhotoGroups'
 import {
@@ -39,6 +40,7 @@ import HelpfulTip from './HelpfulTip'
 import HeroPhotoGallery from './HeroPhotoGallery'
 import NearestArenaLink from './NearestArenaLink'
 import ResortFeeCard from './ResortFeeCard'
+import { FirstStayNote } from './review/FirstStay'
 import { ReviewActionBar } from './review/ReviewActions'
 import ReviewSummaryPanel, {
   type ReviewChip,
@@ -207,6 +209,14 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
     setGalleryVisit(key)
     openModal()
   }
+
+  // Revisited: the verdict, likes, tech and amenities are still from the
+  // first stay, so those sections get the first visit's month
+  const latestRevisit = timelineEntries[0]
+  const firstStayMonth =
+    latestRevisit && hotelReview.date
+      ? format(parseISO(hotelReview.date), 'MMM yyyy')
+      : undefined
 
   // Summary panel: overall score, the place's name (for Directions/Share)
   // and the key facts as chips
@@ -413,7 +423,32 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
                   </Section>
                 )}
 
+              {firstStayMonth && latestRevisit && (
+                <FirstStayNote
+                  month={firstStayMonth}
+                  revisitMonth={format(
+                    parseISO(latestRevisit.visitDate),
+                    'MMM yyyy',
+                  )}
+                  // Only revisits with a write-up get their own section
+                  revisitHref={
+                    latestRevisit.summary && latestRevisit.notes?.length
+                      ? `#${revisitAnchor(latestRevisit.visitDate)}`
+                      : '#visit-history'
+                  }
+                  score={
+                    originalRatingResult && overall
+                      ? {
+                          first: originalRatingResult.displayRating,
+                          now: overall.displayRating,
+                        }
+                      : undefined
+                  }
+                />
+              )}
+
               <ProConList
+                visitLabel={firstStayMonth && `${firstStayMonth} stay`}
                 positives={hotelReview.positives}
                 negatives={hotelReview.negatives}
                 verdict2={hotelReview.verdict}
@@ -437,6 +472,7 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
                 roomAmenitiesAvailiable={hotelReview.roomAmenities}
                 parking={hotelReview.parking}
                 breakfast={hotelReview.breakfast}
+                visitMonth={firstStayMonth}
               />
 
               {/* Skip the article block when there's no write-up, so it
