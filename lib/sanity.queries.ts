@@ -513,7 +513,13 @@ export const independentHotelReviewFields = groq`
         asset->{ _id, metadata { lqip, dimensions { width, height } } }
       }
     },
-    ratingUpdates
+    ratingUpdates,
+    room,
+    internetSpeed,
+    positives,
+    negatives,
+    youtube,
+    techRating
   },
   nearestArena-> {
     name,
@@ -726,6 +732,13 @@ export interface HotelReview {
     highlights?: string[]
     notes?: any[]
     photos?: GalleryImage[]
+    /** Set only when this visit was in a different room */
+    room?: string
+    internetSpeed?: number
+    positives?: string[]
+    negatives?: string[]
+    youtube?: string
+    techRating?: Record<string, string>
     ratingUpdates?: Partial<{
       Location: number
       Bed_Comfort: number

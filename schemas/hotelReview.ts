@@ -592,6 +592,46 @@ export default defineType({
               type: 'array',
               of: [revisitPhotoItem(...GALLERY_ARGS)],
             }),
+            // Optional details for a revisit in a different room. Each one
+            // shows in the revisit section; leave blank when nothing changed.
+            defineField({
+              name: 'room',
+              title: 'Room (optional)',
+              description:
+                'Fill in only if this visit was in a different room, e.g. "Presidential Suite | Room 1112". Shows as a "Different room" chip.',
+              type: 'string',
+              validation: (rule) => rule.max(45),
+            }),
+            defineField({
+              name: 'internetSpeed',
+              title: 'Internet Speed (Mbps, optional)',
+              description:
+                'Measured speed on this visit. Shows as a "Wi-Fi 30 to 110 Mbps" chip.',
+              type: 'number',
+              validation: (rule) => rule.min(0),
+            }),
+            defineField({
+              ...positivesField('visit'),
+              title: 'What we loved (optional)',
+              validation: undefined,
+            }),
+            defineField({
+              ...negativesField('visit'),
+              title: "What we didn't like (optional)",
+            }),
+            defineField({
+              name: 'youtube',
+              title: 'Youtube URL (optional)',
+              description:
+                'A video from this visit. Shows in the revisit section.',
+              type: 'string',
+            }),
+            defineField({
+              name: 'techRating',
+              title: 'Technology in the room (optional)',
+              description: 'Only if this visit was in a different room.',
+              type: 'techRating',
+            }),
             defineField({
               // Keys must match the `hotelRating` object's field names exactly
               // (mixed case like Bed_Comfort is how the data is stored).
