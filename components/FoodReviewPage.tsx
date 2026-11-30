@@ -232,6 +232,7 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
 
       <ReviewStructuredData
         review={foodReview}
+        currentRating={effectiveRating as Record<string, number | undefined>}
         reviewType="food"
         pageUrl={`${process.env.NEXT_PUBLIC_SITE_URL}/food/${slug}`}
         imageUrl={
@@ -448,6 +449,7 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
                 <Section spacing="tight" as="div">
                   <VideoPlayer
                     url={foodReview.youtube}
+                    videoName={`${foodReview.title} video`}
                     documentDate={foodReview.date}
                     videoDescription={
                       foodReview.seoExcerpt ||
