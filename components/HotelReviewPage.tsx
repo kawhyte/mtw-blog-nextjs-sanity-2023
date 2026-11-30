@@ -239,7 +239,10 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
         tone: 'dark' as const,
       },
     hotelReview.room && { label: hotelReview.room, tone: 'indigo' as const },
-    hotelReview.date && { label: `Stayed ${formatDate(hotelReview.date)}` },
+    // Next to "Revisited <month>", plain "Stayed" would read as the latest stay
+    hotelReview.date && {
+      label: `${latestRevisit ? 'First stay' : 'Stayed'} ${formatDate(hotelReview.date)}`,
+    },
     hotelReview.wouldReturn && {
       label: WOULD_RETURN_CONFIG[hotelReview.wouldReturn].label,
       tone:
