@@ -1,6 +1,15 @@
 import { defineField, defineType } from 'sanity'
 
+import { HOTEL_WEIGHTS } from '../lib/ratingWeights'
 import { MbpsInternetInput } from '../plugins/MbpsInternetInput'
+import {
+  TierGuideObjectInput,
+  TierGuideRatingInput,
+} from '../plugins/TierGuideInput'
+
+// Field titles show each rating's share of the overall score
+const pct = (key: keyof typeof HOTEL_WEIGHTS) =>
+  `${Math.round(HOTEL_WEIGHTS[key] * 100)}%`
 
 export default defineType({
   name: 'hotelRating',
@@ -12,8 +21,9 @@ export default defineType({
   options: {
     collapsible: true,
     collapsed: false,
-    columns: 3,
   },
+  // The tier note and per-rating guide come from lib/hotelTierGuide.ts
+  components: { input: TierGuideObjectInput },
   initialValue: {
     Bed_Comfort: 6,
     Gym: 0,
@@ -25,11 +35,61 @@ export default defineType({
     Service: 6,
     Value: 6,
   },
+  // Ordered by weight, heaviest first
   fields: [
     defineField({
+      title: `Location · ${pct('Location')}`,
+      name: 'Location',
+      type: 'number',
+      validation: (Rule) => Rule.required().min(0).max(10),
+      initialValue: 6,
+      components: { input: TierGuideRatingInput },
+    }),
+    defineField({
+      title: `Bed Comfort · ${pct('Bed_Comfort')}`,
+      name: 'Bed_Comfort',
+      type: 'number',
+      validation: (Rule) => Rule.required().min(0).max(10),
+      initialValue: 6,
+      components: { input: TierGuideRatingInput },
+    }),
+    defineField({
+      title: `Service · ${pct('Service')}`,
+      name: 'Service',
+      type: 'number',
+      validation: (Rule) => Rule.required().min(0).max(10),
+      initialValue: 6,
+      components: { input: TierGuideRatingInput },
+    }),
+    defineField({
+      title: `Room Cleanliness · ${pct('Room_Cleanliness')}`,
+      name: 'Room_Cleanliness',
+      type: 'number',
+      validation: (Rule) => Rule.required().min(0).max(10),
+      initialValue: 6,
+      components: { input: TierGuideRatingInput },
+    }),
+    defineField({
+      title: `Value · ${pct('Value')}`,
+      name: 'Value',
+      type: 'number',
+      validation: (Rule) => Rule.required().min(0).max(10),
+      initialValue: 6,
+      components: { input: TierGuideRatingInput },
+    }),
+    defineField({
+      title: `Room Amenities (TV, coffee machine etc.) · ${pct('Room_Amenities')}`,
+      name: 'Room_Amenities',
+      type: 'number',
+      validation: (Rule) => Rule.required().min(0).max(10),
+      initialValue: 6,
+      components: { input: TierGuideRatingInput },
+    }),
+    defineField({
       name: 'internetSpeed',
-      title: 'Internet Speed (Mbps)',
-      description: 'Measured speed in Mbps, set to 0 for no internet.',
+      title: `Internet Speed (Mbps) · ${pct('Internet_Speed')}`,
+      description:
+        'Measured speed in Mbps, set to 0 for no internet. The rating is set from this.',
       type: 'number',
       validation: (Rule) => Rule.min(0),
       components: { input: MbpsInternetInput },
@@ -43,62 +103,22 @@ export default defineType({
       initialValue: 0,
     }),
     defineField({
-      title: 'Location of Hotel',
-      name: 'Location',
-      type: 'number',
-      validation: (Rule) => Rule.required().min(0).max(10),
-      initialValue: 6,
-    }),
-    defineField({
-      title: 'Room Cleanliness',
-      name: 'Room_Cleanliness',
-      type: 'number',
-      validation: (Rule) => Rule.required().min(0).max(10),
-      initialValue: 6,
-    }),
-    defineField({
-      title: 'Hotel Service',
-      name: 'Service',
-      type: 'number',
-      validation: (Rule) => Rule.required().min(0).max(10),
-      initialValue: 6,
-    }),
-    defineField({
-      title: 'Bed Comfort',
-      name: 'Bed_Comfort',
-      type: 'number',
-      validation: (Rule) => Rule.required().min(0).max(10),
-      initialValue: 6,
-    }),
-    defineField({
-      title: 'Room Amenities (TV, Coffee machine etc.)',
-      name: 'Room_Amenities',
-      type: 'number',
-      validation: (Rule) => Rule.required().min(0).max(10),
-      initialValue: 6,
-    }),
-    defineField({
-      title: 'Hotel Gym',
-      description: 'Set to 0 if there is no gym',
+      title: `Gym · ${pct('Gym')}`,
       name: 'Gym',
+      description: 'Set to 0 if there is no gym',
       type: 'number',
       validation: (Rule) => Rule.required().min(0).max(10),
       initialValue: 0,
+      components: { input: TierGuideRatingInput },
     }),
     defineField({
-      title: 'Hotel Pool',
-      description: 'Set to 0 if there is no pool',
+      title: `Pool · ${pct('Pool')}`,
       name: 'Pool',
+      description: 'Set to 0 if there is no pool',
       type: 'number',
       validation: (Rule) => Rule.required().min(0).max(10),
       initialValue: 0,
-    }),
-    defineField({
-      title: 'Hotel Value',
-      name: 'Value',
-      type: 'number',
-      validation: (Rule) => Rule.required().min(0).max(10),
-      initialValue: 6,
+      components: { input: TierGuideRatingInput },
     }),
   ],
 })
