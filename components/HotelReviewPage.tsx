@@ -497,6 +497,10 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
                     originalDisplayRating={originalRatingResult.displayRating}
                     onOpenPhotos={openVisitPhotos}
                     originalDate={hotelReview.date}
+                    originalInternetSpeed={hotelReview.internetSpeed}
+                    details={Object.fromEntries(
+                      (hotelReview.revisits ?? []).map((r) => [r.visitDate, r]),
+                    )}
                   />
                 </Section>
               )}

@@ -52,7 +52,7 @@ const VerdictText = ({ content }: { content: any }) => (
 const boxHeight = 390 // Max height for spoiler content before collapsing
 
 // --- Reusable Internal Component for Pro/Con/Verdict Boxes ---
-const InfoBox = ({
+export const InfoBox = ({
   title,
   icon,
   color,

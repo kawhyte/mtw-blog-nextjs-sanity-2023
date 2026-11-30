@@ -68,6 +68,15 @@ const config = {
         destination: '/food?type=favourites',
         permanent: true,
       },
+      // The Presidential Suite stay is now the Dec 2021 revisit on the main
+      // Lake Tahoe review
+      {
+        source:
+          '/hotel/hyatt-regency-lake-tahoe-resort-presidential-suite-review',
+        destination:
+          '/hotel/hyatt-regency-lake-tahoe-resort-spa-and-casino-review#revisit-2021-12-15',
+        permanent: true,
+      },
     ]
   },
 

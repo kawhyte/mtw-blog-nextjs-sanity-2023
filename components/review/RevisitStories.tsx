@@ -1,11 +1,13 @@
 import { format, parseISO } from 'date-fns'
 import { revisitAnchor } from 'lib/revisitSummary'
 import { revisitPhotoKey } from 'lib/visitPhotoGroups'
-import { ArrowUp, Images } from 'lucide-react'
+import { ArrowUp, Images, ThumbsDown, ThumbsUp } from 'lucide-react'
 
 import { getCategoryLabel } from '@/components/ImageGallery'
 import PostBody from '@/components/PostBody'
+import { InfoBox } from '@/components/ProConList'
 import SanityImage from '@/components/SanityImage'
+import VideoPlayer from '@/components/Youtube'
 
 import ScoreChangePill from './ScoreChangePill'
 import ThenNowSlider, { type ThenNowPair } from './ThenNowSlider'
@@ -20,6 +22,15 @@ interface StoryEntry {
   displayRating: string
 }
 
+/** Optional extras a revisit can carry, e.g. a stay in a different room */
+export interface RevisitDetails {
+  room?: string
+  internetSpeed?: number
+  positives?: string[]
+  negatives?: string[]
+  youtube?: string
+}
+
 interface RevisitStoriesProps {
   /** Revisits newest first, as the timeline gets them */
   entries: StoryEntry[]
@@ -28,6 +39,10 @@ interface RevisitStoriesProps {
   originalDate?: string
   /** Opens "Show all photos" on one visit's photos */
   onOpenPhotos?: (visitKey: string) => void
+  /** Extras per revisit, keyed by visitDate */
+  details?: Record<string, RevisitDetails>
+  /** First visit's measured Wi-Fi, for the "Wi-Fi 30 to 110 Mbps" chip */
+  originalInternetSpeed?: number
 }
 
 /** Split the write-up after its first section, so photos sit near the top */
@@ -130,6 +145,8 @@ export default function RevisitStories({
   originalDisplayRating,
   originalDate,
   onOpenPhotos,
+  details = {},
+  originalInternetSpeed,
 }: RevisitStoriesProps) {
   const stories = entries
     .map((entry, i) => ({
@@ -144,12 +161,51 @@ export default function RevisitStories({
   return (
     <div className="space-y-10">
       {stories.map(({ entry, before }) => {
+        const extra = details[entry.visitDate] ?? {}
+        const month = format(parseISO(entry.visitDate), 'MMM yyyy')
+        // Chips for what this visit's extras say, before the written facts
+        const autoFacts = [
+          extra.room && `Different room: ${extra.room}`,
+          extra.internetSpeed != null &&
+            (originalInternetSpeed
+              ? `Wi-Fi ${originalInternetSpeed} to ${extra.internetSpeed} Mbps`
+              : `Wi-Fi ${extra.internetSpeed} Mbps`),
+        ].filter(Boolean) as string[]
+        const lists = (extra.positives?.length || extra.negatives?.length) && (
+          <div className="my-6 grid grid-cols-1 gap-4 @xl:grid-cols-2">
+            {!!extra.positives?.length && (
+              <InfoBox
+                title="What We Loved"
+                icon={<ThumbsUp />}
+                color="success"
+                items={extra.positives}
+              />
+            )}
+            {!!extra.negatives?.length && (
+              <InfoBox
+                title="What We Didn't Like"
+                icon={<ThumbsDown />}
+                color="destructive"
+                items={extra.negatives}
+              />
+            )}
+          </div>
+        )
+        const video = extra.youtube && (
+          <div className="my-6">
+            <VideoPlayer
+              url={extra.youtube}
+              videoName={`${month} revisit video`}
+              documentDate={entry.visitDate}
+            />
+          </div>
+        )
         return (
           <section
             key={entry.visitDate}
             id={revisitAnchor(entry.visitDate)}
             aria-labelledby={`${revisitAnchor(entry.visitDate)}-title`}
-            className="scroll-mt-24 rounded-2xl border border-border bg-card p-5 sm:p-7"
+            className="@container scroll-mt-24 rounded-2xl border border-border bg-card p-5 sm:p-7"
           >
             <div className="flex flex-wrap items-center justify-between gap-x-3">
               <span className="text-xs font-extrabold uppercase tracking-[0.12em] text-muted-foreground">
@@ -172,21 +228,22 @@ export default function RevisitStories({
             </h2>
             {/* Quick facts first, then the overall score change */}
             <ul className="mt-3 flex flex-wrap items-center gap-2">
-              {(entry.highlights ?? []).filter(Boolean).map((fact) => (
-                <li
-                  key={fact}
-                  className="inline-flex min-h-[32px] items-center rounded-full bg-muted px-3 text-sm font-semibold text-foreground"
-                >
-                  {fact}
-                </li>
-              ))}
+              {[...autoFacts, ...(entry.highlights ?? []).filter(Boolean)].map(
+                (fact) => (
+                  <li
+                    key={fact}
+                    className="inline-flex min-h-[32px] items-center rounded-full bg-muted px-3 text-sm font-semibold text-foreground"
+                  >
+                    {fact}
+                  </li>
+                ),
+              )}
               <li>
                 <ScoreChangePill from={before} to={entry.displayRating} />
               </li>
             </ul>
             {(() => {
               const photos = (entry.photos ?? []).filter((p) => p?.asset)
-              const month = format(parseISO(entry.visitDate), 'MMM yyyy')
               const open = onOpenPhotos
                 ? () => onOpenPhotos(revisitPhotoKey(entry.visitDate))
                 : undefined
@@ -194,6 +251,8 @@ export default function RevisitStories({
                 return (
                   <div className="mt-4">
                     <PostBody content={entry.notes} flush />
+                    {lists}
+                    {video}
                   </div>
                 )
               const [first, rest] = splitNotes(entry.notes ?? [])
@@ -221,6 +280,7 @@ export default function RevisitStories({
               return (
                 <div className="mt-4">
                   <PostBody content={first} flush />
+                  {lists}
                   <VisitPhotos photos={photos} month={month} onOpen={open} />
                   {pairs.length > 0 && (
                     <ThenNowSlider
@@ -234,6 +294,7 @@ export default function RevisitStories({
                     />
                   )}
                   {rest.length > 0 && <PostBody content={rest} flush />}
+                  {video}
                 </div>
               )
             })()}
