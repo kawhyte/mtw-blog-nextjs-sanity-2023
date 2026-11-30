@@ -114,6 +114,11 @@ export function calculateRating(
   // Convert 10-point score to 5-point display value with strict 1-decimal formatting
   const displayRating = (Math.round((numericalRating / 2) * 10) / 10).toFixed(1)
 
+  // Label and colour follow the score readers see, so a displayed 4.0 always
+  // says Great. Sorting still uses the exact numericalRating. Arenas work the
+  // same way (lib/calculateArenaRating.ts).
+  const shownRating = parseFloat(displayRating) * 2
+
   const sortedThresholds =
     ratingThresholds === defaultRatingThresholds
       ? _sortedDefaultThresholds
@@ -125,7 +130,7 @@ export function calculateRating(
     ratingThresholds[sortedThresholds[sortedThresholds.length - 1]]
 
   for (const threshold of sortedThresholds) {
-    if (numericalRating >= threshold) {
+    if (shownRating >= threshold) {
       textRating = ratingThresholds[threshold]
       break
     }
@@ -133,7 +138,7 @@ export function calculateRating(
 
   let color: string | undefined
   for (const threshold of _sortedDefaultColors) {
-    if (numericalRating >= threshold) {
+    if (shownRating >= threshold) {
       color = ratingColorMap[threshold]
       break
     }
@@ -141,7 +146,7 @@ export function calculateRating(
 
   let textColor: string | undefined
   for (const threshold of _sortedDefaultTextColors) {
-    if (numericalRating >= threshold) {
+    if (shownRating >= threshold) {
       textColor = ratingTextColorMap[threshold]
       break
     }
