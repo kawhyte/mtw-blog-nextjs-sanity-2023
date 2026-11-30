@@ -271,6 +271,9 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
       <ReviewStructuredData
         review={hotelReview}
         reviewType="hotel"
+        currentRating={
+          effectiveHotelRating as Record<string, number | undefined>
+        }
         pageUrl={`${process.env.NEXT_PUBLIC_SITE_URL}/hotel/${typeof hotelReview.slug === 'string' ? hotelReview.slug : (hotelReview.slug as any)?.current || ''}`}
         imageUrl={
           hotelReview.coverImage
@@ -523,6 +526,7 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
                 <Section spacing="tight" as="div">
                   <VideoPlayer
                     url={hotelReview.youtube}
+                    videoName={`${placeName} video`}
                     documentDate={hotelReview.date}
                     videoDescription={
                       hotelReview.seoExcerpt ||

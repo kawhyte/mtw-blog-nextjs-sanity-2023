@@ -14,6 +14,8 @@ interface VideoPlayerProps {
   url: string
   /** Optional title to display above the video */
   title?: string
+  /** Name for search engines when no title is shown, e.g. "Hyatt Centric Mountain View video" */
+  videoName?: string
   /** ISO date string of the parent document, used as VideoObject uploadDate */
   documentDate?: string
   /** Short description of the video content */
@@ -49,7 +51,7 @@ declare global {
  * A component to display a single YouTube video responsively using ReactPlayer
  * or an Instagram post/reel using the official embed code (without caption).
  */
-const VideoPlayer: React.FC<VideoPlayerProps> = ({ url, title, documentDate, videoDescription }) => {
+const VideoPlayer: React.FC<VideoPlayerProps> = ({ url, title, videoName, documentDate, videoDescription }) => {
   // --- Validate URL and Determine Type ---
   const isValidUrl = useMemo(() => {
     if (!url) return false
@@ -117,7 +119,7 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ url, title, documentDate, vid
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'VideoObject',
-              name: title || 'Meet the Whytes Video',
+              name: title || videoName || 'Meet the Whytes Video',
               description:
                 videoDescription ||
                 `${title ? title + '. ' : ''}Video from Meet the Whytes NBA & WNBA arena travel blog.`,

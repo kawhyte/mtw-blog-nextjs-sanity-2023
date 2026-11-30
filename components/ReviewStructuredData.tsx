@@ -14,6 +14,8 @@ interface ReviewStructuredDataProps {
   reviewType: 'hotel' | 'food'
   pageUrl: string
   imageUrl: string
+  /** The rating after any revisits (what the page shows). Defaults to the first visit's. */
+  currentRating?: Record<string, number | undefined>
 }
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || ''
@@ -23,25 +25,58 @@ export default function ReviewStructuredData({
   reviewType,
   pageUrl,
   imageUrl,
+  currentRating,
 }: ReviewStructuredDataProps) {
-  // Calculate overall rating
+  // The same overall score the page shows, so a revisit updates it here too
   const rating =
     reviewType === 'hotel'
       ? calculateRating(
-          withInternetRating(
-            (review as HotelReview).hotelRating as Record<string, number | undefined>,
-            (review as HotelReview).internetSpeed,
-          ),
+          currentRating ??
+            withInternetRating(
+              (review as HotelReview).hotelRating as Record<
+                string,
+                number | undefined
+              >,
+              (review as HotelReview).internetSpeed,
+            ),
           HOTEL_WEIGHTS,
         )
       : calculateRating(
-          (review as FoodReview).diningType === 'takeout'
-            ? (review as FoodReview).takeoutRating
-            : (review as FoodReview).foodRating,
+          currentRating ??
+            ((review as FoodReview).diningType === 'takeout'
+              ? (review as FoodReview).takeoutRating
+              : (review as FoodReview).foodRating),
           (review as FoodReview).diningType === 'takeout'
             ? TAKEOUT_WEIGHTS
             : FOOD_WEIGHTS,
         )
+
+  // "Hyatt Centric Mountain View Review" names the review, not the hotel
+  const placeName = (review.title ?? '')
+    .replace(/\s+((hotel|restaurant)\s+)?review$/i, '')
+    .trim()
+  // A revisit is the latest change to the review
+  const lastVisit = [
+    review.date,
+    ...(review.revisits ?? []).map((r) => r.visitDate),
+  ]
+    .filter(Boolean)
+    .sort()
+    .pop()
+
+  const verdictText = Array.isArray(review.verdict)
+    ? review.verdict
+        .map((block: any) =>
+          block._type === 'block'
+            ? block.children?.map((child: any) => child.text).join('')
+            : '',
+        )
+        .join(' ')
+    : review.verdict
+  // On a revisit, lead with what we found last time
+  const latestSummary = [...(review.revisits ?? [])]
+    .sort((a, b) => (a.visitDate < b.visitDate ? 1 : -1))
+    .find((r: any) => r.summary)?.summary as string | undefined
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -49,16 +84,8 @@ export default function ReviewStructuredData({
     '@id': pageUrl,
     itemReviewed: {
       '@type': reviewType === 'hotel' ? 'Hotel' : 'Restaurant',
-      name: review.title,
+      name: placeName,
       ...(review.location && { address: review.location }),
-      ...(reviewType === 'hotel' && {
-        starRating: {
-          '@type': 'Rating',
-          ratingValue: rating.numericalRating.toFixed(1),
-          bestRating: '10',
-          worstRating: '1',
-        },
-      }),
       ...(reviewType === 'food' && {
         servesCuisine: 'Various',
         priceRange: '$-$$$$',
@@ -80,75 +107,21 @@ export default function ReviewStructuredData({
       },
     },
     datePublished: review.date,
-    dateModified: review.date,
+    dateModified: lastVisit ?? review.date,
+    // Same number and scale readers see on the page, e.g. 3.7 out of 5
     reviewRating: {
       '@type': 'Rating',
-      ratingValue: rating.numericalRating.toFixed(1),
-      bestRating: '10',
-      worstRating: '1',
+      ratingValue: rating.displayRating,
+      bestRating: '5',
+      worstRating: '0',
       description: rating.textRating,
     },
-    headline: `${review.title} Review - NBA Arena ${reviewType === 'hotel' ? 'Hotel' : 'Food'} Guide`,
-    reviewBody: review.verdict
-      ? Array.isArray(review.verdict)
-        ? review.verdict
-            .map((block: any) =>
-              block._type === 'block'
-                ? block.children?.map((child: any) => child.text).join('')
-                : '',
-            )
-            .join(' ')
-        : review.verdict
-      : `Detailed review of ${review.title} for NBA arena travelers.`,
+    headline: `${placeName} review`,
+    reviewBody:
+      [latestSummary, verdictText].filter(Boolean).join(' ') ||
+      `Our review of ${placeName}.`,
     url: pageUrl,
     image: imageUrl,
-    ...(reviewType === 'hotel' && {
-      additionalProperty: [
-        {
-          '@type': 'PropertyValue',
-          name: 'Location Rating',
-          value: (review as HotelReview).hotelRating?.Location || 'N/A',
-        },
-        {
-          '@type': 'PropertyValue',
-          name: 'Service Rating',
-          value: (review as HotelReview).hotelRating?.Service || 'N/A',
-        },
-        {
-          '@type': 'PropertyValue',
-          name: 'Value Rating',
-          value: (review as HotelReview).hotelRating?.Value || 'N/A',
-        },
-      ],
-    }),
-    ...(reviewType === 'food' && {
-      additionalProperty: [
-        {
-          '@type': 'PropertyValue',
-          name: 'Food Quality',
-          value:
-            (review as FoodReview).foodRating?.FoodQuality ||
-            (review as FoodReview).takeoutRating?.FoodQuality ||
-            'N/A',
-        },
-        {
-          '@type': 'PropertyValue',
-          name: 'Service',
-          value:
-            (review as FoodReview).foodRating?.Service ||
-            (review as FoodReview).takeoutRating?.Service ||
-            'N/A',
-        },
-        {
-          '@type': 'PropertyValue',
-          name: 'Value',
-          value:
-            (review as FoodReview).foodRating?.Value ||
-            (review as FoodReview).takeoutRating?.Value ||
-            'N/A',
-        },
-      ],
-    }),
   }
 
   return (
