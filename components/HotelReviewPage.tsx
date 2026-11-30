@@ -11,6 +11,7 @@ import RoomTech from 'components/RoomTech'
 import VideoPlayer from 'components/Youtube'
 import { calculateRating } from 'lib/calculateRating'
 import * as demo from 'lib/demo.data'
+import { isHotelTier } from 'lib/hotelTierGuide'
 import { withInternetRating } from 'lib/mbpsToRating'
 import { computeTimelineEntries, getEffectiveRating } from 'lib/mergeRatings'
 import { HOTEL_WEIGHTS } from 'lib/ratingWeights'
@@ -43,6 +44,7 @@ import ReviewSummaryPanel, {
   type ReviewChip,
 } from './review/ReviewSummaryPanel'
 import RevisitStories from './review/RevisitStories'
+import TierScoreNote from './review/TierScoreNote'
 import ReviewBlurb from './ReviewBlurb'
 import ReviewRating from './ReviewRating'
 import ReviewStructuredData from './ReviewStructuredData'
@@ -216,11 +218,16 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
     : null
   const reviewTitle = hotelReview.title || 'Hotel Review'
   const placeName = reviewTitle.replace(/\s+(hotel\s+)?review$/i, '').trim()
+  const tier = isHotelTier(hotelReview.category)
+    ? hotelReview.category
+    : undefined
   const chips: ReviewChip[] = [
-    hotelReview.category && {
-      label: hotelReview.category.replace(/\b\w/g, (c) => c.toUpperCase()),
-      tone: 'dark' as const,
-    },
+    // A known tier shows as the "Scored as" line instead of a chip
+    hotelReview.category &&
+      !tier && {
+        label: hotelReview.category.replace(/\b\w/g, (c) => c.toUpperCase()),
+        tone: 'dark' as const,
+      },
     hotelReview.room && { label: hotelReview.room, tone: 'indigo' as const },
     hotelReview.date && { label: `Stayed ${formatDate(hotelReview.date)}` },
     hotelReview.wouldReturn && {
@@ -322,6 +329,21 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
                     : undefined
                 }
                 chips={chips}
+                subtitle={
+                  tier ? (
+                    <TierScoreNote
+                      tier={tier}
+                      score={
+                        overall
+                          ? {
+                              displayRating: overall.displayRating,
+                              textRating: overall.textRating,
+                            }
+                          : undefined
+                      }
+                    />
+                  ) : undefined
+                }
                 footnote={
                   hotelReview.bestFor && hotelReview.bestFor.length > 0 ? (
                     <>

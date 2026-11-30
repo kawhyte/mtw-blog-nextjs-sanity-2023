@@ -49,6 +49,12 @@ function generateSiteMap(
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>${baseUrl}/hotels/how-we-score</loc>
+    <lastmod>${new Date().toISOString()}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>${baseUrl}/food</loc>
     <lastmod>${new Date().toISOString()}</lastmod>
     <changefreq>weekly</changefreq>
