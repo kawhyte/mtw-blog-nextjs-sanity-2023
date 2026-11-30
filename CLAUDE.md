@@ -75,7 +75,7 @@ This is a Next.js blog with Sanity CMS backend focused on travel content (hotels
 
 The app uses a sophisticated weighted rating system:
 
-- Hotel ratings: Location (20%), Bed Comfort (20%), Service (15%), Value (10%), etc.
+- Hotel ratings: Location (20%), Bed Comfort (18%), Service (14%), Cleanliness (13%), Value (12%), Room Amenities (8%), Internet (7%), Gym (5%), Pool (3%), in `lib/ratingWeights.ts`
 - Food ratings: Different weights for dine-in vs takeout experiences
 - Arena ratings: Custom rating categories for NBA venues
 - Rating utilities in `lib/` handle calculations and text conversions

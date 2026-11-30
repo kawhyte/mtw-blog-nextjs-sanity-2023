@@ -6,21 +6,15 @@ import {
   stripDashes,
   trimToSentence,
 } from '../../lib/gemini-voice'
-import { ARENA_WEIGHTS } from '../../lib/ratingWeights'
+import {
+  ARENA_WEIGHTS,
+  HOTEL_WEIGHTS as SHARED_HOTEL_WEIGHTS,
+} from '../../lib/ratingWeights'
 
 // --- Weight configs (arena weights come from lib/ratingWeights.ts) ---
 
-const HOTEL_WEIGHTS: Record<string, number> = {
-  Location: 0.25,
-  Bed_Comfort: 0.25,
-  Service: 0.15,
-  Value: 0.15,
-  Room_Cleanliness: 0.1,
-  Room_Amenities: 0.05,
-  Internet_Speed: 0.03,
-  Gym: 0.01,
-  Pool: 0.01,
-}
+// One shared set, so the verdict always matches the score on the page
+const HOTEL_WEIGHTS: Record<string, number> = SHARED_HOTEL_WEIGHTS
 
 const FOOD_WEIGHTS: Record<string, number> = {
   Flavor_and_Taste: 0.3,
