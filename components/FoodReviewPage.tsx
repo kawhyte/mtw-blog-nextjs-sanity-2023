@@ -49,6 +49,7 @@ import BreadcrumbStructuredData from './BreadcrumbStructuredData'
 import HelpfulTip from './HelpfulTip'
 import NearestArenaLink from './NearestArenaLink'
 import DishCard, { dishPrice, type FoodReviewDish } from './review/DishCard'
+import QuickBiteRanking from './review/QuickBiteRanking'
 import { ReviewActionBar } from './review/ReviewActions'
 import ReviewSummaryPanel, {
   type ReviewChip,
@@ -376,6 +377,9 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
                 </section>
               )}
 
+              {/* Quick bites lead with what we ate, ranked */}
+              {isQuickBite && <QuickBiteRanking dishes={dishes} />}
+
               {effectiveRating && (
                 <ReviewRating
                   ratings={effectiveRating}
@@ -416,7 +420,7 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
                   sections around it), no extra wrapper */}
               <HelpfulTip tip={foodReview.tip} />
 
-              {dishes.length > 0 && (
+              {!isQuickBite && dishes.length > 0 && (
                 <section className="my-10">
                   <SectionTitle header="What we ordered" flush />
                   <SwipeRow
