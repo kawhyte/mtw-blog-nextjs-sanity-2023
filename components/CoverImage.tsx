@@ -16,8 +16,9 @@ import cn from 'classnames'
 // Your existing imports
 import { calculateRating } from 'lib/calculateRating'
 import type { CardContentType } from 'lib/cardContentType'
-import { FOOD_WEIGHTS, HOTEL_WEIGHTS, TAKEOUT_WEIGHTS } from 'lib/ratingWeights'
-import { BookOpen, Hotel, ShoppingBag, Utensils } from 'lucide-react'
+import { diningTypeLabel, foodWeightsForRating } from 'lib/foodDining'
+import { HOTEL_WEIGHTS } from 'lib/ratingWeights'
+import { BookOpen, Hotel, Sandwich, ShoppingBag, Utensils } from 'lucide-react'
 import Link from 'next/link'
 
 import { Badge } from '@/components/ui/badge'
@@ -107,28 +108,12 @@ export default function CoverImage(props: CoverImageProps) {
       <div style={{ paddingTop: '50%', backgroundColor: '#ddd' }} />
     )
 
-  // Determine the correct weights based on contentType and rating field names
-  let weights:
-    | typeof HOTEL_WEIGHTS
-    | typeof FOOD_WEIGHTS
-    | typeof TAKEOUT_WEIGHTS
-  if (contentType === 'hotel') {
-    weights = HOTEL_WEIGHTS
-  } else {
-    // For food reviews, detect if it's takeout based on field names or diningType
-    const isTakeoutRating =
-      diningType === 'takeout' ||
-      Object.keys(rating || {}).some((key) =>
-        [
-          'tasteAndFlavor',
-          'foodValue',
-          'packaging',
-          'accuracy',
-          'overallSatisfaction',
-        ].includes(key),
-      )
-    weights = isTakeoutRating ? TAKEOUT_WEIGHTS : FOOD_WEIGHTS
-  }
+  // Hotel weights, or the food weights for this dining type (worked out
+  // from the rating's field names when the dining type isn't passed)
+  const weights =
+    contentType === 'hotel'
+      ? HOTEL_WEIGHTS
+      : foodWeightsForRating(rating, diningType)
 
   const overallRating = calculateRating(rating, weights)
   const href = slug ? `${getLinkPrefix(contentType)}/${slug}` : '#'
@@ -169,14 +154,16 @@ export default function CoverImage(props: CoverImageProps) {
               <Badge
                 className="absolute top-3 left-3 z-30 bg-foreground/65 text-white backdrop-blur-sm border-transparent min-h-[32px] flex items-center"
                 role="status"
-                aria-label={`Dining type: ${diningType === 'dinein' ? 'Dine-In' : 'Takeout'}`}
+                aria-label={`Dining type: ${diningTypeLabel(diningType)}`}
               >
-                {diningType === 'dinein' ? (
-                  <Utensils className="h-3 w-3 mr-1" aria-hidden="true" />
-                ) : (
+                {diningType === 'takeout' ? (
                   <ShoppingBag className="h-3 w-3 mr-1" aria-hidden="true" />
+                ) : diningType === 'quickbite' ? (
+                  <Sandwich className="h-3 w-3 mr-1" aria-hidden="true" />
+                ) : (
+                  <Utensils className="h-3 w-3 mr-1" aria-hidden="true" />
                 )}
-                <span>{diningType === 'dinein' ? 'Dine-In' : 'Takeout'}</span>
+                <span>{diningTypeLabel(diningType)}</span>
               </Badge>
             )}
 

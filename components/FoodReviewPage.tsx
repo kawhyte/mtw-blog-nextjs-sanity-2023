@@ -14,8 +14,13 @@ import VideoPlayer from 'components/Youtube'
 import { usePhotoGallery } from 'hooks/usePhotoGallery'
 import { calculateRating } from 'lib/calculateRating'
 import * as demo from 'lib/demo.data'
+import {
+  baseFoodRating,
+  diningTypeLabel,
+  foodWeightsFor,
+  revisitFoodUpdates,
+} from 'lib/foodDining'
 import { computeTimelineEntries, getEffectiveRating } from 'lib/mergeRatings'
-import { FOOD_WEIGHTS, TAKEOUT_WEIGHTS } from 'lib/ratingWeights'
 import { revisitSummary } from 'lib/revisitSummary'
 import { urlForImage } from 'lib/sanity.image'
 import type { FoodReview, Settings } from 'lib/sanity.queries'
@@ -27,11 +32,13 @@ import {
   MapPin,
   Package,
   Presentation,
+  Repeat,
   Smile,
   Sparkles,
   SprayCan,
   Star,
   Tag,
+  Timer,
   Utensils,
 } from 'lucide-react'
 import Link from 'next/link'
@@ -80,6 +87,13 @@ const TAKEOUT_RATING_LABELS: Record<string, string> = {
   accuracy: 'Accuracy',
 }
 
+const QUICKBITE_RATING_LABELS: Record<string, string> = {
+  flavor: 'Flavor',
+  value: 'Value',
+  getAgain: 'Would Get Again',
+  waitTime: 'Wait',
+}
+
 const foodRatingIcons = {
   Flavor_and_Taste: <Utensils className="h-5 w-5 mr-2 " />,
   Food_Value: <Star className="h-5 w-5 mr-2 " />,
@@ -97,6 +111,13 @@ const takeoutRatingIcons = {
   presentation: <Presentation className="h-5 w-5 mr-2 " />,
   packaging: <Package className="h-5 w-5 mr-2 " />,
   accuracy: <CheckCircle className="h-5 w-5 mr-2 " />,
+}
+
+const quickBiteRatingIcons = {
+  flavor: <Utensils className="h-5 w-5 mr-2 " />,
+  value: <Star className="h-5 w-5 mr-2 " />,
+  getAgain: <Repeat className="h-5 w-5 mr-2 " />,
+  waitTime: <Timer className="h-5 w-5 mr-2 " />,
 }
 
 function FoodReviewPageContent(props: FoodReviewPageProps) {
@@ -126,13 +147,17 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
     openModal()
   }
 
-  const isTakeout = foodReview.diningType === 'takeout'
-  const weights = isTakeout ? TAKEOUT_WEIGHTS : FOOD_WEIGHTS
-  const labelMap = isTakeout ? TAKEOUT_RATING_LABELS : FOOD_RATING_LABELS
+  const diningType = foodReview.diningType
+  const isTakeout = diningType === 'takeout'
+  const isQuickBite = diningType === 'quickbite'
+  const weights = foodWeightsFor(diningType)
+  const labelMap = isTakeout
+    ? TAKEOUT_RATING_LABELS
+    : isQuickBite
+      ? QUICKBITE_RATING_LABELS
+      : FOOD_RATING_LABELS
 
-  const baseRating = isTakeout
-    ? foodReview.takeoutRating
-    : foodReview.foodRating
+  const baseRating = baseFoodRating(foodReview)
 
   // Build revisit updates using the appropriate rating field
   const revisitsForMerge = (foodReview.revisits ?? []).map((r) => ({
@@ -142,9 +167,7 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
     highlights: r.highlights,
     photos: r.photos,
     notes: r.notes,
-    ratingUpdates: (isTakeout
-      ? r.takeoutRatingUpdates
-      : r.foodRatingUpdates) as Record<string, number | undefined> | undefined,
+    ratingUpdates: revisitFoodUpdates(diningType, r),
   }))
 
   // Compute effective rating by accumulating all revisit updates
@@ -155,7 +178,11 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
       )
     : baseRating
 
-  const currentRatingIcons = isTakeout ? takeoutRatingIcons : foodRatingIcons
+  const currentRatingIcons = isTakeout
+    ? takeoutRatingIcons
+    : isQuickBite
+      ? quickBiteRatingIcons
+      : foodRatingIcons
 
   // Compute original rating for the timeline baseline
   const originalRatingResult = baseRating
@@ -210,7 +237,7 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
     .trim()
   const chips: ReviewChip[] = [
     foodReview.diningType && {
-      label: isTakeout ? 'Takeout' : 'Dine-in',
+      label: diningTypeLabel(diningType),
       tone: 'dark' as const,
     },
     foodReview.priceTier && {

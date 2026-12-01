@@ -35,6 +35,7 @@ interface DynamicPostCardProps {
   hotelRating?: HotelReview['hotelRating']
   foodRating?: FoodReview['foodRating']
   takeoutRating?: FoodReview['takeoutRating']
+  quickBiteRating?: FoodReview['quickBiteRating']
   contentType?: CardContentType
   diningType?: FoodReview['diningType']
   date?: string
@@ -74,10 +75,12 @@ const getRating = (
   hotelRating?: HotelReview['hotelRating'],
   foodRating?: FoodReview['foodRating'],
   takeoutRating?: FoodReview['takeoutRating'],
+  quickBiteRating?: FoodReview['quickBiteRating'],
 ):
   | HotelReview['hotelRating']
   | FoodReview['foodRating']
   | FoodReview['takeoutRating']
+  | FoodReview['quickBiteRating']
   | undefined => {
   if (contentType === 'hotel' && hotelRating) {
     return hotelRating
@@ -85,6 +88,9 @@ const getRating = (
   if (contentType === 'food') {
     if (diningType === 'takeout' && takeoutRating) {
       return takeoutRating
+    }
+    if (diningType === 'quickbite' && quickBiteRating) {
+      return quickBiteRating
     }
     if (foodRating) {
       return foodRating
@@ -104,6 +110,12 @@ const getMobileTypeBadge = (
     return { label: name, className: 'bg-foreground text-background' }
   }
   if (contentType === 'food') {
+    if (diningType === 'quickbite') {
+      return {
+        label: 'Quick Bite',
+        className: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
+      }
+    }
     return diningType === 'takeout'
       ? {
           label: 'Takeout',
@@ -130,6 +142,7 @@ const DynamicPostCard = ({
   hotelRating,
   foodRating,
   takeoutRating,
+  quickBiteRating,
   contentType,
   diningType,
   date,
@@ -153,6 +166,7 @@ const DynamicPostCard = ({
     hotelRating,
     foodRating,
     takeoutRating,
+    quickBiteRating,
   )
 
   if (!safeSlug || !title) {

@@ -1,6 +1,7 @@
+import { diningTypeLabel } from 'lib/foodDining'
 import { urlForImage } from 'lib/sanity.image'
 import type { ArenaFoodReviewCard } from 'lib/sanity.queries'
-import { MapPin, ShoppingBag,Utensils } from 'lucide-react'
+import { MapPin, Sandwich, ShoppingBag, Utensils } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -23,6 +24,7 @@ export default function ArenaFoodReviews({ foodReviews }: ArenaFoodReviewsProps)
           {foodReviews.map((review) => {
             const hasImage = review.coverImage?.asset?._ref || review.coverImage?.asset?._id
             const istakeout = review.diningType === 'takeout'
+            const isQuickBite = review.diningType === 'quickbite'
 
             return (
               <Card
@@ -52,11 +54,13 @@ export default function ArenaFoodReviews({ foodReviews }: ArenaFoodReviewsProps)
                       <div className="flex items-center gap-1.5 mb-1">
                         {istakeout ? (
                           <ShoppingBag className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                        ) : isQuickBite ? (
+                          <Sandwich className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                         ) : (
                           <Utensils className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                         )}
                         <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                          {istakeout ? 'Takeout' : 'Dine-in'}
+                          {diningTypeLabel(review.diningType)}
                         </span>
                       </div>
 

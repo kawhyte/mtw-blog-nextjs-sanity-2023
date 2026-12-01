@@ -3,6 +3,7 @@ import { Box, Button, Card, Inline, Stack, Text, useToast } from '@sanity/ui'
 import { useState } from 'react'
 import type { ArrayOfObjectsInputProps } from 'sanity'
 import { set, useFormValue } from 'sanity'
+
 import { extractPlainText } from './utils'
 
 function textToBlocks(text: string) {
@@ -77,6 +78,7 @@ export function VerdictGeneratorInput(props: ArrayOfObjectsInputProps) {
           })),
           foodRatings: doc?.foodRating ?? {},
           takeoutRatings: doc?.takeoutRating ?? {},
+          quickBiteRatings: doc?.quickBiteRating ?? {},
         }
       } else if (docType === 'arenas') {
         payload = {

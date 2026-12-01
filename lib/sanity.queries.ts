@@ -419,6 +419,7 @@ export const foodCardFields = groq`
   individualFoodRating,
   foodRating,
   takeoutRating,
+  quickBiteRating,
   tags,
   priceTier,
   "slug": slug.current,
@@ -589,6 +590,7 @@ export const independentFoodReviewFields = groq`
   youtube,
   foodRating,
   takeoutRating,
+  quickBiteRating,
   positives,
   negatives,
   verdict,
@@ -615,7 +617,8 @@ export const independentFoodReviewFields = groq`
       }
     },
     foodRatingUpdates,
-    takeoutRatingUpdates
+    takeoutRatingUpdates,
+    quickBiteRatingUpdates
   },
   nearestArena-> {
     name,
@@ -768,7 +771,7 @@ export interface FoodReview {
   date?: string
   updatedAt?: string
   location?: string
-  diningType?: 'dinein' | 'takeout'
+  diningType?: 'dinein' | 'takeout' | 'quickbite'
   coverImage?: any
   seoExcerpt?: string
   /** One-line "Our take" under the photos; falls back to seoExcerpt */
@@ -780,6 +783,7 @@ export interface FoodReview {
   youtube?: string
   foodRating?: any
   takeoutRating?: any
+  quickBiteRating?: any
   positives?: string[]
   negatives?: string[]
   verdict?: any[]
@@ -811,6 +815,12 @@ export interface FoodReview {
       packaging: number
       accuracy: number
     }>
+    quickBiteRatingUpdates?: Partial<{
+      flavor: number
+      value: number
+      getAgain: number
+      waitTime: number
+    }>
   }>
   calculatedRating?: number
   nearestArena?: {
@@ -831,7 +841,7 @@ export interface IndependentContentItem {
   coverImage?: any
   contentType: 'guide' | 'hotelReview' | 'foodReview'
   category?: string // for guides and hotel reviews
-  diningType?: 'dinein' | 'takeout' // for food reviews only
+  diningType?: 'dinein' | 'takeout' | 'quickbite' // for food reviews only
 }
 
 // Response type for latest independent content query
@@ -1216,8 +1226,13 @@ export interface Post extends BasePost {
     overallSatisfaction?: number
     foodValue?: number
   }
-  // takeoutRating?: number; // Alternative if simple type
-  diningType?: 'dinein' | 'takeout'
+  quickBiteRating?: {
+    flavor?: number
+    value?: number
+    getAgain?: number
+    waitTime?: number
+  }
+  diningType?: 'dinein' | 'takeout' | 'quickbite'
   individualFoodRating?: any // Needs definition if used
 
   // Calculated fields (optional, added by specific queries)
@@ -1233,6 +1248,7 @@ export interface Story extends BasePost {
 export interface Food extends BasePost {
   foodRating?: Post['foodRating'] // Reuse from Post
   takeoutRating?: Post['takeoutRating'] // Reuse from Post
+  quickBiteRating?: Post['quickBiteRating'] // Reuse from Post
   diningType?: Post['diningType'] // Reuse from Post
 }
 
@@ -1326,7 +1342,8 @@ export const foodListingQuery = groq`
     "coverImage": coalesce(coverImage, heroPhotos[0]) { asset, hotspot, crop },
     foodRating,
     takeoutRating,
-    revisits[] { visitDate, foodRatingUpdates, takeoutRatingUpdates }
+    quickBiteRating,
+    revisits[] { visitDate, foodRatingUpdates, takeoutRatingUpdates, quickBiteRatingUpdates }
   }
 `
 
@@ -1410,7 +1427,8 @@ export const cityPageQuery = groq`{
     },
     foodRating,
     takeoutRating,
-    revisits[] { visitDate, foodRatingUpdates, takeoutRatingUpdates }
+    quickBiteRating,
+    revisits[] { visitDate, foodRatingUpdates, takeoutRatingUpdates, quickBiteRatingUpdates }
   },
   "guides": *[_type == "guide" && _id in $ids] | order(date desc) [0...3] {
     _id,
@@ -1460,7 +1478,7 @@ export interface CityPageData {
     title?: string
     slug?: string
     location?: string
-    diningType?: 'dinein' | 'takeout'
+    diningType?: 'dinein' | 'takeout' | 'quickbite'
     seoExcerpt?: string
     coverImage?: any
     /** Overall score worked out at build time (lib/foodListing) */
@@ -1562,7 +1580,7 @@ export interface ArenaFoodReviewCard {
   title?: string
   slug?: string
   location?: string
-  diningType?: 'dinein' | 'takeout'
+  diningType?: 'dinein' | 'takeout' | 'quickbite'
   seoExcerpt?: string
   coverImage?: any
 }

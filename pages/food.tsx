@@ -10,13 +10,19 @@ import type { ListingItem } from 'lib/reviewListing'
 import { getFoodListing, getSettings } from 'lib/sanity.client'
 import PreviewProvider from 'lib/sanity.preview'
 import { Settings } from 'lib/sanity.queries'
-import { ShoppingBag, Utensils } from 'lucide-react'
+import { Sandwich, ShoppingBag, Utensils } from 'lucide-react'
 import { GetStaticProps } from 'next'
 
 // Dining types, matching the `diningType` options in schemas/foodReview.ts
 const KIND_TABS: ListingKindTab[] = [
   { key: 'dinein', label: 'Dine-in', icon: Utensils, gridTitle: 'Dine-in' },
   { key: 'takeout', label: 'Takeout', icon: ShoppingBag, gridTitle: 'Takeout' },
+  {
+    key: 'quickbite',
+    label: 'Quick Bites',
+    icon: Sandwich,
+    gridTitle: 'Quick Bites',
+  },
 ]
 
 interface PageProps {

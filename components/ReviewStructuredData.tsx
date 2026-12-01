@@ -2,12 +2,9 @@ import { FoodReview, HotelReview } from 'lib/sanity.queries'
 import Head from 'next/head'
 
 import { calculateRating } from '../lib/calculateRating'
+import { baseFoodRating, foodWeightsFor } from '../lib/foodDining'
 import { withInternetRating } from '../lib/mbpsToRating'
-import {
-  FOOD_WEIGHTS,
-  HOTEL_WEIGHTS,
-  TAKEOUT_WEIGHTS,
-} from '../lib/ratingWeights'
+import { HOTEL_WEIGHTS } from '../lib/ratingWeights'
 
 interface ReviewStructuredDataProps {
   review: HotelReview | FoodReview
@@ -42,13 +39,8 @@ export default function ReviewStructuredData({
           HOTEL_WEIGHTS,
         )
       : calculateRating(
-          currentRating ??
-            ((review as FoodReview).diningType === 'takeout'
-              ? (review as FoodReview).takeoutRating
-              : (review as FoodReview).foodRating),
-          (review as FoodReview).diningType === 'takeout'
-            ? TAKEOUT_WEIGHTS
-            : FOOD_WEIGHTS,
+          currentRating ?? baseFoodRating(review as FoodReview) ?? {},
+          foodWeightsFor((review as FoodReview).diningType),
         )
 
   // "Hyatt Centric Mountain View Review" names the review, not the hotel

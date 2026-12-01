@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 
+import { diningTypeLabel } from '../../lib/foodDining'
 import {
   ANTI_AI_RULES,
   BRAND_VOICE,
@@ -135,7 +136,7 @@ function buildFoodPrompt(body: any): string {
 
 Restaurant: ${title}
 Location: ${location ?? 'Unknown'}
-${diningType ? `How we ate: ${diningType === 'takeout' ? 'Takeout' : 'Dine-in'}` : ''}
+${diningType ? `How we ate: ${diningTypeLabel(diningType)}` : ''}
 ${priceTier ? `Price: ${priceTier}` : ''}
 ${verdict ? `Our full verdict: ${String(verdict).slice(0, 600)}` : ''}
 ${loved ? `What we loved: ${loved}` : ''}
