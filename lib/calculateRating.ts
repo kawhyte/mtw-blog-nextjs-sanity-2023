@@ -28,16 +28,17 @@ const defaultRatingThresholds: RatingThresholds = {
   0: 'Horrible',
 }
 
+// Same colours as arenas (lib/calculateArenaRating.ts) so every review type matches
 const ratingColorMap: { [threshold: number]: string } = {
-  9: '#4ADE80', // Excellent - light green (contrast-safe with dark text)
-  8: '#22C55E', // Great - medium green
-  7: '#84CC16', // Good - lime green
-  5.5: '#F59E0B', // Fair - amber
-  3: '#F97316', // Poor - orange
-  0: '#EF4444', // Horrible - red
+  9: '#34D319', // Excellent - bright green
+  8: '#4ADE99', // Great - mint green
+  7: '#FBBF24', // Good - yellow
+  5.5: '#F97316', // Fair - orange
+  3: '#EF4444', // Poor - red
+  0: '#991B1B', // Horrible - dark red
 }
 
-// White text only for Horrible red (dark background); all others use dark text
+// White text only for Horrible dark red; all others use dark text
 const ratingTextColorMap: { [threshold: number]: string } = {
   9: '#111827',
   8: '#111827',
