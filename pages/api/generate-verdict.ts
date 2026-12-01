@@ -91,8 +91,10 @@ interface DigestedRatings {
   ratingLines: string[]
 }
 
-function scoreToLabel(score: number): string {
-  if (score >= 9) return 'Excellent'
+// Restaurants need 9.2 (4.6 out of 5) for Excellent, matching lib/calculateRating.ts
+function scoreToLabel(score: number, excellentAt = 9): string {
+  if (score >= excellentAt) return 'Excellent'
+  if (score >= 9) return 'Great'
   if (score >= 8) return 'Great'
   if (score >= 7) return 'Good'
   if (score >= 5.5) return 'Fair'
@@ -105,6 +107,7 @@ function preDigestRatings(
   weights: Record<string, number>,
   labels: Record<string, string>,
   naFields: string[] = [],
+  excellentAt = 9,
 ): DigestedRatings {
   let weightedSum = 0
   let totalWeight = 0
@@ -133,7 +136,7 @@ function preDigestRatings(
   }
 
   const weightedScore = totalWeight > 0 ? weightedSum / totalWeight : 0
-  const textLabel = scoreToLabel(weightedScore)
+  const textLabel = scoreToLabel(weightedScore, excellentAt)
 
   // Top 2 by weighted contribution (score × weight)
   const strengths = [...scored].sort((a, b) => b.contribution - a.contribution).slice(0, 2)
@@ -373,7 +376,7 @@ function buildFoodPrompt(body: any): string {
     activeRatings && typeof activeRatings === 'object' && Object.keys(activeRatings).length > 0
 
   if (hasRatings) {
-    const d = preDigestRatings(activeRatings, activeWeights, activeLabels)
+    const d = preDigestRatings(activeRatings, activeWeights, activeLabels, [], 9.2)
     const ratingTitle = isTakeout ? 'TAKEOUT RATINGS (0 to 10 scale)' : 'FOOD RATINGS (0 to 10 scale)'
     ratingsBlock = `${ratingTitle}:\n${d.ratingLines.join('\n')}\n\n${formatInsights(d)}`
     toneBlock = `TONE (this is non-negotiable):\n${toneGuidance(d.weightedScore, d.textLabel)}\nCRITICAL: Even if the positives list is glowing, the tone must match the weighted score. Positives add color; they cannot override the emotional register.`

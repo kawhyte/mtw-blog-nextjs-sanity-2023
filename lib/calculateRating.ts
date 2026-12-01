@@ -1,3 +1,5 @@
+import { FOOD_WEIGHTS, TAKEOUT_WEIGHTS } from './ratingWeights'
+
 interface RatingObject {
   [key: string]: number | undefined
 }
@@ -28,44 +30,50 @@ const defaultRatingThresholds: RatingThresholds = {
   0: 'Horrible',
 }
 
-// Same colours as arenas (lib/calculateArenaRating.ts) so every review type matches
-const ratingColorMap: { [threshold: number]: string } = {
-  9: '#34D319', // Excellent - bright green
-  8: '#4ADE99', // Great - mint green
-  7: '#FBBF24', // Good - yellow
-  5.5: '#F97316', // Fair - orange
-  3: '#EF4444', // Poor - red
-  0: '#991B1B', // Horrible - dark red
+// Restaurants (dine-in and takeout) need a 4.6 out of 5 for Excellent, so the
+// label stays rare. Every other band matches the default.
+export const foodRatingThresholds: RatingThresholds = {
+  ...defaultRatingThresholds,
+  9: 'Great',
+  9.2: 'Excellent',
+}
+
+// Same colours as arenas (lib/calculateArenaRating.ts) so every review type
+// matches. Keyed by label so a colour always agrees with the label shown.
+const ratingColorMap: Record<string, string> = {
+  Excellent: '#34D319', // bright green
+  Great: '#4ADE99', // mint green
+  Good: '#FBBF24', // yellow
+  Fair: '#F97316', // orange
+  Poor: '#EF4444', // red
+  Horrible: '#991B1B', // dark red
 }
 
 // White text only for Horrible dark red; all others use dark text
-const ratingTextColorMap: { [threshold: number]: string } = {
-  9: '#111827',
-  8: '#111827',
-  7: '#111827',
-  5.5: '#111827',
-  3: '#111827',
-  0: '#ffffff',
+const ratingTextColorMap: Record<string, string> = {
+  Horrible: '#ffffff',
 }
+const DEFAULT_TEXT_COLOR = '#111827'
+
+const sortThresholds = (t: RatingThresholds) =>
+  Object.keys(t)
+    .map(Number)
+    .sort((a, b) => b - a)
 
 // Pre-computed at module scope, avoids re-sorting on every call
-const _sortedDefaultThresholds = Object.keys(defaultRatingThresholds)
-  .map(Number)
-  .sort((a, b) => b - a)
-
-const _sortedDefaultColors = Object.keys(ratingColorMap)
-  .map(Number)
-  .sort((a, b) => b - a)
-
-const _sortedDefaultTextColors = Object.keys(ratingTextColorMap)
-  .map(Number)
-  .sort((a, b) => b - a)
+const _sortedDefaultThresholds = sortThresholds(defaultRatingThresholds)
+const _sortedFoodThresholds = sortThresholds(foodRatingThresholds)
 
 export function calculateRating(
   ratingObject: RatingObject,
   weights: RatingWeights,
-  ratingThresholds: RatingThresholds = defaultRatingThresholds,
+  ratingThresholds?: RatingThresholds,
 ): RatingResult {
+  // Restaurant reviews pass FOOD_WEIGHTS or TAKEOUT_WEIGHTS; give them the
+  // stricter Excellent bar unless the caller asked for specific thresholds.
+  const isFood = weights === FOOD_WEIGHTS || weights === TAKEOUT_WEIGHTS
+  const thresholds =
+    ratingThresholds ?? (isFood ? foodRatingThresholds : defaultRatingThresholds)
   let weightedSum = 0
   let totalWeight = 0
 
@@ -121,37 +129,25 @@ export function calculateRating(
   const shownRating = parseFloat(displayRating) * 2
 
   const sortedThresholds =
-    ratingThresholds === defaultRatingThresholds
+    thresholds === defaultRatingThresholds
       ? _sortedDefaultThresholds
-      : Object.keys(ratingThresholds)
-          .map(Number)
-          .sort((a, b) => b - a)
+      : thresholds === foodRatingThresholds
+        ? _sortedFoodThresholds
+        : sortThresholds(thresholds)
 
-  let textRating =
-    ratingThresholds[sortedThresholds[sortedThresholds.length - 1]]
+  let textRating = thresholds[sortedThresholds[sortedThresholds.length - 1]]
 
   for (const threshold of sortedThresholds) {
     if (shownRating >= threshold) {
-      textRating = ratingThresholds[threshold]
+      textRating = thresholds[threshold]
       break
     }
   }
 
-  let color: string | undefined
-  for (const threshold of _sortedDefaultColors) {
-    if (shownRating >= threshold) {
-      color = ratingColorMap[threshold]
-      break
-    }
-  }
-
-  let textColor: string | undefined
-  for (const threshold of _sortedDefaultTextColors) {
-    if (shownRating >= threshold) {
-      textColor = ratingTextColorMap[threshold]
-      break
-    }
-  }
+  const color = ratingColorMap[textRating]
+  const textColor = color
+    ? (ratingTextColorMap[textRating] ?? DEFAULT_TEXT_COLOR)
+    : undefined
 
   return {
     numericalRating,
