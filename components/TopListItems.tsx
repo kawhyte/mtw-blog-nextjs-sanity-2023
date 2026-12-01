@@ -81,6 +81,11 @@ export default function TopListItems({
                       ? (post as FoodReview).takeoutRating
                       : undefined
                   }
+                  quickBiteRating={
+                    contentType === 'food'
+                      ? (post as FoodReview).quickBiteRating
+                      : undefined
+                  }
                   diningType={
                     contentType === 'food'
                       ? (post as FoodReview).diningType

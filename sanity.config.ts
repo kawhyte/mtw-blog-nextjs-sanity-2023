@@ -31,6 +31,7 @@ import hotelReviewType from 'schemas/hotelReview'
 import individualFoodType from 'schemas/individualFoodRating'
 import areanasType from 'schemas/nbaArenas'
 import photoGallery from 'schemas/photoGallery'
+import quickBiteRatingType from 'schemas/quickBiteRating'
 // import {recommendationListType} from 'schemas/recommendationListType'
 // import {recommendationType} from 'schemas/recommendationType'
 import roomAmenitiesType from 'schemas/roomAmenities'
@@ -72,6 +73,7 @@ export default defineConfig({
       hotelType,
       foodType,
       takeOutFoodRatingType,
+      quickBiteRatingType,
       individualFoodType,
       hotelReviewType,
       foodReviewType,

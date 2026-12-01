@@ -1,5 +1,9 @@
+import {
+  baseFoodRating,
+  foodWeightsFor,
+  revisitFoodUpdates,
+} from './foodDining'
 import { getEffectiveRating } from './mergeRatings'
-import { FOOD_WEIGHTS, TAKEOUT_WEIGHTS } from './ratingWeights'
 import { type ListingItem, listingRating } from './reviewListing'
 
 type Ratings = Record<string, number | undefined>
@@ -14,30 +18,35 @@ export interface RawFoodListingRow {
   coverImage?: ListingItem['coverImage']
   foodRating?: Ratings
   takeoutRating?: Ratings
+  quickBiteRating?: Ratings
   revisits?: {
     visitDate: string
     foodRatingUpdates?: Ratings
     takeoutRatingUpdates?: Ratings
+    quickBiteRatingUpdates?: Ratings
   }[]
 }
 
-/** A restaurant's overall score, the same maths as the food review page (dine-in or takeout weights, plus revisit updates) */
+/** A restaurant's overall score, the same maths as the food review page (dine-in, takeout or quick bite weights, plus revisit updates) */
 export function foodRowRating(
   row: Pick<
     RawFoodListingRow,
-    'diningType' | 'foodRating' | 'takeoutRating' | 'revisits'
+    | 'diningType'
+    | 'foodRating'
+    | 'takeoutRating'
+    | 'quickBiteRating'
+    | 'revisits'
   >,
 ) {
-  const isTakeout = row.diningType === 'takeout'
-  const base = isTakeout ? row.takeoutRating : row.foodRating
+  const base = baseFoodRating(row)
   if (!base) return null
   const revisits = (row.revisits ?? []).map((r) => ({
     visitDate: r.visitDate,
-    ratingUpdates: isTakeout ? r.takeoutRatingUpdates : r.foodRatingUpdates,
+    ratingUpdates: revisitFoodUpdates(row.diningType, r),
   }))
   return listingRating(
     getEffectiveRating(base, revisits),
-    isTakeout ? TAKEOUT_WEIGHTS : FOOD_WEIGHTS,
+    foodWeightsFor(row.diningType),
   )
 }
 

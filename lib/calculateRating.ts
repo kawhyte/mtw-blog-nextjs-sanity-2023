@@ -1,4 +1,8 @@
-import { FOOD_WEIGHTS, TAKEOUT_WEIGHTS } from './ratingWeights'
+import {
+  FOOD_WEIGHTS,
+  QUICKBITE_WEIGHTS,
+  TAKEOUT_WEIGHTS,
+} from './ratingWeights'
 
 interface RatingObject {
   [key: string]: number | undefined
@@ -30,7 +34,7 @@ const defaultRatingThresholds: RatingThresholds = {
   0: 'Horrible',
 }
 
-// Restaurants (dine-in and takeout) need a 4.6 out of 5 for Excellent, so the
+// Restaurants (dine-in, takeout and quick bites) need a 4.6 out of 5 for Excellent, so the
 // label stays rare. Every other band matches the default.
 export const foodRatingThresholds: RatingThresholds = {
   ...defaultRatingThresholds,
@@ -69,9 +73,12 @@ export function calculateRating(
   weights: RatingWeights,
   ratingThresholds?: RatingThresholds,
 ): RatingResult {
-  // Restaurant reviews pass FOOD_WEIGHTS or TAKEOUT_WEIGHTS; give them the
+  // Restaurant reviews pass FOOD_WEIGHTS, TAKEOUT_WEIGHTS or QUICKBITE_WEIGHTS; give them the
   // stricter Excellent bar unless the caller asked for specific thresholds.
-  const isFood = weights === FOOD_WEIGHTS || weights === TAKEOUT_WEIGHTS
+  const isFood =
+    weights === FOOD_WEIGHTS ||
+    weights === TAKEOUT_WEIGHTS ||
+    weights === QUICKBITE_WEIGHTS
   const thresholds =
     ratingThresholds ?? (isFood ? foodRatingThresholds : defaultRatingThresholds)
   let weightedSum = 0

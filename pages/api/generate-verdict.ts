@@ -10,6 +10,7 @@ import {
   ARENA_WEIGHTS,
   FOOD_WEIGHTS as SHARED_FOOD_WEIGHTS,
   HOTEL_WEIGHTS as SHARED_HOTEL_WEIGHTS,
+  QUICKBITE_WEIGHTS as SHARED_QUICKBITE_WEIGHTS,
   TAKEOUT_WEIGHTS as SHARED_TAKEOUT_WEIGHTS,
 } from '../../lib/ratingWeights'
 
@@ -21,6 +22,8 @@ const HOTEL_WEIGHTS: Record<string, number> = SHARED_HOTEL_WEIGHTS
 const FOOD_WEIGHTS: Record<string, number> = SHARED_FOOD_WEIGHTS
 
 const TAKEOUT_WEIGHTS: Record<string, number> = SHARED_TAKEOUT_WEIGHTS
+
+const QUICKBITE_WEIGHTS: Record<string, number> = SHARED_QUICKBITE_WEIGHTS
 
 // --- Human-readable labels ---
 
@@ -65,6 +68,13 @@ const TAKEOUT_LABELS: Record<string, string> = {
 }
 
 // Hotel amenities where an exact 0 means "Not Available" (not a real score)
+const QUICKBITE_LABELS: Record<string, string> = {
+  flavor: 'Flavor',
+  value: 'Value',
+  getAgain: 'Would We Get It Again?',
+  waitTime: 'Wait (10 = no line)',
+}
+
 const HOTEL_NA_FIELDS = ['Pool', 'Gym', 'Internet_Speed']
 
 // --- Rating pre-processing ---
@@ -204,7 +214,7 @@ function buildArenaPrompt(body: any): string {
     .filter(Boolean)
     .map((p) => `- ${p}`)
     .join('\n')
-  const negStr = (negatives as string[])
+  const negStr = ((negatives ?? []) as string[])
     .filter(Boolean)
     .map((n) => `- ${n}`)
     .join('\n')
@@ -330,9 +340,10 @@ function buildFoodPrompt(body: any): string {
     foodItems,
     foodRatings,
     takeoutRatings,
+    quickBiteRatings,
   } = body
 
-  const posStr = (positives as string[])
+  const posStr = ((positives ?? []) as string[])
     .filter(Boolean)
     .map((p) => `- ${p}`)
     .join('\n')
@@ -352,9 +363,22 @@ function buildFoodPrompt(body: any): string {
     : ''
 
   const isTakeout = diningType === 'takeout'
-  const activeRatings = isTakeout ? takeoutRatings : foodRatings
-  const activeWeights = isTakeout ? TAKEOUT_WEIGHTS : FOOD_WEIGHTS
-  const activeLabels = isTakeout ? TAKEOUT_LABELS : FOOD_LABELS
+  const isQuickBite = diningType === 'quickbite'
+  const activeRatings = isTakeout
+    ? takeoutRatings
+    : isQuickBite
+      ? quickBiteRatings
+      : foodRatings
+  const activeWeights = isTakeout
+    ? TAKEOUT_WEIGHTS
+    : isQuickBite
+      ? QUICKBITE_WEIGHTS
+      : FOOD_WEIGHTS
+  const activeLabels = isTakeout
+    ? TAKEOUT_LABELS
+    : isQuickBite
+      ? QUICKBITE_LABELS
+      : FOOD_LABELS
 
   let ratingsBlock = ''
   let toneBlock = ''
@@ -364,7 +388,11 @@ function buildFoodPrompt(body: any): string {
 
   if (hasRatings) {
     const d = preDigestRatings(activeRatings, activeWeights, activeLabels, [], 9.2)
-    const ratingTitle = isTakeout ? 'TAKEOUT RATINGS (0 to 10 scale)' : 'FOOD RATINGS (0 to 10 scale)'
+    const ratingTitle = isTakeout
+      ? 'TAKEOUT RATINGS (0 to 10 scale)'
+      : isQuickBite
+        ? 'QUICK BITE RATINGS (0 to 10 scale)'
+        : 'FOOD RATINGS (0 to 10 scale)'
     ratingsBlock = `${ratingTitle}:\n${d.ratingLines.join('\n')}\n\n${formatInsights(d)}`
     toneBlock = `TONE (this is non-negotiable):\n${toneGuidance(d.weightedScore, d.textLabel)}\nCRITICAL: Even if the positives list is glowing, the tone must match the weighted score. Positives add color; they cannot override the emotional register.`
   }
@@ -375,13 +403,17 @@ SEO RULES:
 - Use "${title}" naturally 2 to 3 times
 - Include "${location}" at least once
 - Reference specific dishes by name when available
-- HARD LIMIT: Stay under 600 characters total (roughly 85 to 95 words). Count carefully. Do not exceed this.
+${
+  isQuickBite
+    ? '- This is a QUICK BITE (grab-and-go from a food truck, stall or counter): keep it short and focused on what we ate.\n- HARD LIMIT: Stay under 350 characters total (roughly 45 to 55 words). Count carefully. Do not exceed this.'
+    : '- HARD LIMIT: Stay under 600 characters total (roughly 85 to 95 words). Count carefully. Do not exceed this.'
+}
 - Plain paragraphs only: no headers, no bullet points
 
 ${ratingsBlock ? ratingsBlock + '\n\n' : ''}${toneBlock ? toneBlock + '\n\n' : ''}RESTAURANT DATA:
 Restaurant: ${title}
 Location: ${location}
-Dining type: ${diningType ?? 'dine-in'}
+Dining type: ${isQuickBite ? 'quick bite (grab and go)' : (diningType ?? 'dine-in')}
 Positives:
 ${posStr || '(none listed)'}
 Negatives:

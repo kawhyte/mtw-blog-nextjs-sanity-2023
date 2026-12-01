@@ -3,6 +3,7 @@ import {
   buildCruiseListing,
   type RawCruiseListingRow,
 } from 'lib/cruiseListing'
+import type { DiningType } from 'lib/foodDining'
 import {
   buildFoodListing,
   foodRowRating,
@@ -407,12 +408,19 @@ export async function getCityPageData(
         }),
       ),
       food: (data.food ?? []).map(
-        ({ foodRating, takeoutRating, revisits, ...review }) => ({
+        ({
+          foodRating,
+          takeoutRating,
+          quickBiteRating,
+          revisits,
+          ...review
+        }) => ({
           ...review,
           rating: foodRowRating({
             diningType: review.diningType,
             foodRating,
             takeoutRating,
+            quickBiteRating,
             revisits,
           }),
         }),
@@ -761,11 +769,11 @@ export async function getAllFoodReviews(): Promise<FoodReview[]> {
 
 /**
  * Fetches food reviews filtered by dining type.
- * @param diningType The dining type to filter by (dinein, takeout).
+ * @param diningType The dining type to filter by (dinein, takeout, quickbite).
  * @returns An array of FoodReview objects, or an empty array on error.
  */
 export async function getFoodReviewsByDiningType(
-  diningType: 'dinein' | 'takeout',
+  diningType: DiningType,
 ): Promise<FoodReview[]> {
   if (!client) {
     console.warn('Sanity client is not initialized.')

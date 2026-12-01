@@ -26,6 +26,15 @@ export const TAKEOUT_WEIGHTS = {
   packaging: 0.05, // 5% - Packaging quality
 }
 
+// For grab-and-go "Quick Bite" reviews (quickBiteRating schema): food trucks,
+// market stalls, counters. Only what matters when you just grab it and eat.
+export const QUICKBITE_WEIGHTS = {
+  flavor: 0.45, // 45%
+  value: 0.25, // 25%
+  getAgain: 0.2, // 20% - Would we get it again?
+  waitTime: 0.1, // 10% - 10 = no wait
+}
+
 // Reranked Nov 2026 (preview sheet "MTW Hotel Weights: now vs new"). Every
 // category is at least 3% so a great or poor gym, pool or Wi-Fi shows in the
 // score. Tier (Economy, Mid-Scale, Luxury) changes what earns a high score,

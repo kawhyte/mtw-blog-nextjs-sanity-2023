@@ -5,6 +5,7 @@ import BreadcrumbStructuredData from 'components/BreadcrumbStructuredData'
 import Footer from 'components/Footer'
 import SanityImage from 'components/SanityImage'
 import SectionTitle from 'components/SectionTitle'
+import { diningTypeLabel } from 'lib/foodDining'
 import type { CityPageData, Settings } from 'lib/sanity.queries'
 import {
   ArrowLeft,
@@ -304,9 +305,7 @@ export default function CityPage({ location, data, settings }: CityPageProps) {
                     href={`/food/${review.slug}`}
                     coverImage={review.coverImage}
                     subtitle={review.seoExcerpt}
-                    badge={
-                      review.diningType === 'takeout' ? 'Takeout' : 'Dine-in'
-                    }
+                    badge={diningTypeLabel(review.diningType)}
                     rating={review.rating}
                   />
                 ))}

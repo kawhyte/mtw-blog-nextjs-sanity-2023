@@ -99,7 +99,13 @@ export default function PostPageHead({
     // 3c. Auto-generate food fallback from structured fields when seoExcerpt is missing
     const loc = (post as any).location as string
     const topPositive = Array.isArray((post as any).positives) && (post as any).positives[0]
-    const diningLabel = (post as any).diningType === 'takeout' ? 'takeout' : 'restaurant'
+    const diningType = (post as any).diningType
+    const diningLabel =
+      diningType === 'takeout'
+        ? 'takeout'
+        : diningType === 'quickbite'
+          ? 'quick bite'
+          : 'restaurant'
     pageDescription = topPositive
       ? `${post.title} in ${loc}: ${topPositive}. Read our honest ${diningLabel} review.`
       : `Our honest ${diningLabel} review of ${post.title} in ${loc}. Real food, real opinions from the Meet the Whytes.`

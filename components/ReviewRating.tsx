@@ -1,5 +1,6 @@
 import { calculateRating } from 'lib/calculateRating'
-import { FOOD_WEIGHTS, HOTEL_WEIGHTS, TAKEOUT_WEIGHTS } from 'lib/ratingWeights'
+import { foodWeightsForRating } from 'lib/foodDining'
+import { HOTEL_WEIGHTS } from 'lib/ratingWeights'
 import { ArrowRight } from 'lucide-react'
 import { ReactElement, useState } from 'react'
 
@@ -274,24 +275,10 @@ export default function ReviewRating({
     return null
   }
 
-  // Determine weights based on review type and field names
-  let weights:
-    typeof HOTEL_WEIGHTS | typeof FOOD_WEIGHTS | typeof TAKEOUT_WEIGHTS
-  if (reviewType === 'hotel') {
-    weights = HOTEL_WEIGHTS
-  } else {
-    // For food reviews, detect if it's takeout based on field names
-    const isTakeoutRating = Object.keys(ratings).some((key) =>
-      [
-        'tasteAndFlavor',
-        'foodValue',
-        'packaging',
-        'accuracy',
-        'overallSatisfaction',
-      ].includes(key),
-    )
-    weights = isTakeoutRating ? TAKEOUT_WEIGHTS : FOOD_WEIGHTS
-  }
+  // Hotel weights, or the food weights matching the rating's field names
+  // (dine-in, takeout and quick bite each use their own)
+  const weights =
+    reviewType === 'hotel' ? HOTEL_WEIGHTS : foodWeightsForRating(ratings)
 
   const {
     numericalRating: overallRating,

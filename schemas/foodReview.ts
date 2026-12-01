@@ -119,6 +119,10 @@ export default defineType({
         list: [
           { title: 'Dine-in', value: 'dinein' },
           { title: 'Takeout', value: 'takeout' },
+          {
+            title: 'Quick Bite (food truck, stall, counter)',
+            value: 'quickbite',
+          },
         ],
         layout: 'radio',
       },
@@ -311,7 +315,38 @@ export default defineType({
         }),
     }),
 
-    defineField({ ...positivesField('restaurant'), group: 'verdict' }),
+    // QUICK BITE RATING SYSTEM (food trucks, stalls, counters)
+    defineField({
+      name: 'quickBiteRating',
+      group: 'ratings',
+      title: 'Rating for Quick Bite',
+      description:
+        'Four scores for a grab-and-go bite (only for quick bites). Rate each item under Dishes too.',
+      type: 'quickBiteRating',
+      hidden: ({ parent }) => parent?.diningType !== 'quickbite',
+      validation: (rule) =>
+        rule.custom((value, context) => {
+          const parent = context.parent as any
+          if (parent?.diningType === 'quickbite' && !value) {
+            return 'Quick Bite rating is required for quick bites'
+          }
+          return true
+        }),
+    }),
+
+    defineField({
+      ...positivesField('restaurant'),
+      group: 'verdict',
+      // Quick bites are short takes, so positives are optional for them
+      validation: (Rule) =>
+        Rule.custom((value, context) => {
+          const doc = context.document as any
+          if (doc?.diningType === 'quickbite') return true
+          return Array.isArray(value) && value.length > 0
+            ? true
+            : 'Please add at least one positive point'
+        }),
+    }),
 
     defineField({ ...negativesField('restaurant'), group: 'verdict' }),
 
@@ -586,6 +621,42 @@ export default defineType({
                 },
               ],
             }),
+            defineField({
+              // Keys must match the `quickBiteRating` object's field names exactly.
+              name: 'quickBiteRatingUpdates',
+              title: 'Changed Quick Bite Ratings Only',
+              description:
+                'Leave blank for unchanged categories. Only visible for quick bites.',
+              type: 'object',
+              hidden: ({ document }) => document?.diningType !== 'quickbite',
+              options: { collapsible: true, collapsed: true, columns: 2 },
+              fields: [
+                {
+                  name: 'flavor',
+                  title: 'Flavor',
+                  type: 'number',
+                  validation: (rule) => rule.min(0).max(10),
+                },
+                {
+                  name: 'value',
+                  title: 'Value',
+                  type: 'number',
+                  validation: (rule) => rule.min(0).max(10),
+                },
+                {
+                  name: 'getAgain',
+                  title: 'Would we get it again?',
+                  type: 'number',
+                  validation: (rule) => rule.min(0).max(10),
+                },
+                {
+                  name: 'waitTime',
+                  title: 'Wait',
+                  type: 'number',
+                  validation: (rule) => rule.min(0).max(10),
+                },
+              ],
+            }),
           ],
           preview: {
             select: { date: 'visitDate' },
@@ -615,7 +686,8 @@ export default defineType({
     prepare({ title, media, heroMedia, date, location, diningType }) {
       const subtitles = [
         location && `📍 ${location}`,
-        diningType && `🍽️ ${diningType === 'dinein' ? 'Dine-in' : 'Takeout'}`,
+        diningType &&
+          `🍽️ ${diningType === 'takeout' ? 'Takeout' : diningType === 'quickbite' ? 'Quick Bite' : 'Dine-in'}`,
         date && `📅 ${format(parseISO(date), 'LLL d, yyyy')}`,
       ].filter(Boolean)
 

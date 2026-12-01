@@ -40,7 +40,8 @@ export default async function handler(
             location,
             diningType,
             foodRating,
-            takeoutRating
+            takeoutRating,
+            quickBiteRating
           }
         `
         resultKey = 'foodReviews'
@@ -73,7 +74,7 @@ export default async function handler(
             _id, _type, title, slug, "coverImage": coalesce(coverImage, heroPhotos[0]), date, location, category, hotelRating
           }`),
           sanityClient.fetch(`*[_type == "foodReview"] | order(_createdAt desc) [${start}...${+start + +limit}] {
-            _id, _type, title, slug, "coverImage": coalesce(coverImage, heroPhotos[0]), date, location, diningType, foodRating, takeoutRating
+            _id, _type, title, slug, "coverImage": coalesce(coverImage, heroPhotos[0]), date, location, diningType, foodRating, takeoutRating, quickBiteRating
           }`),
           sanityClient.fetch(`*[_type == "guide"] | order(_createdAt desc) [${start}...${+start + +limit}] {
             _id, _type, title, slug, "coverImage": coalesce(coverImage, heroPhotos[0]), date, category

@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 
+import { diningTypeLabel } from '../../lib/foodDining'
 import {
   BANNED_PHRASES,
   BANNED_WORDS,
@@ -13,7 +14,7 @@ const FORBIDDEN = `${BANNED_WORDS}, modern`
 
 function buildHotelPrompt(body: any): string {
   const { title, location, category, positives, wouldReturn, verdict } = body
-  const highlights = (positives as string[])
+  const highlights = ((positives ?? []) as string[])
     .filter(Boolean)
     .slice(0, 3)
     .join(' | ')
@@ -53,7 +54,7 @@ function buildFoodPrompt(body: any): string {
     .filter(Boolean)
     .slice(0, 3)
     .join(' | ')
-  const diningLabel = diningType === 'takeout' ? 'Takeout' : 'Dine-in'
+  const diningLabel = diningTypeLabel(diningType)
 
   return `${BRAND_VOICE} You write SEO meta descriptions for our restaurant reviews, the food we hunt down on our NBA & WNBA arena trips.
 
