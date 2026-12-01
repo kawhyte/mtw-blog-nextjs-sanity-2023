@@ -44,7 +44,7 @@ This is a Next.js blog with Sanity CMS backend focused on travel content (hotels
 
 - `guide` - Standalone travel guides (`schemas/guide.ts`)
 - `hotelReview` - Independent hotel reviews (`schemas/hotelReview.ts`)
-- `foodReview` - Independent food reviews (`schemas/foodReview.ts`)
+- `foodReview` - Independent food reviews (`schemas/foodReview.ts`); `diningType` is `dinein`, `takeout` or `quickbite`
 - `arenas` - NBA arena reviews (`schemas/nbaArenas.ts`)
 - `essential` - Travel essentials (`schemas/travelEssentials.ts`)
 
@@ -76,7 +76,7 @@ This is a Next.js blog with Sanity CMS backend focused on travel content (hotels
 The app uses a sophisticated weighted rating system:
 
 - Hotel ratings: Location (20%), Bed Comfort (18%), Service (14%), Cleanliness (13%), Value (12%), Room Amenities (8%), Internet (7%), Gym (5%), Pool (3%), in `lib/ratingWeights.ts`
-- Food ratings: Dine-in Flavor (30%), Value (22%), Service (16%), Presentation (12%), Cleanliness (9%), Atmosphere (8%, stored as `Memorability`), Location (3%); takeout Taste (35%), Overall Satisfaction (25%), Value (18%), Accuracy (12%), Presentation (5%), Packaging (5%), in `lib/ratingWeights.ts`
+- Food ratings: Dine-in Flavor (30%), Value (22%), Service (16%), Presentation (12%), Cleanliness (9%), Atmosphere (8%, stored as `Memorability`), Location (3%); takeout Taste (35%), Overall Satisfaction (25%), Value (18%), Accuracy (12%), Presentation (5%), Packaging (5%); quick bite (food trucks, stalls, counters) Flavor (45%), Value (25%), Would get again (20%), Wait (10%), in `lib/ratingWeights.ts`. Dining-type logic (which rating object, weights, labels) lives in `lib/foodDining.ts`. Restaurants need 4.6/5 for Excellent; other review types 4.5
 - Arena ratings: Custom rating categories for NBA venues
 - Rating utilities in `lib/` handle calculations and text conversions
 
