@@ -1,0 +1,204 @@
+{
+ "draftId": "drafts.hotelReview-cross-hotel-sapporo-review",
+ "dir": "/Users/Kenny/Desktop/_Claude_Working/cross-hotel-photos/jpg",
+ "hero": [
+  {
+   "file": "PXL_20261209_011737075-1400w.jpg",
+   "category": "bedroom",
+   "alt": "Two twin beds facing the window in Room 1610, a Deluxe Twin Grande at Cross Hotel Sapporo",
+   "caption": "Room 1610, our 16th-floor corner Deluxe Twin Grande"
+  },
+  {
+   "file": "PXL_20261209_011744005.MP-1400w.jpg",
+   "category": "living-area",
+   "alt": "Wide brown sofa with patterned throw pillows and framed photos in Room 1610",
+   "caption": "The wide sofa, better once we added the extra pillows"
+  },
+  {
+   "file": "PXL_20261209_012109489.MP-1400w.jpg",
+   "category": "view",
+   "alt": "Snowy rooftops and downtown Sapporo seen from a 16th-floor window",
+   "caption": "The view from Floor 16 in December"
+  },
+  {
+   "file": "PXL_20261209_011924723.MP-1054w.jpg",
+   "category": "bathroom",
+   "alt": "Dual vanity with two sinks leading to the wet-room shower and tub",
+   "caption": "Dual vanity, with the wet-room shower and tub behind"
+  },
+  {
+   "file": "PXL_20261211_000109067.MP-1054w.jpg",
+   "category": "other",
+   "alt": "Bowl of miso ramen topped with corn, minced meat and bamboo shoots at the hache breakfast buffet",
+   "caption": "Morning Ramen at the hache breakfast buffet"
+  }
+ ],
+ "gallery": [
+  {
+   "file": "PXL_20261209_082347053.MP-1051w.jpg",
+   "category": "bedroom",
+   "alt": "Pillows and reading light on a twin bed in Room 1610"
+  },
+  {
+   "file": "PXL_20261213_001543141-1400w.jpg",
+   "category": "bedroom",
+   "alt": "Bedside console with light switches, US-style outlets, a Lemnos clock and a no smoking sign",
+   "caption": "Two hidden outlets sit inside the console between the beds"
+  },
+  {
+   "file": "PXL_20261209_210926689-1054w.jpg",
+   "category": "bedroom",
+   "alt": "Wall power card slot by the door with a card inserted",
+   "caption": "Any plastic card keeps the power on"
+  },
+  {
+   "file": "PXL_20261209_025212993-1400w.jpg",
+   "category": "bedroom",
+   "alt": "Rectangular patches on the textured wallpaper in Room 1610",
+   "caption": "Wallpaper patches were one of the wear-and-tear signs"
+  },
+  {
+   "file": "PXL_20261209_012652867.MP-1054w.jpg",
+   "category": "bedroom",
+   "alt": "Compact closet with wooden hangers, a luggage bench and slippers",
+   "caption": "The compact closet"
+  },
+  {
+   "file": "PXL_20261209_015124959-1400w.jpg",
+   "category": "bedroom",
+   "alt": "Cross Hotel wooden hangers holding winter jackets on a closet rail"
+  },
+  {
+   "file": "PXL_20261209_022712011.MP-1054w.jpg",
+   "category": "bedroom",
+   "alt": "Housekeeping instruction card with grey and green door magnet options on the bed",
+   "caption": "Grey magnet for a full clean, green for an eco-refresh"
+  },
+  {
+   "file": "PXL_20261209_012021622.MP-1400w.jpg",
+   "category": "living-area",
+   "alt": "Air purifier standing in the corner of the room"
+  },
+  {
+   "file": "PXL_20261209_013310670.MP-1054w.jpg",
+   "category": "kitchen-coffee",
+   "alt": "Desk with the pour-over coffee setup, hand grinder and hotel information cards"
+  },
+  {
+   "file": "PXL_20261209_011812802.MP-1400w.jpg",
+   "category": "kitchen-coffee",
+   "alt": "Manual coffee grinder and canister with Costa Rica pour-over coffee information cards",
+   "caption": "The in-room pour-over coffee kit"
+  },
+  {
+   "file": "PXL_20261209_011838582.MP-1054w.jpg",
+   "category": "kitchen-coffee",
+   "alt": "Drawer with drip coffee packets, tea bags and a dripper"
+  },
+  {
+   "file": "PXL_20261209_011844089.MP-1054w.jpg",
+   "category": "kitchen-coffee",
+   "alt": "Drawer of white mugs and drinking glasses"
+  },
+  {
+   "file": "PXL_20261212_202141174-1400w.jpg",
+   "category": "kitchen-coffee",
+   "alt": "Console with an electric kettle and small in-room appliances"
+  },
+  {
+   "file": "PXL_20261212_221811592-1400w.jpg",
+   "category": "bathroom",
+   "alt": "Open vanity drawers below the two sinks with cups and toiletries"
+  },
+  {
+   "file": "PXL_20261209_011930238.MP-1054w.jpg",
+   "category": "bathroom",
+   "alt": "Separate water closet with a modern toilet and paper holders",
+   "caption": "The separate water closet"
+  },
+  {
+   "file": "PXL_20261209_012005313.MP-1054w.jpg",
+   "category": "bathroom",
+   "alt": "Wet-room bathtub area with window and tiled floor",
+   "caption": "The wet-room tub and shower, no curtain needed"
+  },
+  {
+   "file": "PXL_20261209_011943110.MP-1054w.jpg",
+   "category": "bathroom",
+   "alt": "NU Therapy shampoo, conditioner and body wash bottles in the shower"
+  },
+  {
+   "file": "PXL_20261209_012232833.PORTRAIT-1400w.jpg",
+   "category": "bathroom",
+   "alt": "NU Therapy hand soap and Asparagus skincare bottles by the sink"
+  },
+  {
+   "file": "PXL_20261209_235358902.MP-1054w.jpg",
+   "category": "other",
+   "alt": "Room number 1610 sign by the door"
+  },
+  {
+   "file": "PXL_20261209_223900243-1054w.jpg",
+   "category": "other",
+   "alt": "Purified water dispenser by the elevator bank",
+   "caption": "The purified water station by the elevators"
+  },
+  {
+   "file": "PXL_20261213_001848183-1400w.jpg",
+   "category": "other",
+   "alt": "Holding a Cross Hotel keycard up to the elevator reader",
+   "caption": "Your keycard only unlocks your own floor"
+  },
+  {
+   "file": "PXL_20261213_002401981.MP-1400w.jpg",
+   "category": "other",
+   "alt": "X-shaped wooden sculpture in the hotel lobby"
+  },
+  {
+   "file": "PXL_20261209_232315071-1400w.jpg",
+   "category": "other",
+   "alt": "Open lounge area with red chairs and a red piano"
+  },
+  {
+   "file": "PXL_20261209_232327259-1400w.jpg",
+   "category": "other",
+   "alt": "Meet Lounge closed sign listing hours of 3pm to 10pm"
+  },
+  {
+   "file": "PXL_20261209_224025780.MP-1400w.jpg",
+   "category": "other",
+   "alt": "Entrance to Restaurant hache with a breakfast menu stand"
+  },
+  {
+   "file": "PXL_20261209_224123635-1054w.jpg",
+   "category": "other",
+   "alt": "Occupied card on a breakfast table at hache",
+   "caption": "Flip the card to Occupied when you head to the buffet"
+  },
+  {
+   "file": "PXL_20261209_225656183-1400w.jpg",
+   "category": "other",
+   "alt": "Hot dishes under heat lamps at the hache breakfast buffet"
+  },
+  {
+   "file": "PXL_20261209_225727672-1400w.jpg",
+   "category": "other",
+   "alt": "Hokkaido dishes and soup at the hache breakfast buffet"
+  },
+  {
+   "file": "PXL_20261209_224421436-1054w.jpg",
+   "category": "other",
+   "alt": "Hokkaido milk cartons and cow figures on the buffet display"
+  },
+  {
+   "file": "PXL_20261211_230004298-1054w.jpg",
+   "category": "other",
+   "alt": "Carton of Hokkaido milk with a glass at breakfast"
+  },
+  {
+   "file": "PXL_20261210_234841451.MP-1054w.jpg",
+   "category": "other",
+   "alt": "Breakfast plate with rice, curry, grilled fish and fried items"
+  }
+ ]
+}
