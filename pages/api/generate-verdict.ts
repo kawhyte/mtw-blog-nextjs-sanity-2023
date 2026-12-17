@@ -75,7 +75,8 @@ const QUICKBITE_LABELS: Record<string, string> = {
   waitTime: 'Wait (10 = no line)',
 }
 
-const HOTEL_NA_FIELDS = ['Pool', 'Gym', 'Internet_Speed']
+// Gym is not here: no gym counts as a real 0 (see lib/calculateRating.ts)
+const HOTEL_NA_FIELDS = ['Pool', 'Internet_Speed']
 
 // --- Rating pre-processing ---
 

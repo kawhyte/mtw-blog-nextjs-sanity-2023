@@ -107,7 +107,8 @@ export default defineType({
     defineField({
       title: `Gym · ${pct('Gym')}`,
       name: 'Gym',
-      description: 'Set to 0 if there is no gym',
+      description:
+        'Set to 0 if there is no gym. No gym counts as a 0 in the overall score (a missing pool does not).',
       type: 'number',
       validation: (Rule) => Rule.required().min(0).max(10),
       initialValue: 0,

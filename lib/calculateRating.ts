@@ -80,7 +80,8 @@ export function calculateRating(
     weights === TAKEOUT_WEIGHTS ||
     weights === QUICKBITE_WEIGHTS
   const thresholds =
-    ratingThresholds ?? (isFood ? foodRatingThresholds : defaultRatingThresholds)
+    ratingThresholds ??
+    (isFood ? foodRatingThresholds : defaultRatingThresholds)
   let weightedSum = 0
   let totalWeight = 0
 
@@ -100,8 +101,12 @@ export function calculateRating(
    * WARNING: Adding a field here means no reviewer can ever legitimately
    * award a 0/10 for that amenity. Only include fields where `0` carries no
    * meaningful score semantics.
+   *
+   * Gym is deliberately NOT here (Dec 2026): nearly every hotel has one, so a
+   * hotel with no gym scores 0 for it and loses its 5%. A missing pool is
+   * still left out, since many good city hotels have none.
    */
-  const excludableHotelAmenities = ['Pool', 'Gym', 'Internet_Speed']
+  const excludableHotelAmenities = ['Pool', 'Internet_Speed']
 
   for (const key in ratingObject) {
     if (

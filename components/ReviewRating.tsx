@@ -82,6 +82,10 @@ const glanceBarClass = (score: number) =>
 
 const OPTIONAL_AMENITIES = ['Pool', 'Gym', 'Internet_Speed']
 
+// A missing gym still counts as 0 in the score (see lib/calculateRating.ts),
+// so it shows 0.0 rather than N/A
+const COUNTED_WHEN_MISSING = ['Gym']
+
 /** Rating rows worth showing (no Mbps value, no empty scores) */
 const ratingRows = (ratings: { [key: string]: number | undefined }) =>
   Object.entries(ratings).filter(
@@ -184,8 +188,7 @@ function RatingsGlance({
       <div className="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
         {ratingRows(shown).map(([name, value]) => {
           const score = roundScore((value ?? 0) / 2)
-          const unavailable =
-            value === 0 && OPTIONAL_AMENITIES.includes(name)
+          const unavailable = value === 0 && OPTIONAL_AMENITIES.includes(name)
           const was = markChanges ? changes.get(name) : undefined
           const changed = was !== undefined
           const low = changed ? Math.min(score, was) : score
@@ -197,7 +200,9 @@ function RatingsGlance({
                   {labels?.[name] ?? formatRatingName(name)}
                 </span>
                 {unavailable ? (
-                  <span>N/A</span>
+                  <span className="tabular-nums">
+                    {COUNTED_WHEN_MISSING.includes(name) ? '0.0' : 'N/A'}
+                  </span>
                 ) : changed ? (
                   <span className="flex shrink-0 items-center gap-2 tabular-nums">
                     <DeltaPill diff={score - was} />
@@ -289,8 +294,7 @@ export default function ReviewRating({
   const ratingClasses = getRatingClasses(textScore)
 
   const activeCategoryCount = ratingEntries.filter(([name, value]) => {
-    if (['Pool', 'Gym', 'Internet_Speed'].includes(name) && value === 0)
-      return false
+    if (['Pool', 'Internet_Speed'].includes(name) && value === 0) return false
     return true
   }).length
 
