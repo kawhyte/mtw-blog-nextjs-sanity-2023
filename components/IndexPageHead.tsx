@@ -28,13 +28,6 @@ export default function IndexPageHead({ settings }: IndexPageHeadProps) {
       .height(630)
       .fit('crop') // or 'cover'
       .url()
-  } else {
-    // --- Alternative: Keep Vercel OG Image API if preferred ---
-    // Ensure the title passed to the API is reasonable
-    // const ogApiTitle = ogImage?.title || title || demo.ogImageTitle;
-    // ogImageUrl = `${SITE_URL}/api/og?${new URLSearchParams({ title: ogApiTitle })}`;
-    // Note: Ensure your /api/og route generates a valid image and handles errors.
-    // Using a direct image from Sanity is often simpler and more reliable.
   }
 
   // Ensure the generated URL is absolute (urlForImage might already do this depending on config)

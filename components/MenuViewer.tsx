@@ -38,7 +38,7 @@ async function buildPages(files: MenuFile[]): Promise<Page[]> {
   const pdfjs = files.some(isPdf) ? await loadPdfJs() : null
   for (const file of files) {
     if (pdfjs && isPdf(file)) {
-      const doc = await pdfjs.getDocument(file.url).promise
+      const doc = await pdfjs.getDocument({ url: file.url }).promise
       for (let n = 1; n <= doc.numPages; n++) pages.push({ kind: 'pdf', doc, number: n })
     } else {
       pages.push({ kind: 'image', url: file.url })
