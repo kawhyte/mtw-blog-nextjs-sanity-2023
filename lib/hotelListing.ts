@@ -1,5 +1,6 @@
 import { withInternetRating } from './mbpsToRating'
 import { getEffectiveRating } from './mergeRatings'
+import { hotelScoreOptions } from './poolExpected'
 import { HOTEL_WEIGHTS } from './ratingWeights'
 import { type ListingItem, listingRating } from './reviewListing'
 
@@ -21,7 +22,10 @@ export interface RawHotelListingRow {
 
 /** A hotel's overall score, the same maths as the hotel review page (Wi-Fi score from Mbps, plus revisit updates) */
 export const hotelRowRating = (
-  row: Pick<RawHotelListingRow, 'hotelRating' | 'internetSpeed' | 'revisits'>,
+  row: Pick<
+    RawHotelListingRow,
+    'hotelRating' | 'internetSpeed' | 'revisits' | 'title' | 'location'
+  >,
 ) =>
   row.hotelRating
     ? listingRating(
@@ -30,6 +34,7 @@ export const hotelRowRating = (
           row.revisits ?? [],
         ),
         HOTEL_WEIGHTS,
+        hotelScoreOptions(row),
       )
     : null
 

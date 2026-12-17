@@ -17,6 +17,7 @@ import cn from 'classnames'
 import { calculateRating } from 'lib/calculateRating'
 import type { CardContentType } from 'lib/cardContentType'
 import { diningTypeLabel, foodWeightsForRating } from 'lib/foodDining'
+import { hotelScoreOptions } from 'lib/poolExpected'
 import { HOTEL_WEIGHTS } from 'lib/ratingWeights'
 import { BookOpen, Hotel, Sandwich, ShoppingBag, Utensils } from 'lucide-react'
 import Link from 'next/link'
@@ -29,9 +30,7 @@ import RatingBadge from './RatingBadge'
 import SanityImage from './SanityImage'
 
 // Helper function to determine the link prefix based on post type
-const getLinkPrefix = (
-  contentType?: CardContentType,
-): string => {
+const getLinkPrefix = (contentType?: CardContentType): string => {
   switch (contentType) {
     case 'hotel':
       return '/hotel'
@@ -115,7 +114,14 @@ export default function CoverImage(props: CoverImageProps) {
       ? HOTEL_WEIGHTS
       : foodWeightsForRating(rating, diningType)
 
-  const overallRating = calculateRating(rating, weights)
+  const overallRating = calculateRating(
+    rating,
+    weights,
+    undefined,
+    contentType === 'hotel'
+      ? hotelScoreOptions({ title, location })
+      : undefined,
+  )
   const href = slug ? `${getLinkPrefix(contentType)}/${slug}` : '#'
 
   const categoryType = categoryRating(category)
@@ -167,16 +173,18 @@ export default function CoverImage(props: CoverImageProps) {
               </Badge>
             )}
 
-            {contentType === 'guide' && category && GUIDE_CATEGORY_LABELS[category] && (
-              <Badge
-                className="absolute top-3 left-3 z-30 bg-foreground/65 text-white backdrop-blur-sm border-transparent min-h-[32px] flex items-center"
-                role="status"
-                aria-label={`Guide category: ${GUIDE_CATEGORY_LABELS[category]}`}
-              >
-                <BookOpen className="h-3 w-3 mr-1" aria-hidden="true" />
-                <span>{GUIDE_CATEGORY_LABELS[category]}</span>
-              </Badge>
-            )}
+            {contentType === 'guide' &&
+              category &&
+              GUIDE_CATEGORY_LABELS[category] && (
+                <Badge
+                  className="absolute top-3 left-3 z-30 bg-foreground/65 text-white backdrop-blur-sm border-transparent min-h-[32px] flex items-center"
+                  role="status"
+                  aria-label={`Guide category: ${GUIDE_CATEGORY_LABELS[category]}`}
+                >
+                  <BookOpen className="h-3 w-3 mr-1" aria-hidden="true" />
+                  <span>{GUIDE_CATEGORY_LABELS[category]}</span>
+                </Badge>
+              )}
 
             {showRating && contentType !== 'guide' && (
               <div

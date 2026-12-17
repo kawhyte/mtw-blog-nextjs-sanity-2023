@@ -4,6 +4,7 @@ import Head from 'next/head'
 import { calculateRating } from '../lib/calculateRating'
 import { baseFoodRating, foodWeightsFor } from '../lib/foodDining'
 import { withInternetRating } from '../lib/mbpsToRating'
+import { hotelScoreOptions } from '../lib/poolExpected'
 import { HOTEL_WEIGHTS } from '../lib/ratingWeights'
 
 interface ReviewStructuredDataProps {
@@ -37,6 +38,8 @@ export default function ReviewStructuredData({
               (review as HotelReview).internetSpeed,
             ),
           HOTEL_WEIGHTS,
+          undefined,
+          hotelScoreOptions(review as HotelReview),
         )
       : calculateRating(
           currentRating ?? baseFoodRating(review as FoodReview) ?? {},

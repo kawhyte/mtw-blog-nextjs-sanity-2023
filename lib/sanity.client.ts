@@ -1,8 +1,5 @@
 import { cityKey, placeCityKey } from 'lib/cityMatch'
-import {
-  buildCruiseListing,
-  type RawCruiseListingRow,
-} from 'lib/cruiseListing'
+import { buildCruiseListing, type RawCruiseListingRow } from 'lib/cruiseListing'
 import type { DiningType } from 'lib/foodDining'
 import {
   buildFoodListing,
@@ -404,7 +401,13 @@ export async function getCityPageData(
       hotels: (data.hotels ?? []).map(
         ({ hotelRating, internetSpeed, revisits, ...hotel }) => ({
           ...hotel,
-          rating: hotelRowRating({ hotelRating, internetSpeed, revisits }),
+          rating: hotelRowRating({
+            hotelRating,
+            internetSpeed,
+            revisits,
+            title: hotel.title,
+            location: hotel.location,
+          }),
         }),
       ),
       food: (data.food ?? []).map(

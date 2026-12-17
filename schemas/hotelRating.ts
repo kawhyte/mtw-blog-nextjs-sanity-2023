@@ -117,7 +117,8 @@ export default defineType({
     defineField({
       title: `Pool · ${pct('Pool')}`,
       name: 'Pool',
-      description: 'Set to 0 if there is no pool',
+      description:
+        'Set to 0 if there is no pool. No pool only lowers the score at resorts and warm places (worked out automatically).',
       type: 'number',
       validation: (Rule) => Rule.required().min(0).max(10),
       initialValue: 0,

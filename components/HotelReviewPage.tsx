@@ -15,6 +15,7 @@ import * as demo from 'lib/demo.data'
 import { isHotelTier } from 'lib/hotelTierGuide'
 import { withInternetRating } from 'lib/mbpsToRating'
 import { computeTimelineEntries, getEffectiveRating } from 'lib/mergeRatings'
+import { hotelScoreOptions } from 'lib/poolExpected'
 import { HOTEL_WEIGHTS } from 'lib/ratingWeights'
 import { revisitAnchor, revisitSummary } from 'lib/revisitSummary'
 import type { HotelReview, Settings } from 'lib/sanity.queries'
@@ -130,6 +131,9 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
       )
     : undefined
 
+  // A missing pool only counts at resorts and warm places
+  const scoreOptions = hotelScoreOptions(hotelReview)
+
   // Compute effective rating by accumulating all revisit updates
   const effectiveHotelRating = baseRatingWithInternet
     ? getEffectiveRating(
@@ -146,6 +150,8 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
     ? calculateRating(
         baseRatingWithInternet as Record<string, number>,
         HOTEL_WEIGHTS,
+        undefined,
+        scoreOptions,
       )
     : null
 
@@ -171,6 +177,8 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
           const result = calculateRating(
             entry.accumulatedState as Record<string, number>,
             HOTEL_WEIGHTS,
+            undefined,
+            scoreOptions,
           )
           return {
             visitDate: entry.visitDate,
@@ -224,6 +232,8 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
     ? calculateRating(
         effectiveHotelRating as Record<string, number>,
         HOTEL_WEIGHTS,
+        undefined,
+        scoreOptions,
       )
     : null
   const reviewTitle = hotelReview.title || 'Hotel Review'
@@ -412,6 +422,7 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
                   variant="glance"
                   firstVisitRatings={baseRatingWithInternet}
                   firstVisitLabel="First stay"
+                  countZero={scoreOptions.countZero}
                 />
               )}
 

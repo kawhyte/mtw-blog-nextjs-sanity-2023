@@ -6,6 +6,7 @@ import {
   stripDashes,
   trimToSentence,
 } from '../../lib/gemini-voice'
+import { hotelScoreOptions } from '../../lib/poolExpected'
 import {
   ARENA_WEIGHTS,
   FOOD_WEIGHTS as SHARED_FOOD_WEIGHTS,
@@ -300,7 +301,11 @@ function buildHotelPrompt(body: any): string {
     hotelRatings && typeof hotelRatings === 'object' && Object.keys(hotelRatings).length > 0
 
   if (hasRatings) {
-    const d = preDigestRatings(hotelRatings, HOTEL_WEIGHTS, HOTEL_LABELS, HOTEL_NA_FIELDS)
+    // A missing pool is a real 0 at resorts and warm places (lib/poolExpected.ts)
+    const naFields = HOTEL_NA_FIELDS.filter(
+      (key) => !hotelScoreOptions({ title, location }).countZero.includes(key),
+    )
+    const d = preDigestRatings(hotelRatings, HOTEL_WEIGHTS, HOTEL_LABELS, naFields)
     ratingsBlock = `HOTEL RATINGS (0 to 10 scale):\n${d.ratingLines.join('\n')}\n\n${formatInsights(d)}`
     toneBlock = `TONE (this is non-negotiable):\n${toneGuidance(d.weightedScore, d.textLabel)}\nCRITICAL: Even if the positives list is glowing, the tone must match the weighted score. Positives add color; they cannot override the emotional register.`
   }

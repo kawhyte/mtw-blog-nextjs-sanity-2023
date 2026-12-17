@@ -72,6 +72,8 @@ export function calculateRating(
   ratingObject: RatingObject,
   weights: RatingWeights,
   ratingThresholds?: RatingThresholds,
+  /** Keys whose 0 counts as a real score here, e.g. Pool at a resort (lib/poolExpected.ts) */
+  options?: { countZero?: string[] },
 ): RatingResult {
   // Restaurant reviews pass FOOD_WEIGHTS, TAKEOUT_WEIGHTS or QUICKBITE_WEIGHTS; give them the
   // stricter Excellent bar unless the caller asked for specific thresholds.
@@ -104,7 +106,8 @@ export function calculateRating(
    *
    * Gym is deliberately NOT here (Dec 2026): nearly every hotel has one, so a
    * hotel with no gym scores 0 for it and loses its 5%. A missing pool is
-   * still left out, since many good city hotels have none.
+   * still left out, except where a pool is expected (resorts and warm
+   * places): callers pass hotelScoreOptions() from lib/poolExpected.ts.
    */
   const excludableHotelAmenities = ['Pool', 'Internet_Speed']
 
@@ -121,7 +124,9 @@ export function calculateRating(
 
       // Strict equality: 0.1 is a real score; only exact 0 triggers legacy exclusion
       const shouldExcludeZero =
-        rating === 0 && excludableHotelAmenities.includes(key)
+        rating === 0 &&
+        excludableHotelAmenities.includes(key) &&
+        !options?.countZero?.includes(key)
 
       if (!shouldExcludeZero) {
         weightedSum += rating * weight

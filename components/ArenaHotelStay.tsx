@@ -1,5 +1,6 @@
 import { cardName } from 'components/listing/ListingCard'
 import { calculateRating } from 'lib/calculateRating'
+import { hotelScoreOptions } from 'lib/poolExpected'
 import { HOTEL_WEIGHTS } from 'lib/ratingWeights'
 import { urlForImage } from 'lib/sanity.image'
 import { BedDouble, MapPin } from 'lucide-react'
@@ -41,6 +42,8 @@ function HotelStayCard({ stay }: { stay: HotelStayData }) {
     ? calculateRating(
         hotel.hotelRating as Record<string, number>,
         HOTEL_WEIGHTS,
+        undefined,
+        hotelScoreOptions(hotel),
       )
     : null
 
@@ -96,7 +99,10 @@ function HotelStayCard({ stay }: { stay: HotelStayData }) {
               {ratingResult && (
                 <Badge
                   className="font-bold text-sm"
-                  style={{ backgroundColor: ratingResult.color, color: ratingResult.textColor }}
+                  style={{
+                    backgroundColor: ratingResult.color,
+                    color: ratingResult.textColor,
+                  }}
                 >
                   {ratingResult.displayRating} / 5 &bull;{' '}
                   {ratingResult.textRating}
@@ -125,7 +131,10 @@ function formatDateLabel(dateStr: string) {
   })
 }
 
-export default function ArenaHotelStay({ hotelStays, arenaDate }: ArenaHotelStayProps) {
+export default function ArenaHotelStay({
+  hotelStays,
+  arenaDate,
+}: ArenaHotelStayProps) {
   const validStays = hotelStays.filter(
     (s) => s.hotel?.title || s.hotel?.slug || s.hotelName,
   )
@@ -140,8 +149,11 @@ export default function ArenaHotelStay({ hotelStays, arenaDate }: ArenaHotelStay
         <div className="flex flex-col gap-6">
           {validStays.map((stay, i) => {
             // Use the stay's explicit date, fall back to the arena's visit date for single stays
-            const resolvedDate = stay.visitDate ?? (!isMultiple ? arenaDate : undefined)
-            const dateLabel = resolvedDate ? formatDateLabel(resolvedDate) : null
+            const resolvedDate =
+              stay.visitDate ?? (!isMultiple ? arenaDate : undefined)
+            const dateLabel = resolvedDate
+              ? formatDateLabel(resolvedDate)
+              : null
 
             return (
               <div key={stay.visitDate ?? i}>

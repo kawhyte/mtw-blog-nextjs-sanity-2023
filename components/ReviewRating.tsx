@@ -74,6 +74,8 @@ interface ReviewRatingProps {
   firstVisitLabel?: string
   /** Where "What changed" links to */
   historyHref?: string
+  /** Keys whose 0 counts as a real score, e.g. ['Pool'] at a resort (lib/poolExpected.ts) */
+  countZero?: string[]
 }
 
 // Bar colour for one category, on the displayed 0 to 5 scale
@@ -82,8 +84,9 @@ const glanceBarClass = (score: number) =>
 
 const OPTIONAL_AMENITIES = ['Pool', 'Gym', 'Internet_Speed']
 
-// A missing gym still counts as 0 in the score (see lib/calculateRating.ts),
-// so it shows 0.0 rather than N/A
+// A missing gym always counts as 0 in the score (see lib/calculateRating.ts),
+// so it shows 0.0 rather than N/A. A missing pool joins it via `countZero`
+// where one is expected (lib/poolExpected.ts).
 const COUNTED_WHEN_MISSING = ['Gym']
 
 /** Rating rows worth showing (no Mbps value, no empty scores) */
@@ -104,6 +107,7 @@ interface RatingsGlanceProps {
   firstVisitRatings?: { [key: string]: number | undefined }
   firstVisitLabel: string
   historyHref: string
+  countZero: string[]
 }
 
 /** "Ratings at a glance": a compact bar grid, with revisit changes marked */
@@ -115,6 +119,7 @@ function RatingsGlance({
   firstVisitRatings,
   firstVisitLabel,
   historyHref,
+  countZero,
 }: RatingsGlanceProps) {
   const [showFirst, setShowFirst] = useState(false)
 
@@ -201,7 +206,9 @@ function RatingsGlance({
                 </span>
                 {unavailable ? (
                   <span className="tabular-nums">
-                    {COUNTED_WHEN_MISSING.includes(name) ? '0.0' : 'N/A'}
+                    {[...COUNTED_WHEN_MISSING, ...countZero].includes(name)
+                      ? '0.0'
+                      : 'N/A'}
                   </span>
                 ) : changed ? (
                   <span className="flex shrink-0 items-center gap-2 tabular-nums">
@@ -263,6 +270,7 @@ export default function ReviewRating({
   firstVisitRatings,
   firstVisitLabel = 'First visit',
   historyHref = '#visit-history',
+  countZero = [],
 }: ReviewRatingProps) {
   if (!ratings) {
     return null
@@ -289,12 +297,17 @@ export default function ReviewRating({
     numericalRating: overallRating,
     displayRating,
     textRating: textScore,
-  } = calculateRating(ratings, weights)
+  } = calculateRating(ratings, weights, undefined, { countZero })
 
   const ratingClasses = getRatingClasses(textScore)
 
   const activeCategoryCount = ratingEntries.filter(([name, value]) => {
-    if (['Pool', 'Internet_Speed'].includes(name) && value === 0) return false
+    if (
+      ['Pool', 'Internet_Speed'].includes(name) &&
+      value === 0 &&
+      !countZero.includes(name)
+    )
+      return false
     return true
   }).length
 
@@ -308,6 +321,7 @@ export default function ReviewRating({
         firstVisitRatings={firstVisitRatings}
         firstVisitLabel={firstVisitLabel}
         historyHref={historyHref}
+        countZero={countZero}
       />
     )
   }

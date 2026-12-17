@@ -25,9 +25,15 @@ export type ListingRating = ListingItem['rating']
 export function listingRating(
   ratings: Record<string, number | undefined> | null | undefined,
   weights: Parameters<typeof calculateRating>[1],
+  options?: Parameters<typeof calculateRating>[3],
 ): ListingRating {
   if (!ratings) return null
-  const result = calculateRating(ratings as Record<string, number>, weights)
+  const result = calculateRating(
+    ratings as Record<string, number>,
+    weights,
+    undefined,
+    options,
+  )
   return {
     value: result.numericalRating,
     display: result.displayRating,
