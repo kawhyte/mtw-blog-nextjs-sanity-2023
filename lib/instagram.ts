@@ -54,7 +54,7 @@ function toPost(post: BeholdPost): InstagramPost | null {
     post.mediaType === 'CAROUSEL_ALBUM'
       ? 'carousel'
       : post.mediaType === 'VIDEO'
-        ? post.isReel
+        ? post.isReel || post.permalink.includes('/reel/')
           ? 'reel'
           : 'video'
         : 'image'
