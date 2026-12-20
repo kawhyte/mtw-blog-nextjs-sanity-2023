@@ -61,7 +61,6 @@ import {
   hotelReviewsByCategoryQuery,
   hotelReviewSlugsQuery,
   independentGuideFields,
-  type Instagram,
   latestIndependentContentQuery,
   type Settings,
   settingsQuery,
@@ -129,32 +128,6 @@ export async function getLatestIndependentContent(): Promise<
   } catch (error) {
     console.error(`Error fetching latest independent content:`, error)
     return []
-  }
-}
-
-// --- Instagram ---
-// (Instagram function does not use the Sanity client, no changes needed here)
-export async function getInstagramPosts(): Promise<Instagram | null> {
-  try {
-    if (!process.env.INSTAGRAM_KEY) {
-      console.warn(
-        'Instagram Key (INSTAGRAM_KEY) is not defined in environment variables.',
-      )
-      return null
-    }
-    const url = `https://graph.instagram.com/me/media?fields=id,username,thumbnail_url,caption,media_url,timestamp,media_type,permalink&access_token=${process.env.INSTAGRAM_KEY}`
-    const data = await fetch(url)
-    if (!data.ok) {
-      const errorBody = await data.text()
-      throw new Error(
-        `Instagram API error: ${data.status} ${data.statusText} - ${errorBody}`,
-      )
-    }
-    const feed = await data.json()
-    return feed as Instagram
-  } catch (error) {
-    console.error('Error fetching Instagram posts:', error)
-    return null
   }
 }
 

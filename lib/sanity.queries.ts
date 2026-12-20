@@ -1276,21 +1276,6 @@ export interface Settings {
   }
 }
 
-// Instagram Interface
-export interface Instagram {
-  // Define based on actual API response structure
-  id?: string
-  caption?: string
-  media_url?: string
-  timestamp?: string
-  media_type?: 'IMAGE' | 'VIDEO' | 'CAROUSEL_ALBUM' | string
-  permalink?: string
-  thumbnail_url?: string // For videos
-  username?: string
-  // Add children field if handling CAROUSEL_ALBUM
-  // children?: { data: { id: string; media_url: string; media_type: string }[] }
-}
-
 // --- City hub pages ---
 // Lean list of every published hotel for the /hotels page (cards only; the
 // score is computed at build time in lib/hotelListing.ts). No LQIP blobs.

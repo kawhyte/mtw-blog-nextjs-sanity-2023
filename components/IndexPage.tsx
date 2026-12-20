@@ -2,6 +2,7 @@ import Layout from 'components/BlogLayout'
 import HomeAboutGear from 'components/home/HomeAboutGear'
 import HomeFavourites from 'components/home/HomeFavourites'
 import HomeHero from 'components/home/HomeHero'
+import HomeInstagram from 'components/home/HomeInstagram'
 import HomeQuickLinks, { type HomeCounts } from 'components/home/HomeQuickLinks'
 import HomeVideos from 'components/home/HomeVideos'
 import IndexPageHead from 'components/IndexPageHead'
@@ -30,6 +31,8 @@ export interface IndexPageProps {
   gear?: HomeGear[]
   youtubeVideos?: YoutubeVideo[]
   youtubeShorts?: YoutubeVideo[]
+  /** INSTAGRAM_FEED_URL is set, so the Instagram row loads */
+  showInstagram?: boolean
 }
 
 const NO_COUNTS: HomeCounts = {
@@ -62,6 +65,7 @@ export default function IndexPage({
   gear = [],
   youtubeVideos = [],
   youtubeShorts = [],
+  showInstagram = false,
 }: IndexPageProps) {
   return (
     <>
@@ -137,6 +141,8 @@ export default function IndexPage({
             shorts={youtubeShorts}
             featuredVideo={settings?.featuredVideo}
           />
+
+          {showInstagram && <HomeInstagram />}
         </div>
       </Layout>
       <Footer />
