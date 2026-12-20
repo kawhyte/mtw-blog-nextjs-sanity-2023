@@ -25,16 +25,19 @@ const COUNTRIES_VISITED = 18
 // A sample of the countries above; SVGs live in public/flags/<code>.svg
 // (from the MIT-licensed country-flag-icons package)
 const FLAGS = [
+  { code: 'us', name: 'United States' },
   { code: 'jm', name: 'Jamaica' },
   { code: 'jp', name: 'Japan' },
-  { code: 'gb', name: 'United Kingdom' },
-  { code: 'fr', name: 'France' },
-  { code: 'it', name: 'Italy' },
-  { code: 'es', name: 'Spain' },
-  { code: 'pt', name: 'Portugal' },
-  { code: 'nl', name: 'Netherlands' },
+  { code: 'sg', name: 'Singapore' },
+  { code: 'id', name: 'Indonesia' },
   { code: 'ca', name: 'Canada' },
   { code: 'mx', name: 'Mexico' },
+  { code: 'gb', name: 'United Kingdom' },
+  { code: 'fr', name: 'France' },
+  { code: 'nl', name: 'Netherlands' },
+  { code: 'dk', name: 'Denmark' },
+  { code: 'se', name: 'Sweden' },
+  { code: 'fi', name: 'Finland' },
 ]
 
 /** "Meet the Whytes" and "What we pack", side by side on laptops */
