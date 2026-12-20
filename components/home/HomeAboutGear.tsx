@@ -22,6 +22,24 @@ const DUO = [
 // Typed in by hand (not in Sanity): bump it after a new country
 const COUNTRIES_VISITED = 18
 
+// A sample of the countries above; SVGs live in public/flags/<code>.svg
+// (from the MIT-licensed country-flag-icons package)
+const FLAGS = [
+  { code: 'us', name: 'United States' },
+  { code: 'jm', name: 'Jamaica' },
+  { code: 'jp', name: 'Japan' },
+  { code: 'sg', name: 'Singapore' },
+  { code: 'id', name: 'Indonesia' },
+  { code: 'ca', name: 'Canada' },
+  { code: 'mx', name: 'Mexico' },
+  { code: 'gb', name: 'United Kingdom' },
+  { code: 'fr', name: 'France' },
+  { code: 'nl', name: 'Netherlands' },
+  { code: 'dk', name: 'Denmark' },
+  { code: 'se', name: 'Sweden' },
+  { code: 'fi', name: 'Finland' },
+]
+
 /** "Meet the Whytes" and "What we pack", side by side on laptops */
 export default function HomeAboutGear({
   gear,
@@ -73,6 +91,28 @@ export default function HomeAboutGear({
           />
           <b>{COUNTRIES_VISITED}</b> countries visited together
         </p>
+        <ul
+          className="flex flex-wrap items-center gap-2"
+          aria-label="Some of the countries we've visited"
+        >
+          {FLAGS.map((flag) => (
+            <li key={flag.code} title={flag.name}>
+              <Image
+                src={`/flags/${flag.code}.svg`}
+                alt={flag.name}
+                width={30}
+                height={20}
+                unoptimized
+                className="h-5 w-[30px] rounded-[3px] object-cover shadow-sm ring-1 ring-black/10"
+              />
+            </li>
+          ))}
+          {COUNTRIES_VISITED > FLAGS.length && (
+            <li className="rounded-full bg-card px-2 py-0.5 text-xs font-bold text-foreground/75 ring-1 ring-border">
+              +{COUNTRIES_VISITED - FLAGS.length} more
+            </li>
+          )}
+        </ul>
       </section>
 
       {gear.length > 0 && (
