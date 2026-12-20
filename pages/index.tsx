@@ -92,6 +92,7 @@ export const getStaticProps: GetStaticProps<
       gear: toHomeGear(gear),
       youtubeVideos,
       youtubeShorts: youtube.shorts,
+      showInstagram: Boolean(process.env.INSTAGRAM_FEED_URL),
       preview,
       token: previewData.token ?? null,
     },
