@@ -16,7 +16,11 @@ import {
   getVisitedArenaCards,
 } from 'lib/sanity.client'
 import PreviewProvider from 'lib/sanity.preview'
-import { fetchPlaylistVideos } from 'lib/youtube'
+import {
+  DEFAULT_CHANNEL_ID,
+  fetchChannelVideos,
+  fetchPlaylistVideos,
+} from 'lib/youtube'
 import { GetStaticProps } from 'next'
 
 interface PageProps extends IndexPageProps {
@@ -51,7 +55,7 @@ export const getStaticProps: GetStaticProps<
 > = async (ctx) => {
   const { preview = false, previewData = {} } = ctx
 
-  const [settings, arenaCards, hotels, food, guides, gear, youtubeVideos] =
+  const [settings, arenaCards, hotels, food, guides, gear, youtube] =
     await Promise.all([
       getSettings(),
       getVisitedArenaCards(),
@@ -59,8 +63,14 @@ export const getStaticProps: GetStaticProps<
       getFoodListing(),
       getGuideListing(),
       getTravelEssentialPosts(),
-      fetchPlaylistVideos(process.env.YOUTUBE_PLAYLIST_ID ?? ''),
+      fetchChannelVideos(process.env.YOUTUBE_CHANNEL_ID || DEFAULT_CHANNEL_ID),
     ])
+
+  // Long videos come from the channel; the old curated playlist is the backup
+  const youtubeVideos =
+    youtube.videos.length > 0
+      ? youtube.videos
+      : await fetchPlaylistVideos(process.env.YOUTUBE_PLAYLIST_ID ?? '')
 
   const arenas = arenaCards.map(toHomeArena)
 
@@ -80,11 +90,13 @@ export const getStaticProps: GetStaticProps<
       favouriteHotels: topFavourites(hotels),
       favouriteFood: topFavourites(food),
       gear: toHomeGear(gear),
-      youtubeVideos: youtubeVideos ?? [],
+      youtubeVideos,
+      youtubeShorts: youtube.shorts,
       preview,
       token: previewData.token ?? null,
     },
-    // Also re-picks the random hero arenas about once a minute
+    // Also re-picks the random hero arenas and picks up new YouTube uploads
+    // about once a minute
     revalidate: 60,
   }
 }

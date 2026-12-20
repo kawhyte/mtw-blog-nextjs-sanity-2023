@@ -7,6 +7,11 @@ export interface YoutubeVideo {
   description: string
 }
 
+/** Meet The Whytes channel; YOUTUBE_CHANNEL_ID overrides it */
+export const DEFAULT_CHANNEL_ID = 'UC519Rsb02cRpbzDNLMWflVA'
+
+const FEED_URL = 'https://www.youtube.com/feeds/videos.xml'
+
 function extractTag(xml: string, tag: string): string {
   const match = xml.match(
     new RegExp(
@@ -14,12 +19,16 @@ function extractTag(xml: string, tag: string): string {
     ),
   )
   if (!match) return ''
-  return (match[1] ?? match[2] ?? '').trim()
+  return decodeEntities((match[1] ?? match[2] ?? '').trim())
 }
 
-function extractAttr(xml: string, tag: string, attr: string): string {
-  const match = xml.match(new RegExp(`<${tag}[^>]*${attr}="([^"]*)"[^>]*>`))
-  return match ? match[1] : ''
+function decodeEntities(text: string): string {
+  return text
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
 }
 
 function parseEntries(xml: string): string[] {
@@ -36,86 +45,76 @@ function parseEntries(xml: string): string[] {
   return entries
 }
 
-export async function fetchChannelShorts(
-  channelId: string,
-  limit = 6,
-): Promise<YoutubeVideo[]> {
-  if (!channelId) return []
-
+/** One YouTube RSS feed (newest first, at most 15 entries); [] on any failure */
+async function fetchFeed(query: string): Promise<YoutubeVideo[]> {
   try {
-    const res = await fetch(
-      `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`,
-      { next: { revalidate: 3600 } },
-    )
+    const res = await fetch(`${FEED_URL}?${query}`)
     if (!res.ok) return []
 
-    const xml = await res.text()
-    const entries = parseEntries(xml)
-
-    return entries
+    return parseEntries(await res.text())
       .map((entry) => {
         const id = extractTag(entry, 'yt:videoId')
-        const title = extractTag(entry, 'title')
-        const publishedAt = extractTag(entry, 'published')
-        const description = extractAttr(entry, 'media:thumbnail', 'url')
-          ? extractTag(entry, 'media:description')
-          : ''
         return {
           id,
-          title,
+          title: extractTag(entry, 'title'),
           url: `https://www.youtube.com/watch?v=${id}`,
           thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
-          publishedAt,
-          description,
-        }
-      })
-      .filter((v) => {
-        if (!v.id) return false
-        const text = `${v.title} ${v.description}`.toLowerCase()
-        return text.includes('#shorts')
-      })
-      .slice(0, limit)
-  } catch {
-    return []
-  }
-}
-
-export async function fetchPlaylistVideos(
-  playlistId: string,
-): Promise<YoutubeVideo[]> {
-  if (!playlistId) return []
-
-  try {
-    const res = await fetch(
-      `https://www.youtube.com/feeds/videos.xml?playlist_id=${playlistId}`,
-      { next: { revalidate: 3600 } },
-    )
-    if (!res.ok) return []
-
-    const xml = await res.text()
-    const entries = parseEntries(xml)
-
-    return entries
-      .slice(0, 6)
-      .map((entry) => {
-        const id = extractTag(entry, 'yt:videoId')
-        const title = extractTag(entry, 'title')
-        const publishedAt = extractTag(entry, 'published')
-        const description = extractAttr(entry, 'media:thumbnail', 'url')
-          ? extractTag(entry, 'media:description')
-          : ''
-
-        return {
-          id,
-          title,
-          url: `https://www.youtube.com/watch?v=${id}`,
-          thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
-          publishedAt,
-          description,
+          publishedAt: extractTag(entry, 'published'),
+          description: extractTag(entry, 'media:description'),
         }
       })
       .filter((v) => v.id)
   } catch {
     return []
   }
+}
+
+/** youtube.com/shorts/<id> answers 200 for a Short and redirects for anything else */
+async function isShort(id: string): Promise<boolean> {
+  try {
+    const res = await fetch(`https://www.youtube.com/shorts/${id}`, {
+      method: 'HEAD',
+      redirect: 'manual',
+    })
+    return res.status === 200
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Newest Shorts and long videos from the whole channel, no API key needed.
+ * Every channel has two auto-filled playlists: UUSH… (Shorts) and UULF…
+ * (long videos). If those feeds fail, the channel feed is split by checking
+ * each video's /shorts/ URL.
+ */
+export async function fetchChannelVideos(
+  channelId: string,
+  limit = 8,
+): Promise<{ shorts: YoutubeVideo[]; videos: YoutubeVideo[] }> {
+  if (!/^UC[\w-]{22}$/.test(channelId)) return { shorts: [], videos: [] }
+  const suffix = channelId.slice(2)
+
+  let [shorts, videos] = await Promise.all([
+    fetchFeed(`playlist_id=UUSH${suffix}`),
+    fetchFeed(`playlist_id=UULF${suffix}`),
+  ])
+
+  if (shorts.length === 0 && videos.length === 0) {
+    const all = await fetchFeed(`channel_id=${channelId}`)
+    const flags = await Promise.all(all.map((v) => isShort(v.id)))
+    shorts = all.filter((_, i) => flags[i])
+    videos = all.filter((_, i) => !flags[i])
+  }
+
+  return { shorts: shorts.slice(0, limit), videos: videos.slice(0, limit) }
+}
+
+/** Videos from one playlist, newest first */
+export async function fetchPlaylistVideos(
+  playlistId: string,
+  limit = 6,
+): Promise<YoutubeVideo[]> {
+  if (!playlistId) return []
+  return (await fetchFeed(`playlist_id=${playlistId}`)).slice(0, limit)
 }
