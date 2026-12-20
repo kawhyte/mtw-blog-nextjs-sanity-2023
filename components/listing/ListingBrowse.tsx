@@ -85,8 +85,8 @@ export default function ListingBrowse({
   const queryType = router.query.type
   const tab = tabs.find((t) => t.key === queryType) ?? tabs[0]
 
-  // Whytes' favourites = the top 10 by score (this replaced the old "Our
-  // Top Picks" pages). Ranked #1-#10 in their row/tab; the same 10 get the
+  // Whytes' favourites = the top 12 by score (this replaced the old "Our
+  // Top Picks" pages). Ranked #1-#12 in their row/tab; the same 12 get the
   // white pill everywhere else.
   const favourites = useMemo(() => topFavourites(items), [items])
   const rankOf = useMemo(
