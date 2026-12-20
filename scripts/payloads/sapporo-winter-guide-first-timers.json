@@ -1536,7 +1536,7 @@
     {
      "_type": "span",
      "_key": "k0206",
-     "text": "Your IC card won't work past Otaru. Buy a round-trip ticket to Yoichi at Sapporo Station before you get on. Past Otaru, the line switches to local single-track diesel trains that don't run very often, so check the schedule.",
+     "text": "Your IC card won't work past Otaru. Buy a round-trip ticket to Yoichi at Sapporo Station before you get on.",
      "marks": []
     }
    ]
@@ -1544,13 +1544,13 @@
   {
    "_type": "block",
    "_key": "k0209",
-   "style": "h3",
+   "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
      "_key": "k0208",
-     "text": "Time it around the 2 PM distillery tour",
+     "text": "Sapporo to Otaru is about 45 minutes on the regular JR Hakodate Line, around ¥800 each way. The Rapid Airport trains that keep going to Otaru get there in about 34 minutes, but a reserved seat on those adds roughly ¥1,000 per person.",
      "marks": []
     }
    ]
@@ -1564,7 +1564,7 @@
     {
      "_type": "span",
      "_key": "k0210",
-     "text": "Aim to get into Yoichi Station by 1 PM. That gives you time for the ten-minute walk and to check in for a 2 PM guided tour at Nikka Whisky Yoichi Distillery.",
+     "text": "Past Otaru, the line switches to local single-track diesel trains. Otaru to Yoichi takes about 25 minutes, but there are only about one or two trains an hour, so check departures before you leave Sapporo.",
      "marks": []
     }
    ]
@@ -1572,13 +1572,13 @@
   {
    "_type": "block",
    "_key": "k0213",
-   "style": "normal",
+   "style": "h3",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
      "_key": "k0212",
-     "text": "Don't try to squeeze in a big sit-down seafood lunch in Otaru on the way out. It makes your train connection way too tight.",
+     "text": "Time it around the 2 PM distillery tour",
      "marks": []
     }
    ]
@@ -1586,13 +1586,13 @@
   {
    "_type": "block",
    "_key": "k0215",
-   "style": "h3",
+   "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
      "_key": "k0214",
-     "text": "The order that worked",
+     "text": "Aim to get into Yoichi Station by 1 PM. That gives you time for the ten-minute walk and to check in for a 2 PM guided tour at Nikka Whisky Yoichi Distillery.",
      "marks": []
     }
    ]
@@ -1606,12 +1606,10 @@
     {
      "_type": "span",
      "_key": "k0216",
-     "text": "Grab a quick seafood bowl at Sankaku Market or Kakizaki Shōten as soon as you get off the train in Otaru.",
+     "text": "Don't try to squeeze in a big sit-down seafood lunch in Otaru on the way out. It makes your train connection way too tight.",
      "marks": []
     }
-   ],
-   "listItem": "number",
-   "level": 1
+   ]
   },
   {
    "_type": "block",
@@ -1622,12 +1620,10 @@
     {
      "_type": "span",
      "_key": "k0218",
-     "text": "Head straight on to Yoichi for the tour and the tasting.",
+     "text": "A few things to know about the tour:",
      "marks": []
     }
-   ],
-   "listItem": "number",
-   "level": 1
+   ]
   },
   {
    "_type": "block",
@@ -1638,11 +1634,11 @@
     {
      "_type": "span",
      "_key": "k0220",
-     "text": "Stop back in Otaru on the way home for the gas-lamp canal at dusk and the glassware shops.",
+     "text": "It's in Japanese, but they hand out English audio guides.",
      "marks": []
     }
    ],
-   "listItem": "number",
+   "listItem": "bullet",
    "level": 1
   },
   {
@@ -1654,7 +1650,85 @@
     {
      "_type": "span",
      "_key": "k0222",
-     "text": "Ride back to Sapporo for dinner.",
+     "text": "It runs about 70 minutes, and that includes the tasting and time in the shop at the end.",
+     "marks": []
+    }
+   ],
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_type": "block",
+   "_key": "k0225",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0224",
+     "text": "You have to be 20 or older to taste.",
+     "marks": []
+    }
+   ],
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_type": "block",
+   "_key": "k0227",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0226",
+     "text": "Photos are fine, but no video during the tour.",
+     "marks": []
+    }
+   ],
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_type": "block",
+   "_key": "k0229",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0228",
+     "text": "The distillery restaurant is closed on Thursdays and Fridays, so don't count on eating there those days.",
+     "marks": []
+    }
+   ],
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_type": "block",
+   "_key": "k0231",
+   "style": "h3",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0230",
+     "text": "The order that worked",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0233",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0232",
+     "text": "Grab a quick seafood bowl at Sankaku Market or Kakizaki Shōten as soon as you get off the train in Otaru.",
      "marks": []
     }
    ],
@@ -1662,80 +1736,20 @@
    "level": 1
   },
   {
-   "_type": "image",
-   "_key": "k0224",
-   "alt": "Stone warehouses and pagoda roofs at Nikka Whisky Yoichi Distillery in the snow",
-   "caption": "Nikka Whisky Yoichi Distillery on our 2 PM tour."
-  },
-  {
-   "_type": "image",
-   "_key": "k0225",
-   "alt": "Otaru Canal at dusk with snow-covered banks and gas lamps lit",
-   "caption": "The Otaru Canal right as the gas lamps come on."
-  },
-  {
    "_type": "block",
-   "_key": "k0227",
-   "style": "h2",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0226",
-     "text": "Things to do in Sapporo in winter",
-     "marks": []
-    }
-   ]
-  },
-  {
-   "_type": "block",
-   "_key": "k0230",
+   "_key": "k0235",
    "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0228",
-     "text": "Sapporo White Illumination.",
-     "marks": [
-      "strong"
-     ]
-    },
-    {
-     "_type": "span",
-     "_key": "k0229",
-     "text": " From late November through late winter, light displays go up in Odori Park, the station plaza and along Minami 1-jo Dori. It's free and it's the best evening walk in the city.",
+     "_key": "k0234",
+     "text": "Head straight on to Yoichi for the tour and the tasting.",
      "marks": []
     }
-   ]
-  },
-  {
-   "_type": "image",
-   "_key": "k0231",
-   "alt": "Sapporo White Illumination light displays along Odori Park in winter",
-   "caption": "The White Illumination in Odori Park."
-  },
-  {
-   "_type": "block",
-   "_key": "k0234",
-   "style": "normal",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0232",
-     "text": "Sapporo Beer Museum.",
-     "marks": [
-      "strong"
-     ]
-    },
-    {
-     "_type": "span",
-     "_key": "k0233",
-     "text": " The only museum in Japan dedicated to beer history, inside an old red-brick sugar factory building. There are tasting flights at the end.",
-     "marks": []
-    }
-   ]
+   ],
+   "listItem": "number",
+   "level": 1
   },
   {
    "_type": "block",
@@ -1745,7 +1759,115 @@
    "children": [
     {
      "_type": "span",
-     "_key": "k0235",
+     "_key": "k0236",
+     "text": "Stop back in Otaru on the way home for the gas-lamp canal at dusk and the glassware shops. If you want a beer, Otaru Beer Warehouse No.1 is about a ten-minute walk from the station along the canal, and it's free to go in.",
+     "marks": []
+    }
+   ],
+   "listItem": "number",
+   "level": 1
+  },
+  {
+   "_type": "block",
+   "_key": "k0239",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0238",
+     "text": "Ride back to Sapporo for dinner.",
+     "marks": []
+    }
+   ],
+   "listItem": "number",
+   "level": 1
+  },
+  {
+   "_type": "image",
+   "_key": "k0240",
+   "alt": "Stone warehouses and pagoda roofs at Nikka Whisky Yoichi Distillery in the snow",
+   "caption": "Nikka Whisky Yoichi Distillery on our 2 PM tour."
+  },
+  {
+   "_type": "image",
+   "_key": "k0241",
+   "alt": "Otaru Canal at dusk with snow-covered banks and gas lamps lit",
+   "caption": "The Otaru Canal right as the gas lamps come on."
+  },
+  {
+   "_type": "block",
+   "_key": "k0243",
+   "style": "h2",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0242",
+     "text": "Things to do in Sapporo in winter",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0246",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0244",
+     "text": "Sapporo White Illumination.",
+     "marks": [
+      "strong"
+     ]
+    },
+    {
+     "_type": "span",
+     "_key": "k0245",
+     "text": " From late November through late winter, light displays go up in Odori Park, the station plaza and along Minami 1-jo Dori. It's free and it's the best evening walk in the city.",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "image",
+   "_key": "k0247",
+   "alt": "Sapporo White Illumination light displays along Odori Park in winter",
+   "caption": "The White Illumination in Odori Park."
+  },
+  {
+   "_type": "block",
+   "_key": "k0250",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0248",
+     "text": "Sapporo Beer Museum.",
+     "marks": [
+      "strong"
+     ]
+    },
+    {
+     "_type": "span",
+     "_key": "k0249",
+     "text": " The only museum in Japan dedicated to beer history, inside an old red-brick sugar factory building. There are tasting flights at the end.",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0253",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0251",
      "text": "Hokkaido Museum of Modern Art.",
      "marks": [
       "strong"
@@ -1753,7 +1875,7 @@
     },
     {
      "_type": "span",
-     "_key": "k0236",
+     "_key": "k0252",
      "text": " Regional Hokkaido painters and sculptors, plus an international glass collection.",
      "marks": []
     }
@@ -1761,13 +1883,13 @@
   },
   {
    "_type": "block",
-   "_key": "k0240",
+   "_key": "k0256",
    "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0238",
+     "_key": "k0254",
      "text": "Historical Village of Hokkaido (Kaitaku-no-Mura).",
      "marks": [
       "strong"
@@ -1775,7 +1897,7 @@
     },
     {
      "_type": "span",
-     "_key": "k0239",
+     "_key": "k0255",
      "text": " A big open-air museum with about fifty frontier buildings from the Meiji and Taisho eras moved here and preserved.",
      "marks": []
     }
@@ -1783,142 +1905,22 @@
   },
   {
    "_type": "block",
-   "_key": "k0243",
-   "style": "normal",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0241",
-     "text": "Mt. Moiwa Ropeway.",
-     "marks": [
-      "strong"
-     ]
-    },
-    {
-     "_type": "span",
-     "_key": "k0242",
-     "text": " Head up before dark for the view over the whole Sapporo basin.",
-     "marks": []
-    }
-   ]
-  },
-  {
-   "_type": "image",
-   "_key": "k0244",
-   "alt": "Red-brick Sapporo Beer Museum building covered in snow",
-   "caption": "The Sapporo Beer Museum in its old red-brick factory."
-  },
-  {
-   "_type": "block",
-   "_key": "k0246",
-   "style": "h2",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0245",
-     "text": "A 3-day Sapporo winter itinerary",
-     "marks": []
-    }
-   ]
-  },
-  {
-   "_type": "block",
-   "_key": "k0248",
-   "style": "h3",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0247",
-     "text": "Day 1: Downtown and ramen",
-     "marks": []
-    }
-   ]
-  },
-  {
-   "_type": "block",
-   "_key": "k0251",
-   "style": "normal",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0249",
-     "text": "Morning:",
-     "marks": [
-      "strong"
-     ]
-    },
-    {
-     "_type": "span",
-     "_key": "k0250",
-     "text": " Use Chi-Ka-Ho to get your bearings around Sapporo Station, then walk the Hokkaido University campus.",
-     "marks": []
-    }
-   ],
-   "listItem": "bullet",
-   "level": 1
-  },
-  {
-   "_type": "block",
-   "_key": "k0254",
-   "style": "normal",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0252",
-     "text": "Afternoon:",
-     "marks": [
-      "strong"
-     ]
-    },
-    {
-     "_type": "span",
-     "_key": "k0253",
-     "text": " Sapporo Beer Museum, then walk down Odori Park toward the TV Tower.",
-     "marks": []
-    }
-   ],
-   "listItem": "bullet",
-   "level": 1
-  },
-  {
-   "_type": "block",
-   "_key": "k0257",
-   "style": "normal",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0255",
-     "text": "Evening:",
-     "marks": [
-      "strong"
-     ]
-    },
-    {
-     "_type": "span",
-     "_key": "k0256",
-     "text": " Miso ramen at Ganso Ramen Yokocho, or your booked king crab dinner in Susukino.",
-     "marks": []
-    }
-   ],
-   "listItem": "bullet",
-   "level": 1
-  },
-  {
-   "_type": "block",
    "_key": "k0259",
-   "style": "h3",
+   "style": "normal",
    "markDefs": [],
    "children": [
+    {
+     "_type": "span",
+     "_key": "k0257",
+     "text": "Moerenuma Park.",
+     "marks": [
+      "strong"
+     ]
+    },
     {
      "_type": "span",
      "_key": "k0258",
-     "text": "Day 2: Otaru and Yoichi",
+     "text": " A huge park designed by the artist Isamu Noguchi, with walking paths and big sculptural shapes. Worth a few hours if you have a free day.",
      "marks": []
     }
    ]
@@ -1932,7 +1934,7 @@
     {
      "_type": "span",
      "_key": "k0260",
-     "text": "Morning:",
+     "text": "Mt. Moiwa Ropeway.",
      "marks": [
       "strong"
      ]
@@ -1940,74 +1942,68 @@
     {
      "_type": "span",
      "_key": "k0261",
-     "text": " Early train west on the Hakodate Line. Quick stop at Sankaku Market.",
+     "text": " Head up before dark for the view over the whole Sapporo basin.",
      "marks": []
     }
-   ],
-   "listItem": "bullet",
-   "level": 1
+   ]
+  },
+  {
+   "_type": "image",
+   "_key": "k0263",
+   "alt": "Red-brick Sapporo Beer Museum building covered in snow",
+   "caption": "The Sapporo Beer Museum in its old red-brick factory."
   },
   {
    "_type": "block",
    "_key": "k0265",
-   "style": "normal",
+   "style": "h2",
    "markDefs": [],
    "children": [
-    {
-     "_type": "span",
-     "_key": "k0263",
-     "text": "Midday:",
-     "marks": [
-      "strong"
-     ]
-    },
     {
      "_type": "span",
      "_key": "k0264",
-     "text": " Local train on to Yoichi for the 2 PM Nikka distillery tour.",
+     "text": "A 3-day Sapporo winter itinerary",
      "marks": []
     }
-   ],
-   "listItem": "bullet",
-   "level": 1
+   ]
   },
   {
    "_type": "block",
-   "_key": "k0268",
-   "style": "normal",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0266",
-     "text": "Evening:",
-     "marks": [
-      "strong"
-     ]
-    },
-    {
-     "_type": "span",
-     "_key": "k0267",
-     "text": " Back to Otaru for the canal at twilight, then return to Sapporo for soup curry.",
-     "marks": []
-    }
-   ],
-   "listItem": "bullet",
-   "level": 1
-  },
-  {
-   "_type": "block",
-   "_key": "k0270",
+   "_key": "k0267",
    "style": "h3",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0269",
-     "text": "Day 3: Markets, views and lights",
+     "_key": "k0266",
+     "text": "Day 1: Downtown and ramen",
      "marks": []
     }
    ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0270",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0268",
+     "text": "Morning:",
+     "marks": [
+      "strong"
+     ]
+    },
+    {
+     "_type": "span",
+     "_key": "k0269",
+     "text": " Use Chi-Ka-Ho to get your bearings around Sapporo Station, then walk the Hokkaido University campus.",
+     "marks": []
+    }
+   ],
+   "listItem": "bullet",
+   "level": 1
   },
   {
    "_type": "block",
@@ -2018,7 +2014,7 @@
     {
      "_type": "span",
      "_key": "k0271",
-     "text": "Morning:",
+     "text": "Afternoon:",
      "marks": [
       "strong"
      ]
@@ -2026,7 +2022,7 @@
     {
      "_type": "span",
      "_key": "k0272",
-     "text": " Nijo Fish Market for seasonal fruit and grilled scallops. Fair warning, Nijo is mostly for tourists. Locals shop at the Sapporo Central Wholesale Curb Market.",
+     "text": " Sapporo Beer Museum, then walk down Odori Park toward the TV Tower.",
      "marks": []
     }
    ],
@@ -2042,30 +2038,6 @@
     {
      "_type": "span",
      "_key": "k0274",
-     "text": "Afternoon:",
-     "marks": [
-      "strong"
-     ]
-    },
-    {
-     "_type": "span",
-     "_key": "k0275",
-     "text": " Hokkaido Museum of Modern Art, or ride the Mt. Moiwa Ropeway before sunset.",
-     "marks": []
-    }
-   ],
-   "listItem": "bullet",
-   "level": 1
-  },
-  {
-   "_type": "block",
-   "_key": "k0279",
-   "style": "normal",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0277",
      "text": "Evening:",
      "marks": [
       "strong"
@@ -2073,8 +2045,8 @@
     },
     {
      "_type": "span",
-     "_key": "k0278",
-     "text": " Walk the White Illumination in Odori, then finish with Genghis Khan lamb barbecue in Susukino.",
+     "_key": "k0275",
+     "text": " Miso ramen at Ganso Ramen Yokocho, or your booked king crab dinner in Susukino.",
      "marks": []
     }
    ],
@@ -2083,47 +2055,65 @@
   },
   {
    "_type": "block",
-   "_key": "k0281",
-   "style": "h2",
+   "_key": "k0278",
+   "style": "h3",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0280",
-     "text": "What to pack for Sapporo in winter",
+     "_key": "k0277",
+     "text": "Day 2: Otaru and Yoichi",
      "marks": []
     }
    ]
   },
   {
    "_type": "block",
-   "_key": "k0283",
+   "_key": "k0281",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0279",
+     "text": "Morning:",
+     "marks": [
+      "strong"
+     ]
+    },
+    {
+     "_type": "span",
+     "_key": "k0280",
+     "text": " Early train west on the Hakodate Line. Quick stop at Sankaku Market.",
+     "marks": []
+    }
+   ],
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_type": "block",
+   "_key": "k0284",
    "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
      "_key": "k0282",
-     "text": "Expect highs right around freezing and nights down in the high teens Fahrenheit in January, colder with wind. Here's what actually earned its spot in our suitcases, plus what we'd add next time.",
-     "marks": []
-    }
-   ]
-  },
-  {
-   "_type": "block",
-   "_key": "k0285",
-   "style": "normal",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0284",
-     "text": "Clothes",
+     "text": "Midday:",
      "marks": [
       "strong"
      ]
+    },
+    {
+     "_type": "span",
+     "_key": "k0283",
+     "text": " Local train on to Yoichi for the 2 PM Nikka distillery tour.",
+     "marks": []
     }
-   ]
+   ],
+   "listItem": "bullet",
+   "level": 1
   },
   {
    "_type": "block",
@@ -2133,8 +2123,16 @@
    "children": [
     {
      "_type": "span",
+     "_key": "k0285",
+     "text": "Evening:",
+     "marks": [
+      "strong"
+     ]
+    },
+    {
+     "_type": "span",
      "_key": "k0286",
-     "text": "Waterproof winter boots with deep rubber treads. This is the one item we'd never skip.",
+     "text": " Back to Otaru for the canal at twilight, then return to Sapporo for soup curry.",
      "marks": []
     }
    ],
@@ -2144,45 +2142,35 @@
   {
    "_type": "block",
    "_key": "k0289",
-   "style": "normal",
+   "style": "h3",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
      "_key": "k0288",
-     "text": "Thermal base layers (Uniqlo HEATTECH works, and you can buy more in Sapporo if you run short).",
+     "text": "Day 3: Markets, views and lights",
      "marks": []
     }
-   ],
-   "listItem": "bullet",
-   "level": 1
+   ]
   },
   {
    "_type": "block",
-   "_key": "k0291",
+   "_key": "k0292",
    "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
      "_key": "k0290",
-     "text": "A fleece or light sweater as a mid-layer you can take off indoors.",
-     "marks": []
-    }
-   ],
-   "listItem": "bullet",
-   "level": 1
-  },
-  {
-   "_type": "block",
-   "_key": "k0293",
-   "style": "normal",
-   "markDefs": [],
-   "children": [
+     "text": "Morning:",
+     "marks": [
+      "strong"
+     ]
+    },
     {
      "_type": "span",
-     "_key": "k0292",
-     "text": "A warm, windproof coat with a hood.",
+     "_key": "k0291",
+     "text": " Nijo Fish Market for seasonal fruit and grilled scallops. Fair warning, Nijo is mostly for tourists. Locals shop at the Sapporo Central Wholesale Curb Market.",
      "marks": []
     }
    ],
@@ -2197,7 +2185,163 @@
    "children": [
     {
      "_type": "span",
+     "_key": "k0293",
+     "text": "Afternoon:",
+     "marks": [
+      "strong"
+     ]
+    },
+    {
+     "_type": "span",
      "_key": "k0294",
+     "text": " Hokkaido Museum of Modern Art, or ride the Mt. Moiwa Ropeway before sunset.",
+     "marks": []
+    }
+   ],
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_type": "block",
+   "_key": "k0298",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0296",
+     "text": "Evening:",
+     "marks": [
+      "strong"
+     ]
+    },
+    {
+     "_type": "span",
+     "_key": "k0297",
+     "text": " Walk the White Illumination in Odori, then finish with Genghis Khan lamb barbecue in Susukino.",
+     "marks": []
+    }
+   ],
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_type": "block",
+   "_key": "k0300",
+   "style": "h2",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0299",
+     "text": "What to pack for Sapporo in winter",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0302",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0301",
+     "text": "Expect highs right around freezing and nights down in the high teens Fahrenheit in January, colder with wind. Here's what actually earned its spot in our suitcases, plus what we'd add next time.",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0304",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0303",
+     "text": "Clothes",
+     "marks": [
+      "strong"
+     ]
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0306",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0305",
+     "text": "Waterproof winter boots with deep rubber treads. This is the one item we'd never skip.",
+     "marks": []
+    }
+   ],
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_type": "block",
+   "_key": "k0308",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0307",
+     "text": "Thermal base layers (Uniqlo HEATTECH works, and you can buy more in Sapporo if you run short).",
+     "marks": []
+    }
+   ],
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_type": "block",
+   "_key": "k0310",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0309",
+     "text": "A fleece or light sweater as a mid-layer you can take off indoors.",
+     "marks": []
+    }
+   ],
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_type": "block",
+   "_key": "k0312",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0311",
+     "text": "A warm, windproof coat with a hood.",
+     "marks": []
+    }
+   ],
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_type": "block",
+   "_key": "k0314",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0313",
      "text": "Hat, gloves you can use a phone with, and a scarf or neck gaiter.",
      "marks": []
     }
@@ -2207,13 +2351,13 @@
   },
   {
    "_type": "block",
-   "_key": "k0297",
+   "_key": "k0316",
    "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0296",
+     "_key": "k0315",
      "text": "Wool socks, and more pairs than you think. Wet socks happen.",
      "marks": []
     }
@@ -2223,13 +2367,13 @@
   },
   {
    "_type": "block",
-   "_key": "k0299",
+   "_key": "k0318",
    "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0298",
+     "_key": "k0317",
      "text": "Gear",
      "marks": [
       "strong"
@@ -2239,13 +2383,13 @@
   },
   {
    "_type": "block",
-   "_key": "k0301",
+   "_key": "k0320",
    "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0300",
+     "_key": "k0319",
      "text": "Ice cleats (suberidome). Pack your own or grab them at a station kiosk when you land.",
      "marks": []
     }
@@ -2255,13 +2399,13 @@
   },
   {
    "_type": "block",
-   "_key": "k0303",
+   "_key": "k0322",
    "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0302",
+     "_key": "k0321",
      "text": "Disposable heat packs (kairo). Every convenience store sells them, and they're great in pockets on the canal walk.",
      "marks": []
     }
@@ -2271,165 +2415,19 @@
   },
   {
    "_type": "block",
-   "_key": "k0305",
+   "_key": "k0324",
    "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0304",
+     "_key": "k0323",
      "text": "Lip balm and heavy hand cream. The cold outside plus the dry heat inside wrecked our skin.",
      "marks": []
     }
    ],
    "listItem": "bullet",
    "level": 1
-  },
-  {
-   "_type": "block",
-   "_key": "k0307",
-   "style": "normal",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0306",
-     "text": "A small daypack for the layers you'll be peeling off all day.",
-     "marks": []
-    }
-   ],
-   "listItem": "bullet",
-   "level": 1
-  },
-  {
-   "_type": "block",
-   "_key": "k0309",
-   "style": "normal",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0308",
-     "text": "A power bank. Phone batteries drain fast in the cold.",
-     "marks": []
-    }
-   ],
-   "listItem": "bullet",
-   "level": 1
-  },
-  {
-   "_type": "block",
-   "_key": "k0311",
-   "style": "normal",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0310",
-     "text": "Travel stuff",
-     "marks": [
-      "strong"
-     ]
-    }
-   ]
-  },
-  {
-   "_type": "block",
-   "_key": "k0313",
-   "style": "normal",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0312",
-     "text": "An eSIM set up before you fly (we used Airalo).",
-     "marks": []
-    }
-   ],
-   "listItem": "bullet",
-   "level": 1
-  },
-  {
-   "_type": "block",
-   "_key": "k0315",
-   "style": "normal",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0314",
-     "text": "Suica or Pasmo loaded in Apple Wallet.",
-     "marks": []
-    }
-   ],
-   "listItem": "bullet",
-   "level": 1
-  },
-  {
-   "_type": "block",
-   "_key": "k0317",
-   "style": "normal",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0316",
-     "text": "Some yen in cash for day one.",
-     "marks": []
-    }
-   ],
-   "listItem": "bullet",
-   "level": 1
-  },
-  {
-   "_type": "block",
-   "_key": "k0319",
-   "style": "normal",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0318",
-     "text": "Empty space in your bag for LeTAO cheesecake and Shiroi Koibito. Trust us.",
-     "marks": []
-    }
-   ],
-   "listItem": "bullet",
-   "level": 1
-  },
-  {
-   "_type": "image",
-   "_key": "k0320",
-   "alt": "Winter boots, ice cleats, heat packs and thermal layers laid out for a Sapporo trip",
-   "caption": "What we packed (and bought) for Sapporo in December."
-  },
-  {
-   "_type": "block",
-   "_key": "k0322",
-   "style": "h2",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0321",
-     "text": "Sapporo winter travel tips we learned the hard way",
-     "marks": []
-    }
-   ]
-  },
-  {
-   "_type": "block",
-   "_key": "k0324",
-   "style": "h3",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0323",
-     "text": "Wear real winter boots (and buy ice cleats)",
-     "marks": []
-    }
-   ]
   },
   {
    "_type": "block",
@@ -2440,24 +2438,28 @@
     {
      "_type": "span",
      "_key": "k0325",
-     "text": "Sapporo clears streets by packing the snow down, not by salting everything. Intersections get polished smooth and they're really slippery. Wear waterproof boots with deep rubber treads made for cold weather. If your shoes aren't cutting it, every train station convenience kiosk sells cheap slip-on ice cleats called suberidome.",
+     "text": "A small daypack for the layers you'll be peeling off all day.",
      "marks": []
     }
-   ]
+   ],
+   "listItem": "bullet",
+   "level": 1
   },
   {
    "_type": "block",
    "_key": "k0328",
-   "style": "h3",
+   "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
      "_key": "k0327",
-     "text": "Dress in layers you can take off",
+     "text": "A power bank. Phone batteries drain fast in the cold.",
      "marks": []
     }
-   ]
+   ],
+   "listItem": "bullet",
+   "level": 1
   },
   {
    "_type": "block",
@@ -2468,24 +2470,28 @@
     {
      "_type": "span",
      "_key": "k0329",
-     "text": "It's freezing outside, but the heat inside is cranked. A single heavy sweater means you'll be sweating in every restaurant and store. Wear a base layer like Uniqlo HEATTECH with a mid-layer you can peel off.",
-     "marks": []
+     "text": "Travel stuff",
+     "marks": [
+      "strong"
+     ]
     }
    ]
   },
   {
    "_type": "block",
    "_key": "k0332",
-   "style": "h3",
+   "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
      "_key": "k0331",
-     "text": "Bring cash",
+     "text": "An eSIM set up before you fly (we used Airalo).",
      "marks": []
     }
-   ]
+   ],
+   "listItem": "bullet",
+   "level": 1
   },
   {
    "_type": "block",
@@ -2496,24 +2502,28 @@
     {
      "_type": "span",
      "_key": "k0333",
-     "text": "Hotels and malls take cards, but small ramen shops, market counters at Sankaku and Nijo, and coin lockers often want cash. The 7-Eleven (Seven Bank) and Lawson ATMs were the easiest places for us to pull yen.",
+     "text": "Suica or Pasmo loaded in Apple Wallet.",
      "marks": []
     }
-   ]
+   ],
+   "listItem": "bullet",
+   "level": 1
   },
   {
    "_type": "block",
    "_key": "k0336",
-   "style": "h3",
+   "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
      "_key": "k0335",
-     "text": "Set up your phone so AT&T doesn't charge you $12 a day",
+     "text": "Some yen in cash for day one.",
      "marks": []
     }
-   ]
+   ],
+   "listItem": "bullet",
+   "level": 1
   },
   {
    "_type": "block",
@@ -2524,134 +2534,127 @@
     {
      "_type": "span",
      "_key": "k0337",
-     "text": "Here's how we set up an iPhone with AT&T at home and an Airalo eSIM for Japan:",
+     "text": "Empty space in your bag for LeTAO cheesecake and Shiroi Koibito. Trust us.",
+     "marks": []
+    }
+   ],
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_type": "image",
+   "_key": "k0339",
+   "alt": "Winter boots, ice cleats, heat packs and thermal layers laid out for a Sapporo trip",
+   "caption": "What we packed (and bought) for Sapporo in December."
+  },
+  {
+   "_type": "block",
+   "_key": "k0341",
+   "style": "h2",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0340",
+     "text": "Sapporo winter travel tips we learned the hard way",
      "marks": []
     }
    ]
   },
   {
    "_type": "block",
-   "_key": "k0342",
-   "style": "normal",
+   "_key": "k0343",
+   "style": "h3",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0339",
-     "text": "Set your ",
-     "marks": []
-    },
-    {
-     "_type": "span",
-     "_key": "k0340",
-     "text": "cellular data",
-     "marks": [
-      "strong"
-     ]
-    },
-    {
-     "_type": "span",
-     "_key": "k0341",
-     "text": " line to the Airalo eSIM. Leave your AT&T line on, but only for emergency calls and texts.",
+     "_key": "k0342",
+     "text": "Wear real winter boots (and buy ice cleats)",
      "marks": []
     }
-   ],
-   "listItem": "bullet",
-   "level": 1
+   ]
   },
   {
    "_type": "block",
-   "_key": "k0346",
+   "_key": "k0345",
    "style": "normal",
    "markDefs": [],
    "children": [
-    {
-     "_type": "span",
-     "_key": "k0343",
-     "text": "Keep ",
-     "marks": []
-    },
     {
      "_type": "span",
      "_key": "k0344",
-     "text": "Data Roaming turned OFF",
-     "marks": [
-      "strong"
-     ]
-    },
-    {
-     "_type": "span",
-     "_key": "k0345",
-     "text": " on the AT&T line. If it's on, you can get hit with the $12 a day International Day Pass.",
+     "text": "Sapporo clears streets by packing the snow down, not by salting everything. Intersections get polished smooth and they're really slippery. Wear waterproof boots with deep rubber treads made for cold weather. If your shoes aren't cutting it, every train station convenience kiosk sells cheap slip-on ice cleats called suberidome.",
      "marks": []
     }
-   ],
-   "listItem": "bullet",
-   "level": 1
+   ]
   },
   {
    "_type": "block",
-   "_key": "k0348",
+   "_key": "k0347",
+   "style": "h3",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0346",
+     "text": "Dress in layers you can take off",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0349",
    "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0347",
-     "text": "iMessage and Google RCS still work over the Airalo data, using your regular US number.",
+     "_key": "k0348",
+     "text": "It's freezing outside, but the heat inside is cranked. A single heavy sweater means you'll be sweating in every restaurant and store. Wear a base layer like Uniqlo HEATTECH with a mid-layer you can peel off.",
      "marks": []
     }
-   ],
-   "listItem": "bullet",
-   "level": 1
+   ]
   },
   {
    "_type": "block",
-   "_key": "k0350",
-   "style": "normal",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0349",
-     "text": "Wi-Fi Calling kept throwing errors for us on Japanese networks. Don't pick up incoming calls on your AT&T line unless you've confirmed Wi-Fi Calling is actually working, because even a one-minute call can trigger roaming charges.",
-     "marks": []
-    }
-   ],
-   "listItem": "bullet",
-   "level": 1
-  },
-  {
-   "_type": "callout",
    "_key": "k0351",
-   "type": "tip",
-   "text": [
+   "style": "h3",
+   "markDefs": [],
+   "children": [
     {
-     "_type": "block",
-     "_key": "k0353",
-     "style": "normal",
-     "markDefs": [],
-     "children": [
-      {
-       "_type": "span",
-       "_key": "k0352",
-       "text": "Book your crab dinner about four weeks out and ask for a smoke-free room at the same time. That one email covers the two things most likely to ruin a Sapporo dinner.",
-       "marks": []
-      }
-     ]
+     "_type": "span",
+     "_key": "k0350",
+     "text": "Bring cash",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0353",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0352",
+     "text": "Hotels and malls take cards, but small ramen shops, market counters at Sankaku and Nijo, and coin lockers often want cash. The 7-Eleven (Seven Bank) and Lawson ATMs were the easiest places for us to pull yen.",
+     "marks": []
     }
    ]
   },
   {
    "_type": "block",
    "_key": "k0355",
-   "style": "h2",
+   "style": "h3",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
      "_key": "k0354",
-     "text": "Sapporo winter FAQ",
+     "text": "Ship your big suitcases instead of hauling them",
      "marks": []
     }
    ]
@@ -2659,13 +2662,13 @@
   {
    "_type": "block",
    "_key": "k0357",
-   "style": "h3",
+   "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
      "_key": "k0356",
-     "text": "How cold is Sapporo in winter?",
+     "text": "Japan's luggage delivery service (takkyubin) is one of our favorite things about traveling here. Your hotel front desk or any convenience store will send your bag to your next hotel or the airport, and they'll help with the paperwork. Have the next address ready.",
      "marks": []
     }
    ]
@@ -2679,24 +2682,28 @@
     {
      "_type": "span",
      "_key": "k0358",
-     "text": "Cold, but manageable with the right layers. In January, daytime highs sit right around 30°F (about -1°C) and nights drop into the high teens (around -7°C). The wind and the ice are what get you, more than the number on the thermometer.",
+     "text": "A 20 kg suitcase costs around ¥2,500 on the main island. Hokkaido costs a bit more.",
      "marks": []
     }
-   ]
+   ],
+   "listItem": "bullet",
+   "level": 1
   },
   {
    "_type": "block",
    "_key": "k0361",
-   "style": "h3",
+   "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
      "_key": "k0360",
-     "text": "How many days do you need in Sapporo?",
+     "text": "To or from Hokkaido, allow two days.",
      "marks": []
     }
-   ]
+   ],
+   "listItem": "bullet",
+   "level": 1
   },
   {
    "_type": "block",
@@ -2707,35 +2714,39 @@
     {
      "_type": "span",
      "_key": "k0362",
-     "text": "Three full days covers the city plus the Otaru and Yoichi day trip, like the itinerary above. We had five nights and were glad for the slack, especially with early sunsets and slow walking on ice. Add more days if you're skiing.",
+     "text": "Big suitcases can also cost extra on domestic flights, so if you're going on to Tokyo, check your airline's bag rules or ship them ahead.",
      "marks": []
     }
-   ]
+   ],
+   "listItem": "bullet",
+   "level": 1
   },
   {
    "_type": "block",
    "_key": "k0365",
-   "style": "h3",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0364",
-     "text": "When is the Sapporo Snow Festival in 2027?",
-     "marks": []
-    }
-   ]
-  },
-  {
-   "_type": "block",
-   "_key": "k0367",
    "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
+     "_key": "k0364",
+     "text": "Take your passport, tickets and anything you'll need for the next two days out of the bag first.",
+     "marks": []
+    }
+   ],
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_type": "block",
+   "_key": "k0367",
+   "style": "h3",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
      "_key": "k0366",
-     "text": "The 2027 Sapporo Snow Festival runs February 4 to 11. Book your hotel as early as you can, because prices jump and rooms sell out that week.",
+     "text": "Set up your phone so AT&T doesn't charge you $12 a day",
      "marks": []
     }
    ]
@@ -2743,27 +2754,13 @@
   {
    "_type": "block",
    "_key": "k0369",
-   "style": "h3",
-   "markDefs": [],
-   "children": [
-    {
-     "_type": "span",
-     "_key": "k0368",
-     "text": "Is Sapporo walkable in winter?",
-     "marks": []
-    }
-   ]
-  },
-  {
-   "_type": "block",
-   "_key": "k0371",
    "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0370",
-     "text": "Yes, mostly thanks to Chi-Ka-Ho, the heated underground walkway from Sapporo Station to Susukino. Above ground, it's walkable if you have good boots and take it slow at intersections.",
+     "_key": "k0368",
+     "text": "Here's how we set up an iPhone with AT&T at home and an Airalo eSIM for Japan:",
      "marks": []
     }
    ]
@@ -2771,44 +2768,62 @@
   {
    "_type": "block",
    "_key": "k0373",
-   "style": "h3",
+   "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
+     "_key": "k0370",
+     "text": "Set your ",
+     "marks": []
+    },
+    {
+     "_type": "span",
+     "_key": "k0371",
+     "text": "cellular data",
+     "marks": [
+      "strong"
+     ]
+    },
+    {
+     "_type": "span",
      "_key": "k0372",
-     "text": "Should I take a taxi or the train from New Chitose Airport?",
+     "text": " line to the Airalo eSIM. Leave your AT&T line on, but only for emergency calls and texts.",
      "marks": []
     }
-   ]
+   ],
+   "listItem": "bullet",
+   "level": 1
   },
   {
    "_type": "block",
-   "_key": "k0375",
+   "_key": "k0377",
    "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
      "_key": "k0374",
-     "text": "In winter with luggage, we'd take a taxi (about 45 minutes door to door). The JR Rapid Airport train is cheaper and only 33 to 37 minutes to Sapporo Station, but plan on about an hour door to door once you add stairs and icy sidewalks.",
+     "text": "Keep ",
      "marks": []
-    }
-   ]
-  },
-  {
-   "_type": "block",
-   "_key": "k0377",
-   "style": "h3",
-   "markDefs": [],
-   "children": [
+    },
+    {
+     "_type": "span",
+     "_key": "k0375",
+     "text": "Data Roaming turned OFF",
+     "marks": [
+      "strong"
+     ]
+    },
     {
      "_type": "span",
      "_key": "k0376",
-     "text": "Can I use Suica or Pasmo in Sapporo?",
+     "text": " on the AT&T line. If it's on, you can get hit with the $12 a day International Day Pass.",
      "marks": []
     }
-   ]
+   ],
+   "listItem": "bullet",
+   "level": 1
   },
   {
    "_type": "block",
@@ -2819,6 +2834,227 @@
     {
      "_type": "span",
      "_key": "k0378",
+     "text": "iMessage and Google RCS still work over the Airalo data, using your regular US number.",
+     "marks": []
+    }
+   ],
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_type": "block",
+   "_key": "k0381",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0380",
+     "text": "Wi-Fi Calling kept throwing errors for us on Japanese networks. Don't pick up incoming calls on your AT&T line unless you've confirmed Wi-Fi Calling is actually working, because even a one-minute call can trigger roaming charges.",
+     "marks": []
+    }
+   ],
+   "listItem": "bullet",
+   "level": 1
+  },
+  {
+   "_type": "callout",
+   "_key": "k0382",
+   "type": "tip",
+   "text": [
+    {
+     "_type": "block",
+     "_key": "k0384",
+     "style": "normal",
+     "markDefs": [],
+     "children": [
+      {
+       "_type": "span",
+       "_key": "k0383",
+       "text": "Book your crab dinner about four weeks out and ask for a smoke-free room at the same time. That one email covers the two things most likely to ruin a Sapporo dinner.",
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0386",
+   "style": "h2",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0385",
+     "text": "Sapporo winter FAQ",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0388",
+   "style": "h3",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0387",
+     "text": "How cold is Sapporo in winter?",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0390",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0389",
+     "text": "Cold, but manageable with the right layers. In January, daytime highs sit right around 30°F (about -1°C) and nights drop into the high teens (around -7°C). The wind and the ice are what get you, more than the number on the thermometer.",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0392",
+   "style": "h3",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0391",
+     "text": "How many days do you need in Sapporo?",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0394",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0393",
+     "text": "Three full days covers the city plus the Otaru and Yoichi day trip, like the itinerary above. We had five nights and were glad for the slack, especially with early sunsets and slow walking on ice. Add more days if you're skiing.",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0396",
+   "style": "h3",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0395",
+     "text": "When is the Sapporo Snow Festival in 2027?",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0398",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0397",
+     "text": "The 2027 Sapporo Snow Festival runs February 4 to 11. Book your hotel as early as you can, because prices jump and rooms sell out that week.",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0400",
+   "style": "h3",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0399",
+     "text": "Is Sapporo walkable in winter?",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0402",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0401",
+     "text": "Yes, mostly thanks to Chi-Ka-Ho, the heated underground walkway from Sapporo Station to Susukino. Above ground, it's walkable if you have good boots and take it slow at intersections.",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0404",
+   "style": "h3",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0403",
+     "text": "Should I take a taxi or the train from New Chitose Airport?",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0406",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0405",
+     "text": "In winter with luggage, we'd take a taxi (about 45 minutes door to door). The JR Rapid Airport train is cheaper and only 33 to 37 minutes to Sapporo Station, but plan on about an hour door to door once you add stairs and icy sidewalks.",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0408",
+   "style": "h3",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0407",
+     "text": "Can I use Suica or Pasmo in Sapporo?",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0410",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0409",
      "text": "Yes, on the subway, streetcars and JR trains around the city. But not past Otaru on the way to Yoichi, so buy a paper ticket for that trip.",
      "marks": []
     }
@@ -2826,13 +3062,13 @@
   },
   {
    "_type": "block",
-   "_key": "k0381",
+   "_key": "k0412",
    "style": "h3",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0380",
+     "_key": "k0411",
      "text": "Do I need cash in Sapporo?",
      "marks": []
     }
@@ -2840,13 +3076,13 @@
   },
   {
    "_type": "block",
-   "_key": "k0383",
+   "_key": "k0414",
    "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0382",
+     "_key": "k0413",
      "text": "Bring some. Hotels and malls take cards, but ramen shops, market stalls and coin lockers often don't. 7-Eleven and Lawson ATMs work with US cards.",
      "marks": []
     }
@@ -2854,13 +3090,69 @@
   },
   {
    "_type": "block",
-   "_key": "k0385",
+   "_key": "k0416",
    "style": "h3",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0384",
+     "_key": "k0415",
+     "text": "Do you tip in Japan?",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0418",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0417",
+     "text": "No, not at restaurants, hotels or taxis. Leave change on the table and someone may chase you down the street to give it back. The exceptions are a private guide or driver who took really good care of you, and then it's handed over in a small envelope.",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0420",
+   "style": "h3",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0419",
+     "text": "How long is the train from Sapporo to Otaru?",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0422",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0421",
+     "text": "About 45 minutes on the JR Hakodate Line for around ¥800, or about 34 minutes on a Rapid Airport train if you pay roughly ¥1,000 extra for a reserved seat.",
+     "marks": []
+    }
+   ]
+  },
+  {
+   "_type": "block",
+   "_key": "k0424",
+   "style": "h3",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "k0423",
      "text": "Do I need reservations for king crab in Sapporo?",
      "marks": []
     }
@@ -2868,13 +3160,13 @@
   },
   {
    "_type": "block",
-   "_key": "k0387",
+   "_key": "k0426",
    "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0386",
+     "_key": "k0425",
      "text": "For the popular crab restaurants in winter, yes. Book about four weeks ahead. For casual seafood bowls, just show up at Sankaku Market in Otaru.",
      "marks": []
     }
@@ -2882,13 +3174,13 @@
   },
   {
    "_type": "block",
-   "_key": "k0389",
+   "_key": "k0428",
    "style": "h3",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0388",
+     "_key": "k0427",
      "text": "Can you do Otaru as a day trip from Sapporo?",
      "marks": []
     }
@@ -2896,13 +3188,13 @@
   },
   {
    "_type": "block",
-   "_key": "k0391",
+   "_key": "k0430",
    "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0390",
+     "_key": "k0429",
      "text": "Easily. It's a straight shot west on the JR Hakodate Line. We'd pair it with the Nikka Yoichi Distillery and save the Otaru canal for the ride back, when the lamps are on.",
      "marks": []
     }
@@ -2910,13 +3202,13 @@
   },
   {
    "_type": "block",
-   "_key": "k0393",
+   "_key": "k0432",
    "style": "h3",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0392",
+     "_key": "k0431",
      "text": "Is Nijo Market worth it?",
      "marks": []
     }
@@ -2924,13 +3216,13 @@
   },
   {
    "_type": "block",
-   "_key": "k0395",
+   "_key": "k0434",
    "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0394",
+     "_key": "k0433",
      "text": "It's fun for a quick breakfast of scallops and fruit, and it's close to downtown. Just know it's mostly for tourists, and prices reflect that. Locals shop at the Sapporo Central Wholesale Curb Market.",
      "marks": []
     }
@@ -2938,13 +3230,13 @@
   },
   {
    "_type": "block",
-   "_key": "k0397",
+   "_key": "k0436",
    "style": "h3",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0396",
+     "_key": "k0435",
      "text": "Is there a direct flight from the US to Sapporo?",
      "marks": []
     }
@@ -2952,13 +3244,13 @@
   },
   {
    "_type": "block",
-   "_key": "k0399",
+   "_key": "k0438",
    "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0398",
+     "_key": "k0437",
      "text": "Yes, for the first time. United flies San Francisco to New Chitose three times a week from December 11, 2026 to late March 2027.",
      "marks": []
     }
@@ -2966,13 +3258,13 @@
   },
   {
    "_type": "block",
-   "_key": "k0401",
+   "_key": "k0440",
    "style": "h2",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0400",
+     "_key": "k0439",
      "text": "Is Sapporo worth it in winter?",
      "marks": []
     }
@@ -2980,13 +3272,13 @@
   },
   {
    "_type": "block",
-   "_key": "k0403",
+   "_key": "k0442",
    "style": "normal",
    "markDefs": [],
    "children": [
     {
      "_type": "span",
-     "_key": "k0402",
+     "_key": "k0441",
      "text": "For us, yes. It's cold, the sidewalks will try to take you down, and you'll need to book dinners further out than you think. But the food alone made the trip, the Otaru and Yoichi day was a highlight of our whole year, and the new United nonstop makes getting there way easier than it used to be.",
      "marks": []
     }
@@ -2994,52 +3286,52 @@
   },
   {
    "_type": "block",
-   "_key": "k0411",
+   "_key": "k0450",
    "style": "normal",
    "markDefs": [
     {
      "_type": "link",
-     "_key": "k0405",
+     "_key": "k0444",
      "href": "https://www.meetthewhytes.com/guides"
     },
     {
      "_type": "link",
-     "_key": "k0408",
+     "_key": "k0447",
      "href": "https://www.meetthewhytes.com/hotels"
     }
    ],
    "children": [
     {
      "_type": "span",
-     "_key": "k0404",
+     "_key": "k0443",
      "text": "If you're planning more of Japan, check out our other ",
      "marks": []
     },
     {
      "_type": "span",
-     "_key": "k0406",
+     "_key": "k0445",
      "text": "travel guides",
      "marks": [
-      "k0405"
+      "k0444"
      ]
     },
     {
      "_type": "span",
-     "_key": "k0407",
+     "_key": "k0446",
      "text": " and ",
      "marks": []
     },
     {
      "_type": "span",
-     "_key": "k0409",
+     "_key": "k0448",
      "text": "hotel reviews",
      "marks": [
-      "k0408"
+      "k0447"
      ]
     },
     {
      "_type": "span",
-     "_key": "k0410",
+     "_key": "k0449",
      "text": ".",
      "marks": []
     }
