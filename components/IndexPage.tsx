@@ -29,6 +29,7 @@ export interface IndexPageProps {
   favouriteFood?: ListingItem[]
   gear?: HomeGear[]
   youtubeVideos?: YoutubeVideo[]
+  youtubeShorts?: YoutubeVideo[]
 }
 
 const NO_COUNTS: HomeCounts = {
@@ -60,6 +61,7 @@ export default function IndexPage({
   favouriteFood = [],
   gear = [],
   youtubeVideos = [],
+  youtubeShorts = [],
 }: IndexPageProps) {
   return (
     <>
@@ -132,6 +134,7 @@ export default function IndexPage({
 
           <HomeVideos
             videos={youtubeVideos}
+            shorts={youtubeShorts}
             featuredVideo={settings?.featuredVideo}
           />
         </div>
