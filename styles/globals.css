@@ -408,3 +408,25 @@
     display: none;
   }
 }
+/* Homepage Instagram collage: each tile drifts a few pixels on its own slow
+   timing (set per tile in HomeInstagram), and holds still on hover so the
+   hover lift takes over. Tablets and up only; off for reduced motion. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .ig-float {
+    animation: ig-float var(--float-duration, 7s) ease-in-out
+      var(--float-delay, 0s) infinite alternate both;
+  }
+  .ig-float:hover,
+  .ig-float:focus-visible {
+    animation-play-state: paused;
+  }
+}
+@keyframes ig-float {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(var(--float-x, 0px), var(--float-y, -6px), 0)
+      rotate(var(--float-rotate, 0deg));
+  }
+}

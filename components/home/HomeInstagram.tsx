@@ -79,11 +79,30 @@ const TWELVE: Collage = {
 const pick = (count: number, full: Collage) =>
   count >= full.slots.length ? full : SIX
 
+/**
+ * Each tile's gentle drift: [x px, y px, degrees, seconds]. Different
+ * directions and lengths, so the tiles never move in step.
+ */
+const FLOAT: [number, number, number, number][] = [
+  [0, -5, 0.3, 8],
+  [3, -6, -0.6, 6.5],
+  [-3, -5, 0.6, 7.5],
+  [2, 6, -0.4, 7],
+  [-2, -6, 0.5, 6],
+  [3, 5, -0.5, 8.5],
+  [-3, -4, 0.4, 7.2],
+  [2, -6, -0.5, 6.8],
+  [-2, 5, 0.6, 7.8],
+  [3, -5, -0.3, 6.2],
+  [-3, 6, 0.5, 8.2],
+  [2, -5, -0.6, 7.4],
+]
+
 const area = (slot?: Slot) =>
   slot ? `${slot[0]} / ${slot[1]} / span ${slot[2]} / span ${slot[2]}` : 'auto'
 
 const TILE =
-  'group relative block aspect-square overflow-hidden rounded-2xl bg-muted shadow-sm md:aspect-auto md:rounded-3xl md:transition-transform md:duration-300 md:hover:z-10 md:hover:-translate-y-1 md:hover:rotate-1 md:hover:shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary md:[grid-area:var(--md)] lg:[grid-area:var(--lg)]'
+  'ig-float group relative block aspect-square overflow-hidden rounded-2xl bg-muted shadow-sm md:aspect-auto md:rounded-3xl md:transition-transform md:duration-300 md:hover:z-10 md:hover:-translate-y-1.5 md:hover:rotate-1 md:hover:shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary md:[grid-area:var(--md)] lg:[grid-area:var(--lg)]'
 
 function tileProps(index: number, md: Collage, lg: Collage) {
   const mdSlot = md.slots[index]
@@ -97,7 +116,16 @@ function tileProps(index: number, md: Collage, lg: Collage) {
       mdSlot ? 'md:block' : 'md:hidden',
       lgSlot ? 'lg:block' : 'lg:hidden',
     ].join(' '),
-    style: { '--md': area(mdSlot), '--lg': area(lgSlot) } as CSSProperties,
+    style: {
+      '--md': area(mdSlot),
+      '--lg': area(lgSlot),
+      '--float-x': `${FLOAT[index][0]}px`,
+      '--float-y': `${FLOAT[index][1]}px`,
+      '--float-rotate': `${FLOAT[index][2]}deg`,
+      '--float-duration': `${FLOAT[index][3]}s`,
+      // Start part-way through, so the tiles are already out of step on load
+      '--float-delay': `-${(index * 1.7) % FLOAT[index][3]}s`,
+    } as CSSProperties,
   }
 }
 
