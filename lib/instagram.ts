@@ -23,7 +23,7 @@ export interface InstagramFeed {
   posts: InstagramPost[]
 }
 
-/** Most posts the collage uses (12 on wide screens; Behold free sends 6) */
+/** Most posts the row uses (Behold free sends 6) */
 export const INSTAGRAM_POST_COUNT = 12
 
 interface BeholdSize {

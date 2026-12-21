@@ -3,205 +3,65 @@ import {
   type InstagramFeed,
   type InstagramPost,
 } from 'lib/instagram'
-import { Clapperboard, Copy, Play } from 'lucide-react'
+import {
+  ChevronLeft,
+  ChevronRight,
+  Clapperboard,
+  Copy,
+  Image as ImageIcon,
+  Instagram,
+  Play,
+} from 'lucide-react'
 import Image from 'next/image'
-import { type CSSProperties, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 const PROFILE_URL = 'https://www.instagram.com/mtwtravel/'
 
 const KIND_ICON = {
-  reel: { icon: Clapperboard, label: 'Reel' },
-  video: { icon: Play, label: 'Video' },
-  carousel: { icon: Copy, label: 'Several photos' },
+  image: ImageIcon,
+  reel: Clapperboard,
+  video: Play,
+  carousel: Copy,
 } as const
 
-/** [row, column, size] of each square tile on a grid of square cells */
-type Slot = [number, number, number]
-
-interface Collage {
-  cols: number
-  rows: number
-  /** Tile n shows post n; the newest post is the big tile */
-  slots: Slot[]
-}
-
-/** 6 posts spread across the full width */
-const SIX: Collage = {
-  cols: 24,
-  rows: 13,
-  slots: [
-    [1, 8, 9],
-    [2, 3, 5],
-    [1, 18, 4],
-    [5, 18, 7],
-    [8, 2, 5],
-    [10, 11, 4],
-  ],
-}
-
-/** Tablets: 8 posts */
-const EIGHT: Collage = {
-  cols: 16,
-  rows: 12,
-  slots: [
-    [1, 5, 7],
-    [2, 1, 4],
-    [1, 12, 4],
-    [5, 12, 5],
-    [7, 1, 4],
-    [9, 6, 4],
-    [10, 10, 2],
-    [10, 13, 3],
-  ],
-}
-
-/** Wide screens: 12 posts packed edge to edge */
-const TWELVE: Collage = {
-  cols: 24,
-  rows: 14,
-  slots: [
-    [1, 9, 8],
-    [3, 5, 4],
-    [1, 1, 3],
-    [5, 1, 4],
-    [9, 4, 5],
-    [10, 1, 3],
-    [10, 9, 4],
-    [9, 13, 5],
-    [2, 17, 4],
-    [1, 21, 4],
-    [6, 18, 5],
-    [11, 19, 4],
-  ],
-}
-
-/** The largest collage the feed has enough posts for */
-const pick = (count: number, full: Collage) =>
-  count >= full.slots.length ? full : SIX
-
 /**
- * Each tile's gentle drift: [x px, y px, degrees, seconds]. Different
- * directions and lengths, so the tiles never move in step.
+ * Tile widths as multiples of the row's height, left to right: one wide
+ * tile, then each narrower until the last is a thin pill. Phones show fewer.
  */
-const FLOAT: [number, number, number, number][] = [
-  [0, -5, 0.3, 8],
-  [3, -6, -0.6, 6.5],
-  [-3, -5, 0.6, 7.5],
-  [2, 6, -0.4, 7],
-  [-2, -6, 0.5, 6],
-  [3, 5, -0.5, 8.5],
-  [-3, -4, 0.4, 7.2],
-  [2, -6, -0.5, 6.8],
-  [-2, 5, 0.6, 7.8],
-  [3, -5, -0.3, 6.2],
-  [-3, 6, 0.5, 8.2],
-  [2, -5, -0.6, 7.4],
-]
-
-const area = (slot?: Slot) =>
-  slot ? `${slot[0]} / ${slot[1]} / span ${slot[2]} / span ${slot[2]}` : 'auto'
-
-const TILE =
-  'ig-float group relative block aspect-square overflow-hidden rounded-2xl bg-muted shadow-sm md:aspect-auto md:rounded-3xl md:transition-transform md:duration-300 md:hover:z-10 md:hover:-translate-y-1.5 md:hover:rotate-1 md:hover:shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary md:[grid-area:var(--md)] lg:[grid-area:var(--lg)]'
-
-function tileProps(index: number, md: Collage, lg: Collage) {
-  const mdSlot = md.slots[index]
-  const lgSlot = lg.slots[index]
-  return {
-    className: [
-      TILE,
-      // Phones: a 3-column mosaic of the first 6, newest as a 2 x 2 block
-      index === 0 ? 'col-span-2 row-span-2' : '',
-      index >= 6 ? 'hidden' : '',
-      mdSlot ? 'md:block' : 'md:hidden',
-      lgSlot ? 'lg:block' : 'lg:hidden',
-    ].join(' '),
-    style: {
-      '--md': area(mdSlot),
-      '--lg': area(lgSlot),
-      '--float-x': `${FLOAT[index][0]}px`,
-      '--float-y': `${FLOAT[index][1]}px`,
-      '--float-rotate': `${FLOAT[index][2]}deg`,
-      '--float-duration': `${FLOAT[index][3]}s`,
-      // Start part-way through, so the tiles are already out of step on load
-      '--float-delay': `-${(index * 1.7) % FLOAT[index][3]}s`,
-    } as CSSProperties,
-  }
+const SHAPES = {
+  wide: [1.5, 1.07, 0.7, 0.45, 0.22],
+  narrow: [1.6, 0.75, 0.32],
 }
-
-function PostTile({
-  post,
-  index,
-  md,
-  lg,
-}: {
-  post: InstagramPost
-  index: number
-  md: Collage
-  lg: Collage
-}) {
-  const badge = post.kind === 'image' ? null : KIND_ICON[post.kind]
-  const big = index === 0
-  return (
-    <a
-      href={post.permalink}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={
-        post.caption
-          ? `On Instagram: ${post.caption.slice(0, 120)}`
-          : 'Open this post on Instagram'
-      }
-      {...tileProps(index, md, lg)}
-    >
-      <Image
-        src={big ? post.imageLarge : post.image}
-        alt=""
-        fill
-        unoptimized
-        sizes={big ? '450px' : '320px'}
-        className="object-cover transition-transform duration-500 group-hover:scale-105"
-      />
-      {badge && (
-        <span className="absolute right-3 top-3 rounded-full bg-black/55 p-1.5 text-white">
-          <badge.icon className="h-4 w-4" aria-hidden="true" />
-          <span className="sr-only">{badge.label}</span>
-        </span>
-      )}
-      {post.caption && (
-        <span
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 line-clamp-3 bg-gradient-to-t from-black/80 to-transparent p-4 pt-10 text-xs font-semibold text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
-        >
-          {post.caption}
-        </span>
-      )}
-    </a>
-  )
-}
-
-const gridVars = (prefix: 'md' | 'lg', collage: Collage) => ({
-  [`--${prefix}-cols`]: collage.cols,
-  [`--${prefix}-rows`]: collage.rows,
-  [`--${prefix}-ratio`]: `${collage.cols} / ${collage.rows}`,
-})
+const GAP = 8
+/** Copies of the feed in the strip, so it can loop in both directions */
+const COPIES = 3
+const AUTOPLAY_MS = 5000
+const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'
 
 /**
- * The newest posts from our Instagram as a scattered collage that fills the
- * page width: 6 on phones, up to 8 on tablets and 12 on wide screens, as
- * many as the feed sends (with 6, the 6-tile collage is stretched across).
- * Loaded in the browser from /api/instagram (cached for hours at the edge);
+ * The newest posts from our Instagram as a row of rounded tiles that taper
+ * from one wide tile down to a thin pill (after Behold's gallery #8). The
+ * arrows, a swipe, or a slow autoplay step it along one post at a time: the
+ * first tile shrinks away and the rest grow into its place. It loops. Posts
+ * load in the browser from /api/instagram (cached for hours at the edge);
  * the section disappears if the feed comes back empty.
  */
 export default function HomeInstagram() {
   const [posts, setPosts] = useState<InstagramPost[] | null>(null)
+  const row = useRef<HTMLDivElement>(null)
+  const touchX = useRef(0)
+  const [rowWidth, setRowWidth] = useState(0)
+  const [active, setActive] = useState(0)
+  const [animate, setAnimate] = useState(true)
+  const [paused, setPaused] = useState(false)
 
   useEffect(() => {
     let cancelled = false
     fetch('/api/instagram')
       .then((res) => (res.ok ? res.json() : null))
       .then((feed: InstagramFeed | null) => {
-        if (!cancelled) setPosts(feed?.posts ?? [])
+        if (!cancelled)
+          setPosts(feed?.posts?.slice(0, INSTAGRAM_POST_COUNT) ?? [])
       })
       .catch(() => {
         if (!cancelled) setPosts([])
@@ -211,54 +71,187 @@ export default function HomeInstagram() {
     }
   }, [])
 
+  useEffect(() => {
+    const el = row.current
+    if (!el) return
+    const observer = new ResizeObserver(([entry]) =>
+      setRowWidth(entry.contentRect.width),
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [posts])
+
+  const count = posts?.length ?? 0
+  // Start on the middle copy, so there is room to step either way
+  useEffect(() => {
+    if (count) setActive(count)
+  }, [count])
+
+  const step = useCallback((direction: 1 | -1) => {
+    setAnimate(true)
+    setActive((i) => i + direction)
+  }, [])
+
+  // Once a step leaves the middle copy, jump back to the same post in it
+  // with the transition off, so the loop never runs out
+  useEffect(() => {
+    if (!count || (active >= count && active < 2 * count)) return
+    const timer = setTimeout(() => {
+      setAnimate(false)
+      setActive((i) => (((i % count) + count) % count) + count)
+    }, 620)
+    return () => clearTimeout(timer)
+  }, [active, count])
+
+  useEffect(() => {
+    if (animate) return
+    const frame = requestAnimationFrame(() => setAnimate(true))
+    return () => cancelAnimationFrame(frame)
+  }, [animate])
+
+  useEffect(() => {
+    if (!count || paused) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = setInterval(() => step(1), AUTOPLAY_MS)
+    return () => clearInterval(timer)
+  }, [count, paused, step])
+
   if (posts && posts.length === 0) return null
 
-  const shown = (posts ?? []).slice(0, INSTAGRAM_POST_COUNT)
-  const md = pick(posts ? shown.length : 6, EIGHT)
-  const lg = pick(posts ? shown.length : 6, TWELVE)
+  const shape = rowWidth && rowWidth < 640 ? SHAPES.narrow : SHAPES.wide
+  const units = shape.reduce((sum, w) => sum + w, 0)
+  // The row fills the page width; the height follows, within limits
+  const height = Math.round(
+    Math.min(
+      300,
+      Math.max(120, ((rowWidth || 1100) - GAP * (shape.length - 1)) / units),
+    ),
+  )
+  const strip = posts
+    ? Array.from({ length: COPIES }, () => posts).flat()
+    : Array.from({ length: shape.length }, () => null)
+  const start = posts ? active : 0
+
+  const arrowClass =
+    'flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
 
   return (
-    <section className="flex flex-col gap-6">
-      <div className="flex items-end justify-between gap-4">
-        <div className="flex min-w-0 flex-col gap-1">
-          <h2 className="text-title font-extrabold tracking-tight">
-            Follow along on Instagram
-          </h2>
-          <p className="text-sm text-muted-foreground sm:text-base">
-            What we&apos;re eating, where we&apos;re staying and who&apos;s
-            playing tonight.
-          </p>
-        </div>
+    <section
+      className="flex flex-col gap-5"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <div className="flex min-w-0 flex-col gap-1">
+        <h2 className="text-title font-extrabold tracking-tight">
+          Follow along on Instagram
+        </h2>
+        <p className="text-sm text-muted-foreground sm:text-base">
+          What we&apos;re eating, where we&apos;re staying and who&apos;s
+          playing tonight.
+        </p>
+      </div>
+
+      <div
+        ref={row}
+        className="flex overflow-hidden"
+        style={{ height }}
+        onTouchStart={(e) => {
+          touchX.current = e.touches[0].clientX
+        }}
+        onTouchEnd={(e) => {
+          const dx = e.changedTouches[0].clientX - touchX.current
+          if (Math.abs(dx) > 30) step(dx < 0 ? 1 : -1)
+        }}
+      >
+        {strip.map((post, i) => {
+          const offset = i - start
+          const factor = offset >= 0 ? (shape[offset] ?? 0) : 0
+          const width = factor * height
+          const style = {
+            width,
+            marginRight: width > 0 && offset < shape.length - 1 ? GAP : 0,
+            borderRadius: Math.min(width / 2, height * 0.22),
+            transition: animate
+              ? `width 600ms ${EASE}, margin 600ms ${EASE}, border-radius 600ms ${EASE}`
+              : 'none',
+          }
+          const tileClass =
+            'group relative block h-full shrink-0 overflow-hidden bg-muted'
+          if (!post) {
+            return (
+              <div
+                key={i}
+                aria-hidden="true"
+                className={`${tileClass} animate-pulse`}
+                style={style}
+              />
+            )
+          }
+          const Icon = KIND_ICON[post.kind]
+          // Only tiles on screen are in the tab order and read out
+          const onScreen = width > 0
+          return (
+            <a
+              key={`${post.id}-${i}`}
+              href={post.permalink}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={onScreen ? 0 : -1}
+              aria-hidden={onScreen ? undefined : true}
+              aria-label={
+                post.caption
+                  ? `On Instagram: ${post.caption.slice(0, 120)}`
+                  : 'Open this post on Instagram'
+              }
+              className={`${tileClass} focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-primary`}
+              style={style}
+            >
+              <Image
+                src={offset === 0 ? post.imageLarge : post.image}
+                alt=""
+                fill
+                unoptimized
+                sizes={`${Math.round(height * 1.5)}px`}
+                className="object-cover"
+              />
+              <span className="absolute inset-0 flex items-center justify-center bg-white/0 text-white opacity-0 transition duration-200 group-hover:bg-white/35 group-hover:opacity-100 group-focus-visible:bg-white/35 group-focus-visible:opacity-100">
+                <Icon className="h-6 w-6 drop-shadow" aria-hidden="true" />
+              </span>
+            </a>
+          )
+        })}
+      </div>
+
+      <div className="flex items-center justify-between gap-4">
         <a
           href={PROFILE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="-my-3 shrink-0 whitespace-nowrap py-3 text-sm font-bold text-pink-700 hover:underline"
+          className="-my-2 inline-flex items-center gap-2 py-2 text-sm font-bold hover:text-primary"
         >
-          <span className="sm:hidden">Follow</span>
-          <span className="hidden sm:inline">@mtwtravel</span>{' '}
-          <span aria-hidden="true">↗</span>
+          <Instagram className="h-5 w-5" aria-hidden="true" />
+          @mtwtravel
         </a>
-      </div>
-
-      <div
-        style={
-          { ...gridVars('md', md), ...gridVars('lg', lg) } as CSSProperties
-        }
-        className="grid grid-cols-3 gap-2 sm:gap-3 md:aspect-[var(--md-ratio)] md:[grid-template-columns:repeat(var(--md-cols),minmax(0,1fr))] md:[grid-template-rows:repeat(var(--md-rows),minmax(0,1fr))] lg:aspect-[var(--lg-ratio)] lg:gap-4 lg:[grid-template-columns:repeat(var(--lg-cols),minmax(0,1fr))] lg:[grid-template-rows:repeat(var(--lg-rows),minmax(0,1fr))]"
-      >
-        {posts
-          ? shown.map((post, i) => (
-              <PostTile key={post.id} post={post} index={i} md={md} lg={lg} />
-            ))
-          : SIX.slots.map((_, i) => (
-              <div
-                key={i}
-                aria-hidden="true"
-                {...tileProps(i, md, lg)}
-                className={`${tileProps(i, md, lg).className} animate-pulse`}
-              />
-            ))}
+        <div className="flex gap-1">
+          <button
+            type="button"
+            aria-label="Previous Instagram post"
+            className={arrowClass}
+            onClick={() => step(-1)}
+          >
+            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label="Next Instagram post"
+            className={arrowClass}
+            onClick={() => step(1)}
+          >
+            <ChevronRight className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </section>
   )
