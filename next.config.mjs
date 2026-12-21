@@ -92,6 +92,15 @@ const config = {
         destination: '/hotel/park-hyatt-new-york-review#revisit-2023-10-26',
         permanent: true,
       },
+      // The May 2024 One Bedroom stay is now the revisit on the main
+      // Crockfords Las Vegas review
+      {
+        source:
+          '/hotel/crockford-west-las-vegas-lxr-hotels-and-resorts-one-bedroom-review',
+        destination:
+          '/hotel/crockfords-las-vegas-lxr-hotels-and-resorts-review#revisit-2024-05-13',
+        permanent: true,
+      },
     ]
   },
 
