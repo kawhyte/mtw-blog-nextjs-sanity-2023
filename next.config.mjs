@@ -77,6 +77,21 @@ const config = {
           '/hotel/hyatt-regency-lake-tahoe-resort-spa-and-casino-review#revisit-2021-12-15',
         permanent: true,
       },
+      // The Aug 2024 Georgetown Suite stay is now the revisit on the main
+      // Park Hyatt Washington D.C. review
+      {
+        source: '/hotel/park-hyatt-washington-dc-review',
+        destination:
+          '/hotel/park-hyatt-washington-d-c-review#revisit-2024-08-17',
+        permanent: true,
+      },
+      // The Oct 2023 City View stay is now the revisit on the main Park Hyatt
+      // New York review
+      {
+        source: '/hotel/park-hyatt-nyc-hotel-review',
+        destination: '/hotel/park-hyatt-new-york-review#revisit-2023-10-26',
+        permanent: true,
+      },
     ]
   },
 
