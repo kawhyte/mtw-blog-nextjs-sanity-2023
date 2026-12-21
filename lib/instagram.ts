@@ -12,6 +12,8 @@ export interface InstagramPost {
   permalink: string
   /** Square-ish image to show (the cover frame for reels and videos) */
   image: string
+  /** Bigger copy for the collage's main tile */
+  imageLarge: string
   caption: string
   kind: 'image' | 'video' | 'reel' | 'carousel'
 }
@@ -21,8 +23,8 @@ export interface InstagramFeed {
   posts: InstagramPost[]
 }
 
-/** How many posts the row shows (Behold's free plan serves up to 6) */
-export const INSTAGRAM_POST_COUNT = 6
+/** Most posts the row uses (Behold free sends 6) */
+export const INSTAGRAM_POST_COUNT = 12
 
 interface BeholdSize {
   mediaUrl?: string
@@ -63,6 +65,7 @@ function toPost(post: BeholdPost): InstagramPost | null {
     id: post.id,
     permalink: post.permalink,
     image,
+    imageLarge: post.sizes?.large?.mediaUrl ?? image,
     caption: (post.altText || post.prunedCaption || post.caption || '').trim(),
     kind,
   }
