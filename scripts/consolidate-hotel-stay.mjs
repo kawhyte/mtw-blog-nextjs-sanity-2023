@@ -173,8 +173,7 @@ const main = async () => {
     ...(roomName && { headline: `the ${roomName}` }),
     notes,
     ...(photos.length && { photos }),
-    ...(merge.room &&
-      merge.room !== keep.room && { room: merge.room }),
+    ...(merge.room && merge.room !== keep.room && { room: merge.room }),
     ...(typeof merge.internetSpeed === 'number' && {
       internetSpeed: merge.internetSpeed,
     }),
