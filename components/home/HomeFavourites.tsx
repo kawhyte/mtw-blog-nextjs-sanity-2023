@@ -1,6 +1,6 @@
 import ListingCard from 'components/listing/ListingCard'
 import SwipeRow from 'components/listing/SwipeRow'
-import type { ListingItem } from 'lib/reviewListing'
+import { FAVOURITES_COUNT, type ListingItem } from 'lib/reviewListing'
 import { useState } from 'react'
 
 type Tab = 'hotels' | 'food'
@@ -10,7 +10,7 @@ const TABS: { id: Tab; label: string; listing: string; review: string }[] = [
   { id: 'food', label: 'Restaurants', listing: '/food', review: '/food' },
 ]
 
-/** Whytes' favourites (top 10 by score) with a Hotels / Restaurants switch */
+/** Whytes' favourites (top 12 by score) with a Hotels / Restaurants switch */
 export default function HomeFavourites({
   hotels,
   food,
@@ -28,7 +28,7 @@ export default function HomeFavourites({
     <SwipeRow
       key={tab}
       title="Whytes’ favourites"
-      subtitle="Our 10 highest-rated stays and meals."
+      subtitle={`Our ${FAVOURITES_COUNT} highest-rated stays and meals.`}
       linkLabel="All favourites"
       shortLinkLabel="See all"
       linkHref={`${active.listing}?type=favourites`}

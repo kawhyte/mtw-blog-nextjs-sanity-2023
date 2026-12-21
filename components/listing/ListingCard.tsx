@@ -23,9 +23,9 @@ interface ListingCardProps {
   href: string
   /** Readable label for `item.kind` ("Luxury", "Dine-in", …) */
   kindLabel?: string | null
-  /** Set when the item is one of the Whytes' favourites (top 10 by score) */
+  /** Set when the item is one of the Whytes' favourites (top 12 by score) */
   rank?: number
-  /** Show the #1-#10 badge (favourites row/tab) instead of the white pill */
+  /** Show the #1-#12 badge (favourites row/tab) instead of the white pill */
   showRank?: boolean
   /** In a swipe row the card has a fixed width; in the grid it fills its cell */
   inRow?: boolean

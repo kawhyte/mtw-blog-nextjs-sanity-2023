@@ -42,9 +42,9 @@ export function listingRating(
 }
 
 /** How many reviews count as "Whytes' favourites" (replaced the Top 10 pages) */
-export const FAVOURITES_COUNT = 10
+export const FAVOURITES_COUNT = 12
 
-/** The top 10 by score (newer visit wins a tie), Whytes' favourites, in rank order */
+/** The top 12 by score (newer visit wins a tie), Whytes' favourites, in rank order */
 export const topFavourites = (items: ListingItem[]) =>
   items
     .filter((item) => item.rating)
