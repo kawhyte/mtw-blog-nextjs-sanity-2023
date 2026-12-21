@@ -120,12 +120,10 @@ export default function HomeInstagram() {
 
   const shape = rowWidth && rowWidth < 640 ? SHAPES.narrow : SHAPES.wide
   const units = shape.reduce((sum, w) => sum + w, 0)
-  // The row fills the page width; the height follows, within limits
-  const height = Math.round(
-    Math.min(
-      300,
-      Math.max(120, ((rowWidth || 1100) - GAP * (shape.length - 1)) / units),
-    ),
+  // The row fills the page width exactly; the height follows from it
+  const height = Math.max(
+    120,
+    ((rowWidth || 1100) - GAP * (shape.length - 1)) / units,
   )
   const strip = posts
     ? Array.from({ length: COPIES }, () => posts).flat()
