@@ -169,12 +169,12 @@ const main = async () => {
     _key: key(),
     _type: 'object',
     visitDate: merge.date,
-    summary: summary.slice(0, 200),
-    ...(roomName && { headline: `the ${roomName}`.slice(0, 60) }),
+    summary,
+    ...(roomName && { headline: `the ${roomName}` }),
     notes,
     ...(photos.length && { photos }),
     ...(merge.room &&
-      merge.room !== keep.room && { room: merge.room.slice(0, 45) }),
+      merge.room !== keep.room && { room: merge.room }),
     ...(typeof merge.internetSpeed === 'number' && {
       internetSpeed: merge.internetSpeed,
     }),
@@ -184,6 +184,19 @@ const main = async () => {
     ...(merge.techRating && { techRating: merge.techRating }),
     ...(Object.keys(ratingUpdates).length && { ratingUpdates }),
   }
+
+  // Studio caps these fields. Stop rather than cut words off mid-way.
+  const tooLong = [
+    ['summary', revisit.summary, 200],
+    ['headline', revisit.headline, 60],
+    ['room', revisit.room, 45],
+  ].filter(([, v, max]) => v && v.length > max)
+  if (tooLong.length)
+    fail(
+      tooLong
+        .map(([f, v, max]) => `revisit ${f} is over ${max} characters: "${v}"`)
+        .join('\n'),
+    )
 
   console.log(`Keep:   ${keep.title} (${keep._id}, ${keep.date?.slice(0, 10)})`)
   console.log(
