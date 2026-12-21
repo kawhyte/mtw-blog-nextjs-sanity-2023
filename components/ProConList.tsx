@@ -90,7 +90,7 @@ export const InfoBox = ({
 
   return (
     <div
-      className={`flex h-full flex-col rounded-2xl border-2 bg-card p-4 shadow-lg ${theme.border} ${theme.shadow}`}
+      className={`flex h-full flex-col rounded-2xl border-2 bg-card p-5 shadow-lg md:p-6 ${theme.border} ${theme.shadow}`}
     >
       {/* Box Header */}
       <div className="flex items-center border-b border-border pb-3 mb-3">
@@ -168,7 +168,7 @@ export default function ProConList({
 
   if (layout === 'verdictFirst') {
     return (
-      <section className="@container my-10">
+      <section className="@container my-12">
         <SectionTitle
           header={'The Bottom Line'}
           flush

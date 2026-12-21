@@ -49,8 +49,8 @@ export default function HomeAboutGear({
   gearCount: number
 }) {
   return (
-    <div className="grid gap-4 md:grid-cols-2 md:gap-6">
-      <section className="flex flex-col gap-4 rounded-3xl border-2 border-border bg-primary-soft-background p-5 md:p-7">
+    <div className="mt-2 grid gap-6 md:mt-4 md:grid-cols-2 md:gap-8">
+      <section className="flex flex-col gap-5 rounded-3xl border-2 border-border bg-primary-soft-background p-6 md:gap-6 md:p-10">
         <div className="flex items-center gap-4">
           {DUO.map((person) => (
             <div
@@ -116,7 +116,7 @@ export default function HomeAboutGear({
       </section>
 
       {gear.length > 0 && (
-        <section className="flex flex-col gap-4 rounded-3xl border-2 border-border bg-card p-5 md:p-7">
+        <section className="flex flex-col gap-5 rounded-3xl border-2 border-border bg-card p-6 md:gap-6 md:p-10">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <Backpack

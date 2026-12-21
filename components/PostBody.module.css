@@ -59,7 +59,7 @@
 }
 
 .portableText p {
-  @apply text-base md:text-base mt-3 leading-loose px-6 mx-auto container;
+  @apply text-base md:text-base mt-5 leading-loose px-6 mx-auto container;
 }
 
 .portableText blockquote {

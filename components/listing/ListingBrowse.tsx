@@ -143,7 +143,7 @@ export default function ListingBrowse({
         onSelect={selectTab}
       />
 
-      <div className="container mx-auto flex max-w-7xl flex-col gap-10 px-4 py-8 sm:py-10 md:gap-12 md:px-6">
+      <div className="container mx-auto flex max-w-7xl flex-col gap-12 px-4 py-8 sm:py-10 md:gap-16 md:px-6">
         {tab.key === ALL && items.length >= rowsFrom && (
           <>
             <SwipeRow
@@ -184,7 +184,7 @@ export default function ListingBrowse({
           </h2>
 
           {pageItems.length > 0 ? (
-            <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-5 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-5 lg:grid-cols-4">
               {pageItems.map((item) =>
                 card(item, { showRank: tab.key === FAVOURITES }),
               )}
