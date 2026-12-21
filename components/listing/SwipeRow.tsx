@@ -67,7 +67,7 @@ export default function SwipeRow({
     'flex h-10 w-10 items-center justify-center rounded-full border-2 bg-card transition-colors enabled:border-border-bold enabled:text-foreground enabled:hover:bg-muted disabled:cursor-default disabled:border-border disabled:text-muted-foreground/50'
 
   return (
-    <section id={id} className="flex scroll-mt-24 flex-col gap-4">
+    <section id={id} className="flex scroll-mt-24 flex-col gap-5">
       <div
         className={`flex justify-between gap-4 ${subtitle ? 'items-end' : 'items-center'}`}
       >
