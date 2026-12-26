@@ -1,0 +1,192 @@
+{
+  "draftId": "drafts.eaa13269-ed99-4780-b026-51b1b7359252",
+  "replaceKey": "g2_wifi2",
+  "blocks": [
+    {
+      "_key": "wf_01",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "wf_02",
+          "_type": "span",
+          "marks": [],
+          "text": "As for the speed, it was fine for small stuff and frustrating for anything bigger. On our first sea day we got a little over 3 Mbps down on the cabin balcony, which was enough for email and some browsing. Later, up on the Retreat Sundeck, I tried to watch a few episodes of Fallout. It buffered every 3 to 5 minutes until I gave up and went to get a burger."
+        }
+      ]
+    },
+    {
+      "_key": "wf_03",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "wf_04",
+          "_type": "span",
+          "marks": [],
+          "text": "Here's how it went for the things we tried:"
+        }
+      ]
+    },
+    {
+      "_key": "wf_05",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "listItem": "bullet",
+      "level": 1,
+      "children": [
+        {
+          "_key": "wf_06",
+          "_type": "span",
+          "marks": [
+            "strong"
+          ],
+          "text": "Email, Slack and phone apps: "
+        },
+        {
+          "_key": "wf_07",
+          "_type": "span",
+          "marks": [],
+          "text": "connected without a problem."
+        }
+      ]
+    },
+    {
+      "_key": "wf_08",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "listItem": "bullet",
+      "level": 1,
+      "children": [
+        {
+          "_key": "wf_09",
+          "_type": "span",
+          "marks": [
+            "strong"
+          ],
+          "text": "YouTube: "
+        },
+        {
+          "_key": "wf_10",
+          "_type": "span",
+          "marks": [],
+          "text": "worked about 95% of the time at a lower resolution."
+        }
+      ]
+    },
+    {
+      "_key": "wf_11",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "listItem": "bullet",
+      "level": 1,
+      "children": [
+        {
+          "_key": "wf_12",
+          "_type": "span",
+          "marks": [
+            "strong"
+          ],
+          "text": "Zoom and other video calls: "
+        },
+        {
+          "_key": "wf_13",
+          "_type": "span",
+          "marks": [],
+          "text": "a struggle."
+        }
+      ]
+    },
+    {
+      "_key": "wf_14",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "listItem": "bullet",
+      "level": 1,
+      "children": [
+        {
+          "_key": "wf_15",
+          "_type": "span",
+          "marks": [
+            "strong"
+          ],
+          "text": "Work VPN: "
+        },
+        {
+          "_key": "wf_16",
+          "_type": "span",
+          "marks": [],
+          "text": "blocked most of the time, and even slower when it did connect."
+        }
+      ]
+    },
+    {
+      "_key": "wf_17",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "listItem": "bullet",
+      "level": 1,
+      "children": [
+        {
+          "_key": "wf_18",
+          "_type": "span",
+          "marks": [
+            "strong"
+          ],
+          "text": "Ring camera back home: "
+        },
+        {
+          "_key": "wf_19",
+          "_type": "span",
+          "marks": [],
+          "text": "painfully slow to load at sea."
+        }
+      ]
+    },
+    {
+      "_key": "wf_20",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "listItem": "bullet",
+      "level": 1,
+      "children": [
+        {
+          "_key": "wf_21",
+          "_type": "span",
+          "marks": [
+            "strong"
+          ],
+          "text": "Coding: "
+        },
+        {
+          "_key": "wf_22",
+          "_type": "span",
+          "marks": [],
+          "text": "even a simple npm install on a small project took forever."
+        }
+      ]
+    },
+    {
+      "_key": "wf_23",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "wf_24",
+          "_type": "span",
+          "marks": [],
+          "text": "My phone got noticeably faster speeds on port days, probably because everyone else was off the ship. If your job is mostly email and chat, you can get by. If you need big downloads or you're in video meetings all day, don't plan on working from the ship."
+        }
+      ]
+    }
+  ]
+}
