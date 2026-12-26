@@ -42,7 +42,7 @@ function RichTextInput(props: PortableTextInputProps) {
 
 export function KeepBlockDialogOpen(props: InputProps) {
   return isArrayOfBlocksInputProps(props) ? (
-    <RichTextInput {...props} />
+    <RichTextInput {...(props as PortableTextInputProps)} />
   ) : (
     props.renderDefault(props)
   )
