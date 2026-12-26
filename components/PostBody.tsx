@@ -25,6 +25,20 @@ import {
 } from './PhotoViewer'
 import styles from './PostBody.module.css'
 
+/**
+ * YouTube only plays inside a page from its /embed/ address. Shorts are tall,
+ * so they are flagged to get a 9:16 player.
+ */
+const youtubeEmbed = (url: string) => {
+  const match = url.match(
+    /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|(shorts)\/|embed\/))([\w-]{11})/,
+  )
+  return {
+    src: match ? `https://www.youtube.com/embed/${match[2]}` : url,
+    isShort: Boolean(match?.[1]),
+  }
+}
+
 const SampleImageComponent = ({ value }) => {
   const [isLoaded, setIsLoaded] = useState(false)
   if (!value?.asset) return null
@@ -157,13 +171,16 @@ function PostBody({
 
       videoEmbed: ({ value }) => {
         if (!value?.url) return null
+        const { src, isShort } = youtubeEmbed(value.url)
         return (
           <figure className="my-8 not-prose">
-            <div className="relative mx-auto w-full overflow-hidden rounded-xl shadow-lg aspect-video">
+            <div
+              className={`relative mx-auto w-full overflow-hidden rounded-xl shadow-lg ${
+                isShort ? 'aspect-[9/16] max-w-[315px]' : 'aspect-video'
+              }`}
+            >
               <iframe
-                src={value.url
-                  .replace('watch?v=', 'embed/')
-                  .replace('youtu.be/', 'www.youtube.com/embed/')}
+                src={src}
                 title={value.title || 'Embedded video'}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
