@@ -40,6 +40,7 @@ import {
   OurTake,
   Pill,
   ScoreCircle,
+  SectionVideos,
 } from './parts'
 
 type Props = { review: CruiseReview }
@@ -330,6 +331,7 @@ export function CabinSection({ review }: Props) {
         </div>
       )}
       {!isShort && video}
+      <SectionVideos review={review} section="cabin" />
     </CruiseSection>
   )
 }
@@ -714,6 +716,7 @@ export function ActivitiesSection({ review }: Props) {
           <Bullets items={review.reservationTips} />
         </Card>
       )}
+      <SectionVideos review={review} section="activities" />
     </CruiseSection>
   )
 }
@@ -751,6 +754,14 @@ function WifiCard({ wifi }: { wifi: NonNullable<CruiseReview['wifi']> }) {
       </div>
       {wifi.verdictNote && (
         <p className="mt-3 text-base leading-relaxed">{wifi.verdictNote}</p>
+      )}
+      {wifi.testPostUrl && (
+        <Link
+          href={wifi.testPostUrl}
+          className="mt-3 inline-block font-bold text-primary hover:underline"
+        >
+          See our full speed tests
+        </Link>
       )}
     </Card>
   )
@@ -943,6 +954,7 @@ export function PortsSection({ review }: Props) {
           </div>
         )}
       </div>
+      <SectionVideos review={review} section="ports" />
     </CruiseSection>
   )
 }

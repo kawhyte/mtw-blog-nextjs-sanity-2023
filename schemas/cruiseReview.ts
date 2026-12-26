@@ -348,6 +348,41 @@ export default defineType({
     }),
 
     defineField({
+      name: 'videos',
+      title: 'More Videos (optional)',
+      type: 'array',
+      group: 'overview',
+      description:
+        'Every other video from the sailing. Each one shows at the end of the section you pick. Shorts links get a tall player.',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'cruiseVideo',
+          fields: [
+            defineField({ name: 'url', title: 'YouTube URL', type: 'url', validation: (rule) => rule.required() }),
+            defineField({ name: 'title', title: 'Title', type: 'string', validation: (rule) => rule.required() }),
+            defineField({
+              name: 'section',
+              title: 'Show In',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Cabin', value: 'cabin' },
+                  { title: 'Dining', value: 'dining' },
+                  { title: 'Activities, Sports & Wi-Fi', value: 'activities' },
+                  { title: 'Ports & Logistics', value: 'ports' },
+                ],
+                layout: 'radio',
+              },
+              validation: (rule) => rule.required(),
+            }),
+          ],
+          preview: { select: { title: 'title', subtitle: 'section' } },
+        }),
+      ],
+    }),
+
+    defineField({
       name: 'verdictHeadline',
       title: 'TL;DR (one sentence)',
       type: 'string',
@@ -1583,6 +1618,12 @@ export default defineType({
           title: 'Wi-Fi Note (optional)',
           type: 'string',
           description: 'e.g. "Buffered during evening peak hours."',
+          hidden: noWifi,
+        }),
+        defineField({
+          name: 'testPostUrl',
+          title: 'Link to Our Speed Test Post (optional)',
+          type: 'url',
           hidden: noWifi,
         }),
       ],

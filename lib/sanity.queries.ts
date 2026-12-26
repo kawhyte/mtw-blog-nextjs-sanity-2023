@@ -1671,6 +1671,7 @@ export interface CruiseReview {
   heroPhotos?: any[]
   gallery?: any[]
   youtube?: string
+  videos?: { _key: string; url: string; title?: string; section?: string }[]
   verdictHeadline?: string
   seoExcerpt?: string
   disclosure?: string
@@ -1812,13 +1813,14 @@ export interface CruiseReview {
   embarkation?: { lines?: string; minutesToBoard?: number; tips?: string[] }
   debarkation?: { method?: 'self-assist' | 'assigned'; facialRecognition?: string; minutesToExit?: number; tips?: string[] }
   wifi?: {
-    usage?: 'bought' | 'included' | 'none'
+    usage?: 'bought' | 'included' | 'both' | 'none'
     plan?: 'basic' | 'premium'
     planName?: string
     devices?: string
     sharingRule?: 'one-at-a-time' | 'per-device' | 'shared'
     verdict?: 'great' | 'good' | 'slow' | 'unusable'
     verdictNote?: string
+    testPostUrl?: string
   }
   cruiseRating?: Record<string, number | undefined>
   positives?: string[]

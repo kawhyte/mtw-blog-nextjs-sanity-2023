@@ -1,5 +1,7 @@
 import { scoreCircleClass, scoreTextClass } from 'components/ui/score-circle'
 import { calculateRating } from 'lib/calculateRating'
+import type { CruiseReview } from 'lib/sanity.queries'
+import { youtubeEmbed } from 'lib/youtubeEmbed'
 import type { ReactNode } from 'react'
 
 // Small building blocks shared by the cruise review sections
@@ -193,3 +195,49 @@ export function Pill({
 
 /** Shows a list section only when it has something in it */
 export const has = (list?: unknown[] | null) => !!list && list.length > 0
+
+/** Extra videos for one section of the page; Shorts get a tall 9:16 player */
+export function SectionVideos({
+  review,
+  section,
+}: {
+  review: CruiseReview
+  section: string
+}) {
+  const videos = (review.videos ?? []).filter(
+    (v) => v.url && v.section === section,
+  )
+  if (!videos.length) return null
+  // Phones swipe sideways, so a long list of Shorts doesn't bury the page
+  return (
+    <div className="flex snap-x items-start gap-4 overflow-x-auto pb-2 md:flex-wrap md:overflow-visible md:pb-0">
+      {videos.map((v) => {
+        const { src, isShort } = youtubeEmbed(v.url)
+        return (
+          <figure
+            key={v._key}
+            className={`shrink-0 snap-start ${isShort ? 'w-[200px] md:w-[220px]' : 'w-full max-w-xl'}`}
+          >
+            <div
+              className={`overflow-hidden rounded-2xl border-[3px] border-border-bold bg-border-bold ${isShort ? 'aspect-[9/16]' : 'aspect-video'}`}
+            >
+              <iframe
+                src={src}
+                title={v.title || 'Cruise video'}
+                loading="lazy"
+                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="h-full w-full"
+              />
+            </div>
+            {v.title && (
+              <figcaption className="mt-2 text-sm font-bold">
+                {v.title}
+              </figcaption>
+            )}
+          </figure>
+        )
+      })}
+    </div>
+  )
+}

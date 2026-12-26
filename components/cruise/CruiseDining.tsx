@@ -14,6 +14,7 @@ import {
   OurTake,
   Pill,
   ScoreCircle,
+  SectionVideos,
 } from './parts'
 
 type Filter = 'all' | 'extra' | 'included' | 'cabin-perk'
@@ -165,6 +166,8 @@ export default function CruiseDining({ review }: { review: CruiseReview }) {
           <Bullets items={review.diningWatchOuts} />
         </Card>
       )}
+
+      <SectionVideos review={review} section="dining" />
     </CruiseSection>
   )
 }

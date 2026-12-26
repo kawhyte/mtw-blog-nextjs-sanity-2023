@@ -6,6 +6,7 @@ import {
 import { getImageDimensions } from '@sanity/asset-utils'
 import { blockText, headingId } from 'lib/headings'
 import { urlForImage } from 'lib/sanity.image'
+import { youtubeEmbed } from 'lib/youtubeEmbed'
 import { AlertTriangle, Info, Lightbulb, Sparkles } from 'lucide-react'
 import Image from 'next/image'
 import { memo, useState } from 'react'
@@ -24,20 +25,6 @@ import {
   ZoomablePhoto,
 } from './PhotoViewer'
 import styles from './PostBody.module.css'
-
-/**
- * YouTube only plays inside a page from its /embed/ address. Shorts are tall,
- * so they are flagged to get a 9:16 player.
- */
-const youtubeEmbed = (url: string) => {
-  const match = url.match(
-    /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|(shorts)\/|embed\/))([\w-]{11})/,
-  )
-  return {
-    src: match ? `https://www.youtube.com/embed/${match[2]}` : url,
-    isShort: Boolean(match?.[1]),
-  }
-}
 
 const SampleImageComponent = ({ value }) => {
   const [isLoaded, setIsLoaded] = useState(false)
