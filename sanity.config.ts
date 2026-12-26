@@ -6,6 +6,7 @@ import { GlobeAltIcon } from '@heroicons/react/outline'
 import { visionTool } from '@sanity/vision'
 import { apiVersion, dataset, previewSecretId, projectId } from 'lib/sanity.api'
 import { ARCHIVABLE_TYPES, ArchiveAction } from 'plugins/archive'
+import { KeepBlockDialogOpen } from 'plugins/KeepBlockDialogOpen'
 import { previewDocumentNode } from 'plugins/previewPane'
 import { productionUrl } from 'plugins/productionUrl'
 import { ScheduledBadge } from 'plugins/scheduledBadge'
@@ -64,6 +65,7 @@ export default defineConfig({
     actions: (prev, { schemaType }) =>
       ARCHIVABLE_TYPES.includes(schemaType) ? [...prev, ArchiveAction] : prev,
   },
+  form: { components: { input: KeepBlockDialogOpen } },
   schema: {
     // If you want more content types, you can add them to this array
     types: [
