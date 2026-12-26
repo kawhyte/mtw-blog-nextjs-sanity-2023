@@ -6,6 +6,7 @@ import { GlobeAltIcon } from '@heroicons/react/outline'
 import { visionTool } from '@sanity/vision'
 import { apiVersion, dataset, previewSecretId, projectId } from 'lib/sanity.api'
 import { ARCHIVABLE_TYPES, ArchiveAction } from 'plugins/archive'
+import { KeepBlockDialogOpen } from 'plugins/KeepBlockDialogOpen'
 import { previewDocumentNode } from 'plugins/previewPane'
 import { productionUrl } from 'plugins/productionUrl'
 import { ScheduledBadge } from 'plugins/scheduledBadge'
@@ -53,6 +54,10 @@ export default defineConfig({
 
   icon: StudioLogo,
   title,
+
+  form: {
+    components: { input: KeepBlockDialogOpen },
+  },
 
   document: {
     badges: (prev, { schemaType }) => {
