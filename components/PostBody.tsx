@@ -6,6 +6,7 @@ import {
 import { getImageDimensions } from '@sanity/asset-utils'
 import { blockText, headingId } from 'lib/headings'
 import { urlForImage } from 'lib/sanity.image'
+import { youtubeEmbed } from 'lib/youtubeEmbed'
 import { AlertTriangle, Info, Lightbulb, Sparkles } from 'lucide-react'
 import Image from 'next/image'
 import { memo, useState } from 'react'
@@ -157,13 +158,16 @@ function PostBody({
 
       videoEmbed: ({ value }) => {
         if (!value?.url) return null
+        const { src, isShort } = youtubeEmbed(value.url)
         return (
           <figure className="my-8 not-prose">
-            <div className="relative mx-auto w-full overflow-hidden rounded-xl shadow-lg aspect-video">
+            <div
+              className={`relative mx-auto w-full overflow-hidden rounded-xl shadow-lg ${
+                isShort ? 'aspect-[9/16] max-w-[315px]' : 'aspect-video'
+              }`}
+            >
               <iframe
-                src={value.url
-                  .replace('watch?v=', 'embed/')
-                  .replace('youtu.be/', 'www.youtube.com/embed/')}
+                src={src}
                 title={value.title || 'Embedded video'}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
