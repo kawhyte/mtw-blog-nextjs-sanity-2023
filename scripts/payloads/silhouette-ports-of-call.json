@@ -1,0 +1,322 @@
+{
+  "draftId": "drafts.eaa13269-ed99-4780-b026-51b1b7359252",
+  "replaceKey": "g2_ph9",
+  "blocks": [
+    {
+      "_key": "poc_01",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "poc_02",
+          "_type": "span",
+          "marks": [],
+          "text": "The port list changed right before we left. Four days before sailing, Celebrity swapped one of our sea days for the Silhouette's first visit to Cabo Rojo in the Dominican Republic. Aruba moved too, from an 8 AM to 5 PM stop to 1 PM to 11 PM. We ended up with three ports instead of two and a late night in Aruba, but don't prepay anything ashore that you can't cancel."
+        }
+      ]
+    },
+    {
+      "_key": "poc_03",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "poc_04",
+          "_type": "span",
+          "marks": [],
+          "text": "Monday, May 4: Cabo Rojo, Dominican Republic, 11 AM to 5 PM"
+        }
+      ],
+      "listItem": "bullet",
+      "level": 1
+    },
+    {
+      "_key": "poc_05",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "poc_06",
+          "_type": "span",
+          "marks": [],
+          "text": "Tuesday, May 5: Oranjestad, Aruba, 1 PM to 11 PM"
+        }
+      ],
+      "listItem": "bullet",
+      "level": 1
+    },
+    {
+      "_key": "poc_07",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "poc_08",
+          "_type": "span",
+          "marks": [],
+          "text": "Thursday, May 7: Grand Turk, Turks and Caicos, 7 AM to 4 PM"
+        }
+      ],
+      "listItem": "bullet",
+      "level": 1
+    },
+    {
+      "_key": "poc_09",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "poc_10",
+          "_type": "span",
+          "marks": [],
+          "text": "Sunday, May 10: Cape Liberty in Bayonne, New Jersey, end of the cruise"
+        }
+      ],
+      "listItem": "bullet",
+      "level": 1
+    },
+    {
+      "_key": "poc_11",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "poc_12",
+          "_type": "span",
+          "marks": [],
+          "text": "The other days were at sea, including the last two on the way up to New Jersey."
+        }
+      ]
+    },
+    {
+      "_key": "poc_13",
+      "_type": "block",
+      "style": "h3",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "poc_14",
+          "_type": "span",
+          "marks": [],
+          "text": "Cabo Rojo, Dominican Republic"
+        }
+      ]
+    },
+    {
+      "_key": "poc_15",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "poc_16",
+          "_type": "span",
+          "marks": [],
+          "text": "Ships dock at the pier here, so there's usually no tender to wait for. The port itself is built for cruise passengers, and a lot of it is free: the pools, the lazy river, even the tuk-tuks that run to and from the ship when they're available. The main photo on this post is from here, looking back at the Silhouette from the port."
+        }
+      ]
+    },
+    {
+      "_key": "poc_17",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "poc_18",
+          "_type": "span",
+          "marks": [],
+          "text": "The beach people talk about is Bahía de las Águilas, and it isn't next to the pier. You get there by road and then by boat, and tours run about four to five hours. Our stop was only six hours, so that would've been the whole day. Pick the beach trip or a slow day at the port, not both."
+        }
+      ]
+    },
+    {
+      "_key": "poc_19",
+      "_type": "image",
+      "alt": "Pools and lazy river at the Cabo Rojo cruise port in the Dominican Republic",
+      "caption": "The port area at Cabo Rojo, Dominican Republic"
+    },
+    {
+      "_key": "poc_20",
+      "_type": "block",
+      "style": "h3",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "poc_21",
+          "_type": "span",
+          "marks": [],
+          "text": "Oranjestad, Aruba"
+        }
+      ]
+    },
+    {
+      "_key": "poc_22",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "poc_23",
+          "_type": "span",
+          "marks": [],
+          "text": "Aruba was the port with the most time, and the late departure is what made it. Most Caribbean stops have you hurrying back by 4 or 5 PM. Here we were still ashore after dark, with the ship lit up behind us and hours to go before it left."
+        }
+      ]
+    },
+    {
+      "_key": "poc_24",
+      "_type": "image",
+      "alt": "Celebrity Silhouette lit up at night while docked in Oranjestad, Aruba",
+      "caption": "The Silhouette at the dock in Oranjestad, a little after 7 PM",
+      "asset": {
+        "_type": "reference",
+        "_ref": "image-b0b45ef6e3fea2d6e32e1304bc8ff51d7166a953-2400x1807-webp"
+      }
+    },
+    {
+      "_key": "poc_25",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "poc_26",
+          "_type": "span",
+          "marks": [],
+          "text": "Downtown is a 5 to 10 minute walk from the dock. Eagle Beach is about 10 minutes by car, and Palm Beach is a little past that. The main bus station is across from the cruise terminal, and Line 10 runs to both beaches for $2.60 a ride."
+        }
+      ]
+    },
+    {
+      "_key": "poc_27",
+      "_type": "callout",
+      "type": "tip",
+      "text": [
+        {
+          "_key": "poc_28",
+          "_type": "block",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_key": "poc_29",
+              "_type": "span",
+              "marks": [],
+              "text": "With a 1 PM arrival, do the beach first and save downtown for the evening. It's a short walk back to the ship from there, so you don't have to rely on a taxi at the end of the night."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_key": "poc_30",
+      "_type": "block",
+      "style": "h3",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "poc_31",
+          "_type": "span",
+          "marks": [],
+          "text": "Grand Turk, Turks and Caicos"
+        }
+      ]
+    },
+    {
+      "_key": "poc_32",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "poc_33",
+          "_type": "span",
+          "marks": [],
+          "text": "Grand Turk was the easy one. You walk off the pier and the beach is right there, so we kept it to a quiet beach day. There's a big pool at the cruise center too."
+        }
+      ]
+    },
+    {
+      "_key": "poc_34",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "poc_35",
+          "_type": "span",
+          "marks": [],
+          "text": "The sand closest to the ship fills up first. Walk about half a mile north toward the cargo pier and it thins out. Some loungers are free and some aren't, and the free ones are usually farther from the water, so ask before you sit down. If you want to see Cockburn Town, it's about a 10-minute drive. Taxis aren't metered, so agree on the price before you get in."
+        }
+      ]
+    },
+    {
+      "_key": "poc_36",
+      "_type": "image",
+      "alt": "Beach beside the cruise pier in Grand Turk with a cruise ship docked behind it",
+      "caption": "Beach day in Grand Turk"
+    },
+    {
+      "_key": "poc_37",
+      "_type": "block",
+      "style": "h3",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "poc_38",
+          "_type": "span",
+          "marks": [],
+          "text": "New York Harbor and Cape Liberty"
+        }
+      ]
+    },
+    {
+      "_key": "poc_39",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "poc_40",
+          "_type": "span",
+          "marks": [],
+          "text": "The last morning is worth an early alarm. The ship comes in past the Statue of Liberty and the Manhattan skyline before docking in Bayonne, and with a 7 AM arrival you need to be up well before that to see it."
+        }
+      ]
+    },
+    {
+      "_key": "poc_41",
+      "_type": "image",
+      "alt": "Statue of Liberty at sunrise from a balcony on the Celebrity Silhouette",
+      "caption": "Sailing into New York Harbor on the last morning"
+    },
+    {
+      "_key": "poc_42",
+      "_type": "block",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_key": "poc_43",
+          "_type": "span",
+          "marks": [],
+          "text": "Getting off was the bad part. Bags were backed up, the lines ran outside, and the rideshare pickup was jammed. It's the worst cruise terminal experience we've had. If you're flying out of Newark the same day, leave yourself a lot more time than you think you need."
+        }
+      ]
+    },
+    {
+      "_key": "poc_44",
+      "_type": "videoEmbed",
+      "url": "https://www.youtube.com/shorts/OuqBFg1sQh0",
+      "title": "The Worst Cruise Port Terminal Experience: Cape Liberty, NJ",
+      "caption": "Getting off the ship at Cape Liberty"
+    }
+  ]
+}
