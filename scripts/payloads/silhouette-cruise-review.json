@@ -1,0 +1,991 @@
+{
+ "_id": "drafts.7d0b6c52-3f7e-4c1a-9a54-5e1f0a2b8c41",
+ "_type": "cruiseReview",
+ "cruiseLine": "celebrity",
+ "shipName": "Celebrity Silhouette",
+ "cabinType": "Celebrity Suite",
+ "cabinNumber": "1233",
+ "lineTier": "premium",
+ "sailingDate": "2026-05-02",
+ "nights": 8,
+ "region": "repositioning",
+ "departurePort": "Fort Lauderdale (Port Everglades)",
+ "itineraryName": "8-Night Fort Lauderdale to Cape Liberty (Cabo Rojo, Aruba & Grand Turk)",
+ "title": "Celebrity Silhouette Celebrity Suite 1233 Review (May 2026)",
+ "slug": {
+  "_type": "slug",
+  "current": "celebrity-silhouette-review"
+ },
+ "youtube": "https://youtu.be/3LgTfYpEur4",
+ "verdictHeadline": "The Retreat was worth it for us at a repositioning price, but plan around the outlets, the slow Wi-Fi and Cape Liberty.",
+ "disclosure": "We booked and paid for this sailing ourselves. All opinions are our own. Some links may be affiliate links that support meetthewhytes.com at no extra cost to you.",
+ "reviewedBy": [
+  "rene",
+  "kenny"
+ ],
+ "heroPhotos": [
+  {
+   "_type": "image",
+   "_key": "csp001",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-b0b45ef6e3fea2d6e32e1304bc8ff51d7166a953-2400x1807-webp"
+   },
+   "alt": "Celebrity Silhouette lit up at night while docked in Oranjestad, Aruba",
+   "caption": "The Silhouette at the dock in Oranjestad, a little after 7 PM",
+   "category": "ship"
+  },
+  {
+   "_type": "image",
+   "_key": "csp002",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-0517c9bca7e3a95d3feaaa3b0c4bbdd8d3e7a72e-1400x1054-avif"
+   },
+   "alt": "Living room of Celebrity Suite 1233 with a cream sectional sofa, green pillows and a dark marble coffee table",
+   "caption": "The living room in Celebrity Suite 1233",
+   "category": "cabin"
+  },
+  {
+   "_type": "image",
+   "_key": "csp003",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-9d83ae691127563cc39c0d6a1c0b5cb7e554b64a-1054x1400-avif"
+   },
+   "alt": "Shaded double daybed with gray cushions on the Retreat Sundeck of the Celebrity Silhouette",
+   "caption": "A shaded daybed on the Retreat Sundeck",
+   "category": "ship"
+  },
+  {
+   "_type": "image",
+   "_key": "csp004",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-8c2f051680d3c491ea2bf59254222305e07a5bdb-1400x1092-jpg"
+   },
+   "alt": "Tables, patterned chairs and hanging glass ceiling lights in Luminae on the Celebrity Silhouette",
+   "caption": "Luminae restaurant, Celebrity Silhouette",
+   "category": "dining"
+  },
+  {
+   "_type": "image",
+   "_key": "csp005",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-ce78809de42c9403e6ad4415698a5255d2237da7-1400x1054-avif"
+   },
+   "alt": "Sun low over the water at a sandy beach in Aruba, with boats offshore",
+   "caption": "Late afternoon sun on the beach in Aruba",
+   "category": "ports"
+  }
+ ],
+ "gallery": [
+  {
+   "_type": "image",
+   "_key": "csp006",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-5061b0896cf25117a116eca3e512c34d55fb0b60-1807x2400-webp"
+   },
+   "alt": "Celebrity Silhouette docked at port, seen from a tropical outdoor bar area.",
+   "caption": "The Silhouette docked at Cabo Rojo, seen from the port",
+   "category": "ports"
+  },
+  {
+   "_type": "image",
+   "_key": "csp007",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-f9abbc63777bd916e3a175a797cdb644be3551d5-1054x1400-avif"
+   },
+   "alt": "Bowl of salad with chicken, avocado, egg, bacon, tomato, red onion and crumbled white cheese",
+   "caption": "Salad with chicken, avocado, egg and bacon",
+   "category": "dining"
+  },
+  {
+   "_type": "image",
+   "_key": "csp008",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-cc330240ef9dd5caab090d5b753e21d16957782b-1054x1400-avif"
+   },
+   "alt": "Sliced pink beef with mashed potatoes, a purple sauce and a small jug of gravy on a white plate",
+   "caption": "Beef with mashed potatoes and gravy",
+   "category": "dining"
+  },
+  {
+   "_type": "image",
+   "_key": "csp009",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-531c74e4b30f487f2407ff5f504c1b4a872c7b1e-1054x1400-avif"
+   },
+   "alt": "Square of thinly layered orange and green vegetables topped with celery leaves in a pale green sauce",
+   "caption": "Layered vegetable dish in a green sauce",
+   "category": "dining"
+  },
+  {
+   "_type": "image",
+   "_key": "csp010",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-a02602d8b3b15ca1ab3c8ed9ab8882ad722c9488-1400x1054-avif"
+   },
+   "alt": "View of Fort Lauderdale and the beach from a deck with white rocking chairs on the Celebrity Silhouette",
+   "caption": "Fort Lauderdale from the deck of the Celebrity Silhouette on departure day",
+   "category": "ship"
+  },
+  {
+   "_type": "image",
+   "_key": "csp011",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-9051a02e3cdd2ceb696218f32a8b13d3547dae6a-788x1400-avif"
+   },
+   "alt": "Vintage green truck at the Cabo Rojo cruise port with the Celebrity Silhouette docked behind it",
+   "caption": "The port area at Cabo Rojo, with the Silhouette behind the old mining truck",
+   "category": "ports"
+  },
+  {
+   "_type": "image",
+   "_key": "csp012",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-582b7eb0eaff4f05618e4791a5c8c8939ec548fe-1400x1054-avif"
+   },
+   "alt": "Cruise pier and beach at Grand Turk seen from an upper deck of the Celebrity Silhouette",
+   "caption": "The pier and beach at Grand Turk, seen from the ship",
+   "category": "ports"
+  },
+  {
+   "_type": "image",
+   "_key": "csp013",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-67b5500a8fdcc12639ba82265f8aaa3f33d548fd-1400x1054-avif"
+   },
+   "alt": "Hazy early morning view of ships on New York Harbor from a balcony on the Celebrity Silhouette",
+   "caption": "New York Harbor from the ship just before 6 AM on the last morning",
+   "category": "ports"
+  },
+  {
+   "_type": "image",
+   "_key": "csp014",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-d8dd84137c39d1ee8c9142a402e103617ac9d8e3-1054x1400-avif"
+   },
+   "alt": "Four suitcases in front of a metal barrier with a Cape Liberty Cruise Port sign",
+   "caption": "Our bags outside the terminal at Cape Liberty",
+   "category": "ports"
+  }
+ ],
+ "coverImage": {
+  "_type": "image",
+  "asset": {
+   "_type": "reference",
+   "_ref": "image-5061b0896cf25117a116eca3e512c34d55fb0b60-1807x2400-webp"
+  },
+  "alt": "Celebrity Silhouette docked at port, seen from a tropical outdoor bar area.",
+  "hotspot": {
+   "_type": "sanity.imageHotspot",
+   "height": 0.684,
+   "width": 1,
+   "x": 0.5,
+   "y": 0.4204
+  }
+ },
+ "videos": [
+  {
+   "_type": "cruiseVideo",
+   "_key": "csk015",
+   "url": "https://www.youtube.com/shorts/LE7vJue0w50",
+   "title": "A quick look around Celebrity Suite 1233",
+   "section": "cabin"
+  },
+  {
+   "_type": "cruiseVideo",
+   "_key": "csk016",
+   "url": "https://www.youtube.com/shorts/hl7T32qR_5Q",
+   "title": "The ocean wake at night",
+   "section": "cabin"
+  },
+  {
+   "_type": "cruiseVideo",
+   "_key": "csk017",
+   "url": "https://www.youtube.com/shorts/CRINSs4HHnA",
+   "title": "The $40 bouquet we bought for our cabin",
+   "section": "cabin"
+  },
+  {
+   "_type": "cruiseVideo",
+   "_key": "csk018",
+   "url": "https://www.youtube.com/shorts/DvcSzJ1dYEQ",
+   "title": "Luminae food tour, Day 1",
+   "section": "dining"
+  },
+  {
+   "_type": "cruiseVideo",
+   "_key": "csk019",
+   "url": "https://www.youtube.com/shorts/dAK0ZYA1ci4",
+   "title": "Everything we ate in Luminae, Day 1",
+   "section": "dining"
+  },
+  {
+   "_type": "cruiseVideo",
+   "_key": "csk020",
+   "url": "https://www.youtube.com/shorts/e5fyrNvfa-8",
+   "title": "Everything we ate in Luminae, Day 2",
+   "section": "dining"
+  },
+  {
+   "_type": "cruiseVideo",
+   "_key": "csk021",
+   "url": "https://www.youtube.com/shorts/gRQOKDP1LP8",
+   "title": "Everything we ate in Luminae, Day 3",
+   "section": "dining"
+  },
+  {
+   "_type": "cruiseVideo",
+   "_key": "csk022",
+   "url": "https://www.youtube.com/shorts/fgkiicve76Q",
+   "title": "Everything we ate in Luminae, Day 4",
+   "section": "dining"
+  },
+  {
+   "_type": "cruiseVideo",
+   "_key": "csk023",
+   "url": "https://www.youtube.com/shorts/X5iiXC7EsnQ",
+   "title": "Celtics vs. 76ers at dinner in Luminae",
+   "section": "dining"
+  },
+  {
+   "_type": "cruiseVideo",
+   "_key": "csk024",
+   "url": "https://www.youtube.com/shorts/EZmhtyPFUrc",
+   "title": "The view from Tuscan Grille",
+   "section": "dining"
+  },
+  {
+   "_type": "cruiseVideo",
+   "_key": "csk025",
+   "url": "https://www.youtube.com/watch?v=3pNp224IzmY",
+   "title": "Can you actually work remote from a cruise? Our Starlink Wi-Fi test",
+   "section": "activities"
+  },
+  {
+   "_type": "cruiseVideo",
+   "_key": "csk026",
+   "url": "https://www.youtube.com/shorts/dyjen8-1ZqE",
+   "title": "The acrobatic show",
+   "section": "activities"
+  },
+  {
+   "_type": "cruiseVideo",
+   "_key": "csk027",
+   "url": "https://www.youtube.com/shorts/pm6b28LmIXU",
+   "title": "Highlights from the Life show",
+   "section": "activities"
+  },
+  {
+   "_type": "cruiseVideo",
+   "_key": "csk028",
+   "url": "https://www.youtube.com/shorts/JgygxmQLbQ8",
+   "title": "Boogie Wonderland",
+   "section": "activities"
+  },
+  {
+   "_type": "cruiseVideo",
+   "_key": "csk029",
+   "url": "https://www.youtube.com/shorts/gKzsKcp3DPQ",
+   "title": "Production shows in The Theatre",
+   "section": "activities"
+  },
+  {
+   "_type": "cruiseVideo",
+   "_key": "csk030",
+   "url": "https://www.youtube.com/shorts/KENWv88CqjI",
+   "title": "Steel drums by the pool",
+   "section": "activities"
+  },
+  {
+   "_type": "cruiseVideo",
+   "_key": "csk031",
+   "url": "https://www.youtube.com/shorts/3yVabjxXFGY",
+   "title": "Inside the Retreat Lounge at Port Everglades",
+   "section": "ports"
+  },
+  {
+   "_type": "cruiseVideo",
+   "_key": "csk032",
+   "url": "https://www.youtube.com/shorts/z28N-WiFzAw",
+   "title": "Leaving Fort Lauderdale",
+   "section": "ports"
+  },
+  {
+   "_type": "cruiseVideo",
+   "_key": "csk033",
+   "url": "https://www.youtube.com/shorts/RTweJ-VtRG4",
+   "title": "The 3:40 AM fog horn on the way into New York",
+   "section": "ports"
+  },
+  {
+   "_type": "cruiseVideo",
+   "_key": "csk034",
+   "url": "https://www.youtube.com/shorts/OuqBFg1sQh0",
+   "title": "Getting off the ship at Cape Liberty",
+   "section": "ports"
+  }
+ ],
+ "shipFacts": {
+  "shipClass": "Solstice Class",
+  "yearBuilt": 2011,
+  "guestsDouble": 2886,
+  "decks": 15,
+  "sisterDifferences": "Solstice class is the generation before Edge class. The Silhouette feels larger and more polished than the older Celebrity Millennium, and more traditional than the Edge or Apex.",
+  "factsChecked": false
+ },
+ "cabinTake": "We normally book an entry-level Retreat suite, but the price made this upgrade easy. The separate bedroom meant Kenny could hang out in the living room while I took a nap, and we had more closet space than we needed. The bathroom and the outlets are where it falls short.",
+ "cabin": {
+  "deck": 12,
+  "sizeSqFt": 394,
+  "balconySqFt": 105,
+  "shower": "tub-shower",
+  "storage": "plenty",
+  "bedOutlets": "none",
+  "usb": "yes",
+  "bedUsb": "no",
+  "notes": "King bed, separate bedroom and a marble bathroom with a soaking tub and shower combo. The USB port on the bedside lamp was broken, and the only outlet that worked was near the table.",
+  "balconyNotes": "Large enough for morning coffee without feeling perched over the railing.",
+  "liked": [
+   "The separate bedroom let one of us nap while the other used the living room.",
+   "We had more closet space than we actually needed.",
+   "The 105 sq ft balcony had plenty of room for morning coffee."
+  ],
+  "disliked": [
+   "The USB port on the bedside lamp didn't work, and the only working outlet was near the table instead of the bed.",
+   "The soaking tub takes up space the bathroom needed for a bigger counter."
+  ],
+  "tips": [
+   "Bring a long charging cable, since there was no working outlet by the bed.",
+   "If you're choosing between a Sky Suite and an Aqua Sky Suite, the Retreat perks and the 8 points a night are the same. The Aqua version adds AquaClass spa access and has a slightly different layout.",
+   "We bought a $40 handmade bouquet from Ron the Roseman on Stirling Road before boarding, and it still looked fresh on Day 8."
+  ]
+ },
+ "perks": {
+  "program": "The Retreat (suites)",
+  "included": [
+   "Butler service, including morning coffee brought to the cabin",
+   "Retreat Sundeck with its own pool, loungers and bar",
+   "Luminae for breakfast and dinner daily, plus lunch on sea days",
+   "Retreat Lounge and a dedicated concierge",
+   "Drinks package",
+   "Starlink Wi-Fi for 1 device per guest",
+   "Mezzanine theater seats held until 5 minutes before showtime"
+  ],
+  "notIncluded": [
+   "Wi-Fi for a second device per guest",
+   "Ocean views from the Retreat Lounge"
+  ]
+ },
+ "valueTake": "The fare worked out to $472 per person, per night. Gratuities, taxes, trip protection and extra Wi-Fi took it to $572. At full retail for 8 nights, The Retreat is a serious spend. On a repositioning rate with promos stacked on top, it's very strong value.",
+ "guests": 2,
+ "costItems": [
+  {
+   "_type": "costItem",
+   "_key": "csk035",
+   "label": "Celebrity Suite fare (drinks and Wi-Fi for 1 device each included)",
+   "costType": "fare",
+   "amount": 7552,
+   "bookedWhen": "pre-cruise",
+   "note": "After BOGO 75% off the 2nd guest (-$4,832) and $500 stateroom savings. Booked March 14, 2025 with a $200 non-refundable deposit."
+  },
+  {
+   "_type": "costItem",
+   "_key": "csk036",
+   "label": "Vacation Protection Plan",
+   "costType": "other",
+   "amount": 718,
+   "bookedWhen": "pre-cruise"
+  },
+  {
+   "_type": "costItem",
+   "_key": "csk037",
+   "label": "Gratuities",
+   "costType": "gratuities",
+   "amount": 368,
+   "bookedWhen": "pre-cruise"
+  },
+  {
+   "_type": "costItem",
+   "_key": "csk038",
+   "label": "Taxes & port fees",
+   "costType": "taxes",
+   "amount": 239.94,
+   "bookedWhen": "pre-cruise"
+  },
+  {
+   "_type": "costItem",
+   "_key": "csk039",
+   "label": "Extra Premium Wi-Fi plan (2 devices)",
+   "costType": "wifi",
+   "amount": 279.92,
+   "regularPrice": 319.92,
+   "bookedWhen": "pre-cruise",
+   "note": "$241.45 out of pocket after onboard credit."
+  }
+ ],
+ "inclusionAudit": {
+  "frictionFree": [
+   "Luminae has no surcharge and no reservation system.",
+   "The Retreat Sundeck has loungers you can get without a 7 AM towel mission, plus a bar with the same drinks and no crowd.",
+   "The butler and the Retreat hosts handled coffee and dinner reservations, so we didn't stand in line."
+  ],
+  "traps": [
+   "The Retreat only includes Wi-Fi for 1 device per guest. Adding 2 more devices cost us $279.92."
+  ]
+ },
+ "moneyTips": [
+  "We booked more than a year out, on March 14, 2025, through our travel agent. That let us stack BOGO 75% off the 2nd guest (-$4,832) with $500 stateroom savings.",
+  "Keep checking prices after you buy. Our Wi-Fi plan dropped from $319.92 to $279.92 in two days, so we canceled and rebooked it to save $40. Onboard credit took it down to $241.45.",
+  "A Celebrity Suite earned us 12 Captain's Club points a night, 96 in total. An Aqua Sky Suite earns 8 a night, which would have been 64.",
+  "Look at repositioning sailings, card points or the Amex Cruise Privileges Program before paying full price for The Retreat."
+ ],
+ "diningTake": "Luminae is the restaurant for Retreat guests, and it's a real step up from the main dining room. The dinner menu changes daily, and it never felt repetitive across 8 nights. The mains and pastas scored higher with us than most of the desserts.",
+ "diningVenues": [
+  {
+   "_type": "diningVenue",
+   "_key": "csk065",
+   "name": "Luminae",
+   "venueType": "exclusive",
+   "cost": "cabin-perk",
+   "tried": true,
+   "meals": [
+    "Breakfast",
+    "Lunch",
+    "Dinner"
+   ],
+   "bestDish": "Butternut & Swiss Chard Lasagna",
+   "worstDish": "Fromage de Tête",
+   "review": "It's included with the suite, with no surcharge and no reservations, and the service is attentive without hovering. I kept lunch simple and ordered a Cobb salad with a side of fries every time. Breakfast has table service, eggs made to order and no buffet crowds. We're from the West Coast, so Eastern Time breakfast hours were early for us and we only made it twice.",
+   "dishes": [
+    {
+     "_type": "dish",
+     "_key": "csk040",
+     "name": "Butternut & Swiss Chard Lasagna",
+     "rating": 9.5,
+     "note": "Day 1. The surprise star of the whole sailing."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk041",
+     "name": "Cobb Salad",
+     "rating": 9.5,
+     "note": "Day 4 lunch. Grilled chicken, Nueske's bacon, goat cheese, and honey mustard instead of Green Goddess dressing."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk042",
+     "name": "Macaroon",
+     "rating": 9.5,
+     "note": "Day 4 dinner. Yuzu crémeux and passion fruit sorbet."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk043",
+     "name": "Grilled Chicken Breast",
+     "rating": 9.35,
+     "note": "Day 4 dinner. Black garlic emulsion, mushrooms and asparagus."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk044",
+     "name": "Ginger Crab Cake",
+     "rating": 9.25,
+     "note": "Day 3 dinner. Charred kabocha squash and spicy peanut soy sauce."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk045",
+     "name": "Braised Short Ribs",
+     "rating": 9,
+     "note": "Day 1."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk046",
+     "name": "Grilled NY Strip",
+     "rating": 9,
+     "note": "Day 1."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk047",
+     "name": "Sea Scallops \"Surf & Turf\"",
+     "rating": 9,
+     "note": "Day 4 dinner. Pork belly, pea-mint purée and pickled shallots."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk048",
+     "name": "Penicillin (cocktail)",
+     "rating": 9
+    },
+    {
+     "_type": "dish",
+     "_key": "csk049",
+     "name": "Bourbon & Peaches (cocktail)",
+     "rating": 9
+    },
+    {
+     "_type": "dish",
+     "_key": "csk050",
+     "name": "Korean Spicy Tofu Stew",
+     "rating": 8.75,
+     "note": "Day 3 dinner. Kimchee, sesame and Asian mushrooms."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk051",
+     "name": "Rigatoni Arrabbiata",
+     "rating": 8.75,
+     "note": "Day 3 dinner. Garlic ricotta bread knot, peppered salami and spicy tomato sauce."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk052",
+     "name": "Pan-Roasted Halibut",
+     "rating": 8.75,
+     "note": "Day 4 lunch. Curry cauliflower purée, Swiss chard, bacon and eggplant beignet."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk053",
+     "name": "Fresh From Tokyo (cocktail)",
+     "rating": 8.75,
+     "note": "Day 4 dinner. Ketel One, yuzu, cucumber and basil."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk054",
+     "name": "Tea Cured Salmon",
+     "rating": 8.3,
+     "note": "May 9 dinner."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk055",
+     "name": "Seared Black Bass",
+     "rating": 8.2,
+     "note": "Day 3 dinner. Asparagus, wild mushroom consommé and shiitake dumpling."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk056",
+     "name": "Smoked Potato Soup",
+     "rating": 7.85,
+     "note": "Day 4 dinner. Chorizo, garlic and thyme."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk057",
+     "name": "Vacherin",
+     "rating": 7.3,
+     "note": "Day 3 dinner. Orange blossom cream and strawberry sorbet."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk058",
+     "name": "Creamy Pineapple Custard",
+     "rating": 7.2,
+     "note": "Day 4 dinner. Coconut sorbet and orange tuile."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk059",
+     "name": "Gaucho Grilled Sweetbreads",
+     "rating": 7.1,
+     "note": "Day 4 dinner. Chimichurri, morels and roasted salsify purée."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk060",
+     "name": "Roasted Chicken Consommé",
+     "rating": 6.7,
+     "note": "Day 4 lunch. Chicken confit and root vegetables."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk061",
+     "name": "Raspberry Hibiscus",
+     "rating": 6.5,
+     "note": "Day 3 dinner. Raspberry, yuzu, white chocolate snow and hibiscus sorbet."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk062",
+     "name": "Red Wine Poached Pear",
+     "rating": 5,
+     "note": "Day 4 lunch. Cassis sorbet."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk063",
+     "name": "Coffee Panna Cotta",
+     "rating": 4,
+     "note": "Day 4 lunch. Baileys cream."
+    },
+    {
+     "_type": "dish",
+     "_key": "csk064",
+     "name": "Fromage de Tête",
+     "rating": 3.5,
+     "note": "Day 4 dinner. Homemade spicy brown mustard and pickles."
+    }
+   ]
+  }
+ ],
+ "entertainmentTake": "The acrobatic show was the highlight, and it lands better in person than I can describe it. The Retreat holds mezzanine seats for suite guests until 5 minutes before showtime. We either had a drink in the Retreat Lounge first or got there 15 minutes early for dead-center seats.",
+ "shows": [
+  {
+   "_type": "show",
+   "_key": "csk066",
+   "name": "Acrobatic show",
+   "showType": "production",
+   "venue": "The Theatre",
+   "arriveEarly": "15 minutes",
+   "note": "The standout of the week."
+  },
+  {
+   "_type": "show",
+   "_key": "csk067",
+   "name": "Life",
+   "showType": "production",
+   "venue": "The Theatre"
+  },
+  {
+   "_type": "show",
+   "_key": "csk068",
+   "name": "Boogie Wonderland",
+   "showType": "production",
+   "venue": "The Theatre"
+  },
+  {
+   "_type": "show",
+   "_key": "csk069",
+   "name": "Steel drums",
+   "showType": "music",
+   "venue": "By the pool"
+  }
+ ],
+ "attractions": [
+  {
+   "_type": "attraction",
+   "_key": "csk070",
+   "name": "Retreat Sundeck",
+   "tried": true,
+   "cost": "included",
+   "note": "For suite guests only. It's a quieter pool and lounge with its own bar, away from the main deck crowds."
+  },
+  {
+   "_type": "attraction",
+   "_key": "csk071",
+   "name": "Retreat Lounge",
+   "tried": true,
+   "cost": "included",
+   "note": "For suite guests only. It's a comfortable, quiet room with a well-stocked bar, but it has no ocean views. The Library and the Sky Lounge are open to everyone and have floor-to-ceiling windows. The lounge on the Celebrity Millennium has windows and direct outdoor access, so this one was a letdown."
+  }
+ ],
+ "crowdsTake": "The Silhouette is easy to get around. Everything is where you expect it to be, and the sightlines from the pool deck are excellent. When the main deck fills up, the Retreat Sundeck is much quieter.",
+ "reservationTips": [
+  "Buy extra Wi-Fi before you sail and keep checking the price.",
+  "Once you're onboard, ask the Retreat host to split a paid 2-device plan between you. Daisy did ours, so we each had 2 devices."
+ ],
+ "sportsFitness": {
+  "gamesWatched": [
+   {
+    "_type": "game",
+    "_key": "csk072",
+    "league": "NBA",
+    "game": "Celtics vs. 76ers",
+    "venue": "Luminae on a phone",
+    "note": "We had the Celtics and 76ers playing on a phone at our dinner table in Luminae."
+   }
+  ],
+  "streamingTests": [
+   {
+    "_type": "streamingTest",
+    "_key": "csk073",
+    "service": "YouTube",
+    "result": "yes",
+    "note": "Worked about 95% of the time at a lower resolution."
+   },
+   {
+    "_type": "streamingTest",
+    "_key": "csk074",
+    "service": "Fallout episodes",
+    "result": "partly",
+    "note": "Buffered every 3 to 5 minutes on the Retreat Sundeck until I gave up."
+   }
+  ]
+ },
+ "portsTake": "The late night in Aruba is what made this route. Four days before sailing, Celebrity swapped a sea day for the Silhouette's first visit to Cabo Rojo and moved Aruba from 8 AM to 5 PM to 1 PM to 11 PM. Don't prepay anything ashore that you can't cancel.",
+ "itinerary": [
+  {
+   "_type": "itineraryDay",
+   "_key": "csk075",
+   "day": 1,
+   "port": "Fort Lauderdale (Port Everglades)",
+   "stopType": "embarkation",
+   "depart": "4:00 PM"
+  },
+  {
+   "_type": "itineraryDay",
+   "_key": "csk076",
+   "day": 2,
+   "port": "Sea Day",
+   "stopType": "sea"
+  },
+  {
+   "_type": "itineraryDay",
+   "_key": "csk077",
+   "day": 3,
+   "port": "Cabo Rojo, Dominican Republic",
+   "stopType": "docked",
+   "arrive": "11:00 AM",
+   "depart": "5:00 PM",
+   "tip": "A lot at the port is free, including the pools, the lazy river and the tuk-tuks to and from the ship when they're running. Bahía de las Águilas, the beach people talk about, isn't next to the pier. You get there by road and then boat, and tours run about four to five hours. With a six-hour stop, pick the beach trip or a slow day at the port."
+  },
+  {
+   "_type": "itineraryDay",
+   "_key": "csk078",
+   "day": 4,
+   "port": "Oranjestad, Aruba",
+   "stopType": "docked",
+   "arrive": "1:00 PM",
+   "depart": "11:00 PM",
+   "whatWeDid": "We were still ashore after dark, with the ship lit up behind us and hours to go before it left.",
+   "tip": "Do the beach first and save downtown for the evening, since it's a 5 to 10 minute walk from the dock. Eagle Beach is about 10 minutes by car, and Palm Beach is a little past that. The Line 10 bus runs to both for $2.60 a ride from the station across from the terminal."
+  },
+  {
+   "_type": "itineraryDay",
+   "_key": "csk079",
+   "day": 5,
+   "port": "Sea Day",
+   "stopType": "sea"
+  },
+  {
+   "_type": "itineraryDay",
+   "_key": "csk080",
+   "day": 6,
+   "port": "Grand Turk, Turks and Caicos",
+   "stopType": "docked",
+   "arrive": "7:00 AM",
+   "depart": "4:00 PM",
+   "excursionType": "onboard",
+   "whatWeDid": "We stayed on the ship and had a quiet, sea-day-style morning.",
+   "tip": "If you get off, you walk right off the pier onto the beach, and there's a large pool at the cruise center. Walk about half a mile north toward the cargo pier for more space. Some loungers are free and others are paid, so check first, and agree on a taxi price before heading to Cockburn Town."
+  },
+  {
+   "_type": "itineraryDay",
+   "_key": "csk081",
+   "day": 7,
+   "port": "Sea Day",
+   "stopType": "sea"
+  },
+  {
+   "_type": "itineraryDay",
+   "_key": "csk082",
+   "day": 8,
+   "port": "Sea Day",
+   "stopType": "sea"
+  },
+  {
+   "_type": "itineraryDay",
+   "_key": "csk083",
+   "day": 9,
+   "port": "Cape Liberty (Bayonne, New Jersey)",
+   "stopType": "debarkation",
+   "arrive": "7:00 AM",
+   "whatWeDid": "We came into New York Harbor in heavy fog. The fog horn started at 3:40 AM, and by 5:52 AM we were passing the Statue of Liberty and the Manhattan skyline.",
+   "tip": "Be up well before the 7 AM arrival if you want to see the Statue of Liberty."
+  }
+ ],
+ "gettingThere": {
+  "airport": "Fort Lauderdale (FLL)",
+  "terminal": "Terminal 25"
+ },
+ "embarkation": {
+  "boardedAt": "11:45 AM",
+  "tips": [
+   "Retreat guests get their own lounge at the Port Everglades terminal, with a breakfast buffet. We spent a few minutes there while checking in and boarded around 11:45 AM."
+  ]
+ },
+ "debarkation": {
+  "tips": [
+   "Cape Liberty is the worst cruise terminal experience we've had. Bags were backed up, the lines ran outside and the rideshare pickup was jammed.",
+   "There was only one ship in port and a single car lane, and it still took almost an hour to leave. If you're flying out of Newark the same day, leave a lot more time than you think you need."
+  ]
+ },
+ "wifi": {
+  "usage": "both",
+  "plan": "premium",
+  "planName": "Premium Wi-Fi (Starlink)",
+  "includedDevices": "1",
+  "devices": "2",
+  "pricePaid": 279.92,
+  "bookedWhen": "pre-cruise",
+  "verdict": "slow",
+  "verdictNote": "We got a little over 3 Mbps down on our first sea day. Email, Slack and phone apps connected fine. Zoom was a struggle, our work VPN was blocked most of the time, the Ring camera was painfully slow and a simple npm install took forever. My phone was noticeably faster on port days.",
+  "testPostUrl": "https://www.meetthewhytes.com/guide/celebrity-silhouette-wifi-speed-tests-may-2026"
+ },
+ "positives": [
+  "The Retreat Sundeck was much quieter than the main pool deck, with chairs you can actually get.",
+  "Luminae was included with no surcharge, and dinner never felt repetitive across 8 nights.",
+  "The butler brought morning coffee and sorted our dinner reservations, which changed the pace of the trip.",
+  "Suite 1233 gave us a separate bedroom, plenty of closet space and 96 Captain's Club points.",
+  "The acrobatic show was a standout, and The Retreat holds mezzanine seats until 5 minutes before showtime.",
+  "Staying in Aruba until 11 PM meant we could be ashore after dark instead of rushing back by 4 or 5 PM.",
+  "Sailing past the Statue of Liberty and the Manhattan skyline in the fog was worth the early alarm.",
+  "The Wi-Fi was fine for email and chat, and better than older cruise ship internet."
+ ],
+ "negatives": [
+  "There was no working outlet or USB port by the bed, which got old fast over 8 nights.",
+  "The soaking tub takes up space the bathroom needed for a bigger counter.",
+  "The Retreat Lounge has no ocean views, even though the public Library and Sky Lounge do.",
+  "Getting off at Cape Liberty was the worst cruise terminal experience we've had.",
+  "Celebrity swapped a sea day for Cabo Rojo and moved our Aruba hours four days before sailing.",
+  "The suite only includes Wi-Fi for 1 device per guest, so we paid $279.92 to add 2 more."
+ ],
+ "verdict": [
+  {
+   "_type": "block",
+   "_key": "csv084",
+   "style": "normal",
+   "markDefs": [],
+   "children": [
+    {
+     "_type": "span",
+     "_key": "css085",
+     "marks": [],
+     "text": "Our first Retreat sailing was 12 nights on the Celebrity Millennium, and we wanted to see how it held up on a different class of ship. For us, on this sailing, it was worth it, with caveats. Compared to a standard veranda cabin, the difference is significant. The Retreat Sundeck, Luminae and the butler service changed the pace of the trip, and the suite gave us real space. The frustrations were the outlets, the bathroom layout, a Retreat Lounge with no view and a rough morning at Cape Liberty. At full retail, this is a serious spend. We'd book it again on a repositioning rate, or with points or perks to bring the price down."
+    }
+   ]
+  }
+ ],
+ "wouldSailAgain": "conditional",
+ "wouldSailAgainNote": "On a repositioning rate, or with points or perks.",
+ "bookItIf": [
+  "You can get The Retreat on a repositioning rate, with points or with stacked promos.",
+  "You want a quiet pool deck and included table-service meals.",
+  "You collect Captain's Club points."
+ ],
+ "skipItIf": [
+  "You need fast Wi-Fi for video calls or a work VPN.",
+  "You expect the suite lounge to have an ocean view.",
+  "You have a tight same-day flight out of Newark."
+ ],
+ "bestFor": [
+  "couples",
+  "foodies",
+  "loyalty"
+ ],
+ "comparisons": [
+  {
+   "_type": "comparison",
+   "_key": "csk089",
+   "otherShip": "Celebrity Millennium (The Retreat)",
+   "rows": [
+    {
+     "_type": "comparisonRow",
+     "_key": "csk086",
+     "metric": "Retreat Lounge",
+     "thisShip": "No ocean views",
+     "otherShip": "Windows and direct outdoor access",
+     "edge": "Millennium"
+    },
+    {
+     "_type": "comparisonRow",
+     "_key": "csk087",
+     "metric": "Ship feel",
+     "thisShip": "Noticeably larger and more polished",
+     "otherShip": "Older and smaller",
+     "edge": "Silhouette"
+    },
+    {
+     "_type": "comparisonRow",
+     "_key": "csk088",
+     "metric": "Our sailing",
+     "thisShip": "8 nights",
+     "otherShip": "12 nights"
+    }
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "_type": "faq",
+   "_key": "csk090",
+   "question": "Is The Retreat worth it on Celebrity Silhouette?",
+   "answer": "For us, yes, on a repositioning rate. You get the Retreat Sundeck, Luminae, butler service and held theater seats. At full retail for 8 nights it's a serious spend, so the math works better with promos, points or perks."
+  },
+  {
+   "_type": "faq",
+   "_key": "csk091",
+   "question": "How big is a Celebrity Suite on Celebrity Silhouette?",
+   "answer": "Our Celebrity Suite, cabin 1233, was 394 sq ft inside plus a 105 sq ft balcony. It has a separate bedroom, a king bed and a marble bathroom with a soaking tub and shower combo."
+  },
+  {
+   "_type": "faq",
+   "_key": "csk092",
+   "question": "What is the difference between a Sky Suite and an Aqua Sky Suite?",
+   "answer": "The Aqua Sky Suite adds AquaClass spa access and has a slightly different layout. The Retreat perks are the same in both, and so are the 8 Captain's Club points per night. If the spa is a priority, the Aqua version is worth the step up."
+  },
+  {
+   "_type": "faq",
+   "_key": "csk093",
+   "question": "Can you work remotely from Celebrity Silhouette?",
+   "answer": "If your job is mostly email and chat, you can get by. We got a little over 3 Mbps down on a sea day, video calls were a struggle and our work VPN was blocked most of the time. If you need big downloads or you're in video meetings all day, don't plan on it."
+  },
+  {
+   "_type": "faq",
+   "_key": "csk094",
+   "question": "How many devices does The Retreat Wi-Fi cover?",
+   "answer": "One device per guest, so two for the cabin. We added a Premium plan for 2 more devices before sailing for $279.92."
+  },
+  {
+   "_type": "faq",
+   "_key": "csk095",
+   "question": "Can you see the Statue of Liberty when you sail into Cape Liberty?",
+   "answer": "Yes. Our ship was due in at 7 AM, and we passed the Statue of Liberty and the Manhattan skyline by 5:52 AM, so set an early alarm."
+  },
+  {
+   "_type": "faq",
+   "_key": "csk096",
+   "question": "How bad is disembarkation at Cape Liberty?",
+   "answer": "Ours was the worst we've had. Bags were backed up, lines ran outside, and it took almost an hour to leave with only one ship in port. Leave plenty of extra time if you're flying out of Newark the same day."
+  }
+ ],
+ "seoExcerpt": "Celebrity Silhouette Celebrity Suite 1233 review: The Retreat, every Luminae dish we rated, Wi-Fi tests, Aruba at night and what we paid.",
+ "tags": [
+  "Celebrity Cruises",
+  "Celebrity Silhouette",
+  "The Retreat",
+  "Celebrity Suite",
+  "Luminae",
+  "Cruise Review",
+  "Fort Lauderdale cruise",
+  "Cape Liberty",
+  "2026 cruise",
+  "Cabin 1233",
+  "Cruise suite"
+ ],
+ "relatedGuides": [
+  {
+   "_type": "reference",
+   "_key": "csr097",
+   "_ref": "4e133111-3d35-4c73-a7b9-68dfa9bd0749"
+  }
+ ]
+}
