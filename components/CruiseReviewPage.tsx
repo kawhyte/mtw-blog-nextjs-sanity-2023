@@ -128,6 +128,7 @@ function CruiseReviewPageContent({
       <BreadcrumbStructuredData
         items={[
           { name: 'Home', url: '/' },
+          { name: 'Cruises', url: '/cruises' },
           { name: shipName, url: path },
         ]}
       />
@@ -145,7 +146,12 @@ function CruiseReviewPageContent({
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5 shrink-0" />
-            <span>Cruises</span>
+            <Link
+              href="/cruises"
+              className="transition-colors hover:text-foreground"
+            >
+              Cruises
+            </Link>
             <ChevronRight className="h-3.5 w-3.5 shrink-0" />
             <span className="line-clamp-1 text-foreground">{shipName}</span>
           </nav>
