@@ -11,6 +11,7 @@ import {
   BOOKED_WHEN,
   CROWD,
   CROWD_AGE,
+  cruiseCost,
   DRESS_CODE,
   DRESS_UP_NIGHTS,
   EXCURSION,
@@ -26,8 +27,9 @@ import {
   WIFI_VERDICT,
 } from 'lib/cruiseFormat'
 import type { CruiseReview } from 'lib/sanity.queries'
-import { Check, Plane, Tv, Wifi, X } from 'lucide-react'
+import { Check, ChevronDown, Plane, Tv, Wifi, X } from 'lucide-react'
 import Link from 'next/link'
+import { type ReactNode, useState } from 'react'
 
 import {
   Bullets,
@@ -36,6 +38,7 @@ import {
   CruiseSection,
   Eyebrow,
   Fact,
+  FoldCard,
   has,
   OurTake,
   Pill,
@@ -43,14 +46,14 @@ import {
   SectionVideos,
 } from './parts'
 
-type Props = { review: CruiseReview }
+type Props = { review: CruiseReview; photos?: ReactNode }
 
 const num = (n?: number) =>
   typeof n === 'number' ? n.toLocaleString('en-US') : null
 
 // ── Ship & vibe ──────────────────────────────────────────────
 
-export function ShipSection({ review }: Props) {
+export function ShipSection({ review, photos }: Props) {
   const f = review.shipFacts
   // Ship facts only show once someone has checked them against sources
   const facts = f?.factsChecked
@@ -85,6 +88,7 @@ export function ShipSection({ review }: Props) {
 
   return (
     <CruiseSection id="ship" title="Ship & vibe">
+      {photos}
       <div
         className={`grid gap-5 ${facts.length && hasVibe ? 'lg:grid-cols-[3fr_2fr]' : ''}`}
       >
@@ -177,7 +181,7 @@ const quiet = (above?: string, below?: string) => {
   return null
 }
 
-export function CabinSection({ review }: Props) {
+export function CabinSection({ review, photos }: Props) {
   const c = review.cabin ?? {}
   const noise = quiet(c.noiseAbove, c.noiseBelow)
   const facts = [
@@ -275,6 +279,7 @@ export function CabinSection({ review }: Props) {
       scoreLabel="Cabin score"
     >
       <OurTake text={review.cabinTake} />
+      {photos}
       <div
         className={`grid items-start gap-5 ${isShort ? 'lg:grid-cols-[minmax(0,1fr)_270px]' : ''}`}
       >
@@ -295,19 +300,26 @@ export function CabinSection({ review }: Props) {
       {(has(c.tips) || hasPerks) && (
         <div className="grid items-start gap-5 md:grid-cols-2">
           {has(c.tips) && (
-            <Card tone="amber">
-              <CardTitle>Cabin tips</CardTitle>
+            <FoldCard
+              tone="amber"
+              title="Cabin tips"
+              aside={`${c.tips!.length} tips`}
+            >
               <Bullets items={c.tips} />
-            </Card>
+            </FoldCard>
           )}
           {hasPerks && (
-            <Card>
-              <CardTitle>
-                {perks?.program
-                  ? `${perks.program.split(':').pop()?.trim()} perks`
-                  : 'Cabin perks'}
-                {review.cabinType ? ` (${review.cabinType})` : ''}
-              </CardTitle>
+            <FoldCard
+              title={
+                <>
+                  {perks?.program
+                    ? `${perks.program.split(':').pop()?.trim()} perks`
+                    : 'Cabin perks'}
+                  {review.cabinType ? ` (${review.cabinType})` : ''}
+                </>
+              }
+              aside="What is included, and what is not"
+            >
               <div className="grid gap-4 sm:grid-cols-2">
                 {has(perks?.included) && (
                   <div>
@@ -326,7 +338,7 @@ export function CabinSection({ review }: Props) {
                   </div>
                 )}
               </div>
-            </Card>
+            </FoldCard>
           )}
         </div>
       )}
@@ -358,11 +370,7 @@ function ShortPlayer({ url, title }: { url: string; title: string }) {
 
 export function CostSection({ review }: Props) {
   const items = review.costItems ?? []
-  const total = items.reduce((sum, i) => sum + (i.amount || 0), 0)
-  const perNight =
-    total && review.guests && review.nights
-      ? Math.round(total / review.guests / review.nights)
-      : null
+  const { total, perNight } = cruiseCost(review)
   const audit = review.inclusionAudit
   const packages = review.packageComparisons ?? []
   if (
@@ -446,10 +454,13 @@ export function CostSection({ review }: Props) {
               <PackageCard key={p._key} pkg={p} />
             ))}
             {has(review.moneyTips) && (
-              <Card tone="amber">
-                <CardTitle>Money-saving tips</CardTitle>
+              <FoldCard
+                tone="amber"
+                title="Money-saving tips"
+                aside={`${review.moneyTips!.length} tips`}
+              >
                 <Bullets items={review.moneyTips} />
-              </Card>
+              </FoldCard>
             )}
           </div>
         )}
@@ -457,16 +468,22 @@ export function CostSection({ review }: Props) {
       {(has(audit?.frictionFree) || has(audit?.traps)) && (
         <div className="grid items-start gap-5 md:grid-cols-2">
           {has(audit?.frictionFree) && (
-            <Card tone="green">
-              <CardTitle>Free and worth it</CardTitle>
+            <FoldCard
+              tone="green"
+              title="Free and worth it"
+              aside={`${audit!.frictionFree!.length} things`}
+            >
               <Bullets items={audit!.frictionFree} />
-            </Card>
+            </FoldCard>
           )}
           {has(audit?.traps) && (
-            <Card tone="red">
-              <CardTitle>Money traps</CardTitle>
+            <FoldCard
+              tone="red"
+              title="Money traps"
+              aside={`${audit!.traps!.length} to watch for`}
+            >
               <Bullets items={audit!.traps} />
-            </Card>
+            </FoldCard>
           )}
         </div>
       )}
@@ -540,7 +557,14 @@ function PackageCard({ pkg }: { pkg: Pkg }) {
 
 // ── Activities, sports, crowds and Wi-Fi ─────────────────────
 
-export function ActivitiesSection({ review }: Props) {
+type Attraction = NonNullable<CruiseReview['attractions']>[number]
+
+const attractionCost = (a: Attraction) => {
+  if (a.cost !== 'extra') return 'Included'
+  return a.price ? `${money(a.price)} per person` : 'Extra cost'
+}
+
+export function ActivitiesSection({ review, photos }: Props) {
   const shows = review.shows ?? []
   const attractions = (review.attractions ?? []).filter(
     (a) => a.tried !== false,
@@ -597,42 +621,49 @@ export function ActivitiesSection({ review }: Props) {
       scoreLabel="Entertainment score"
     >
       <OurTake text={review.entertainmentTake} />
+      {photos}
       {(shows.length > 0 || attractions.length > 0) && (
-        <div className="grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid items-start gap-2.5 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
           {shows.map((s) => (
-            <Card key={s._key} tone="plain">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <b className="font-heading-family text-lg">{s.name}</b>
-                {s.arriveEarly && (
+            <FoldCard
+              key={s._key}
+              tone="plain"
+              title={s.name}
+              foldable={!!(s.note || s.arriveEarly)}
+              aside={s.venue}
+              badge={
+                s.arriveEarly && (
                   <Pill className="border border-amber-200 bg-amber-50 text-amber-900">
                     Arrive {s.arriveEarly} early
                   </Pill>
-                )}
-              </div>
+                )
+              }
+            >
               {s.venue && (
-                <div className="text-sm text-muted-foreground">{s.venue}</div>
+                <div className="-mt-2 hidden text-sm text-muted-foreground md:block">
+                  {s.venue}
+                </div>
               )}
               {s.note && (
                 <p className="mt-2 text-base leading-relaxed">{s.note}</p>
               )}
-            </Card>
+            </FoldCard>
           ))}
           {attractions.map((a) => (
-            <Card key={a._key} tone="plain">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <b className="font-heading-family text-lg">{a.name}</b>
-                <Pill className="bg-primary-soft-background text-foreground">
-                  {a.cost === 'extra'
-                    ? a.price
-                      ? `${money(a.price)} per person`
-                      : 'Extra cost'
-                    : 'Included'}
+            <FoldCard
+              key={a._key}
+              tone="plain"
+              title={a.name}
+              foldable={!!a.note}
+              aside={attractionCost(a)}
+              badge={
+                <Pill className="hidden bg-primary-soft-background text-foreground md:inline-flex">
+                  {attractionCost(a)}
                 </Pill>
-              </div>
-              {a.note && (
-                <p className="mt-2 text-base leading-relaxed">{a.note}</p>
-              )}
-            </Card>
+              }
+            >
+              {a.note && <p className="text-base leading-relaxed">{a.note}</p>}
+            </FoldCard>
           ))}
         </div>
       )}
@@ -668,18 +699,21 @@ export function ActivitiesSection({ review }: Props) {
         </div>
       )}
       {(hot.length > 0 || review.crowdsTake) && (
-        <Card>
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-            <h3 className="text-lg font-extrabold md:text-title">
-              Crowds: where and when
-            </h3>
-            {typeof flow === 'number' && (
+        <FoldCard
+          title="Crowds: where and when"
+          aside={hot
+            .map((h) => h.place)
+            .slice(0, 3)
+            .join(', ')}
+          badge={
+            typeof flow === 'number' && (
               <div className="flex items-center gap-2 text-sm font-bold">
                 <ScoreCircle score={flow} size="sm" />
                 Ship flow score
               </div>
-            )}
-          </div>
+            )
+          }
+        >
           {review.crowdsTake && (
             <p className="mb-3 text-base leading-relaxed">
               {review.crowdsTake}
@@ -708,7 +742,7 @@ export function ActivitiesSection({ review }: Props) {
               ))}
             </div>
           )}
-        </Card>
+        </FoldCard>
       )}
       {has(review.reservationTips) && (
         <Card tone="amber">
@@ -769,13 +803,44 @@ function WifiCard({ wifi }: { wifi: NonNullable<CruiseReview['wifi']> }) {
 
 // ── Ports & logistics ────────────────────────────────────────
 
+/** One port day's story: folded on phones, always open from tablets up */
+function DayNotes({
+  label,
+  port,
+  children,
+}: {
+  label: string
+  port?: string
+  children: ReactNode
+}) {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className="-mb-2 flex min-h-11 items-center gap-1 text-sm font-bold text-primary md:hidden"
+      >
+        {open ? 'Hide' : label}
+        {port && <span className="sr-only"> in {port}</span>}
+        <ChevronDown
+          className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`}
+          aria-hidden="true"
+        />
+      </button>
+      <div className={`md:block ${open ? '' : 'hidden'}`}>{children}</div>
+    </>
+  )
+}
+
 const STOP_TONE: Record<string, string> = {
   overnight: 'text-orange-900',
   docked: 'text-success',
   tendered: 'text-blue-800',
 }
 
-export function PortsSection({ review }: Props) {
+export function PortsSection({ review, photos }: Props) {
   const days = review.itinerary ?? []
   const g = review.gettingThere
   const emb = review.embarkation
@@ -797,6 +862,7 @@ export function PortsSection({ review }: Props) {
       scoreLabel="Itinerary score"
     >
       <OurTake text={review.portsTake} />
+      {photos}
       <div
         className={`grid items-start gap-5 ${days.length && hasLogistics ? 'lg:grid-cols-[3fr_2fr]' : ''}`}
       >
@@ -840,22 +906,29 @@ export function PortsSection({ review }: Props) {
                           </span>
                         )}
                       </div>
-                      {d.whatWeDid && (
-                        <p className="mt-1.5 text-base leading-relaxed">
-                          <b>
-                            What we did
-                            {d.excursionType
-                              ? ` (${EXCURSION[d.excursionType]?.toLowerCase()})`
-                              : ''}
-                            :
-                          </b>{' '}
-                          {d.whatWeDid}
-                        </p>
-                      )}
-                      {d.tip && (
-                        <p className="mt-1.5 rounded-lg bg-amber-50 px-3 py-2 text-sm leading-relaxed">
-                          <b>Tip:</b> {d.tip}
-                        </p>
+                      {(d.whatWeDid || d.tip) && (
+                        <DayNotes
+                          label={d.whatWeDid ? 'What we did' : 'Our tip'}
+                          port={d.port}
+                        >
+                          {d.whatWeDid && (
+                            <p className="mt-1.5 text-base leading-relaxed">
+                              <b>
+                                What we did
+                                {d.excursionType
+                                  ? ` (${EXCURSION[d.excursionType]?.toLowerCase()})`
+                                  : ''}
+                                :
+                              </b>{' '}
+                              {d.whatWeDid}
+                            </p>
+                          )}
+                          {d.tip && (
+                            <p className="mt-1.5 rounded-lg bg-amber-50 px-3 py-2 text-sm leading-relaxed">
+                              <b>Tip:</b> {d.tip}
+                            </p>
+                          )}
+                        </DayNotes>
                       )}
                       {d.tenderWait && (
                         <div className="mt-1.5">
@@ -874,11 +947,21 @@ export function PortsSection({ review }: Props) {
         {hasLogistics && (
           <div className="flex min-w-0 flex-col gap-5">
             {(g?.airport || g?.terminal) && (
-              <Card tone="plain">
-                <CardTitle>
-                  <Plane className="h-5 w-5" aria-hidden="true" />
-                  Getting to the ship
-                </CardTitle>
+              <FoldCard
+                tone="plain"
+                title={
+                  <>
+                    <Plane className="h-5 w-5" aria-hidden="true" />
+                    Getting to the ship
+                  </>
+                }
+                aside={[
+                  g?.airport,
+                  g?.transferMinutes && `${g.transferMinutes} min to the port`,
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+              >
                 <div className="grid grid-cols-2 gap-3">
                   {g?.airport && <Fact label="Fly into" value={g.airport} />}
                   {g?.transfer && (
@@ -908,11 +991,19 @@ export function PortsSection({ review }: Props) {
                     {g.whyThisAirport}
                   </p>
                 )}
-              </Card>
+              </FoldCard>
             )}
             {(emb?.lines || deb?.minutesToExit || boardTips.length > 0) && (
-              <Card tone="plain">
-                <CardTitle>Boarding and getting off</CardTitle>
+              <FoldCard
+                tone="plain"
+                title="Boarding and getting off"
+                aside={[
+                  deb?.minutesToExit &&
+                    `Off the ship in ${deb.minutesToExit} min`,
+                ]
+                  .filter(Boolean)
+                  .join('')}
+              >
                 <div className="grid grid-cols-2 gap-3">
                   {emb?.lines && (
                     <Fact
@@ -949,7 +1040,7 @@ export function PortsSection({ review }: Props) {
                     <Bullets items={boardTips} />
                   </div>
                 )}
-              </Card>
+              </FoldCard>
             )}
           </div>
         )}

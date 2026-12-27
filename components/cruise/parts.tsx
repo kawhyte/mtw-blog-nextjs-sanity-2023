@@ -1,8 +1,10 @@
+import SanityImage from 'components/SanityImage'
 import { scoreCircleClass, scoreTextClass } from 'components/ui/score-circle'
 import { calculateRating } from 'lib/calculateRating'
 import type { CruiseReview } from 'lib/sanity.queries'
 import { youtubeEmbed } from 'lib/youtubeEmbed'
-import type { ReactNode } from 'react'
+import { ChevronDown } from 'lucide-react'
+import { type ReactNode, useId, useState } from 'react'
 
 // Small building blocks shared by the cruise review sections
 
@@ -239,5 +241,136 @@ export function SectionVideos({
         )
       })}
     </div>
+  )
+}
+
+/**
+ * A card that starts folded on phones (tap the title to open it) and is
+ * always open from tablets up. The text stays in the page either way.
+ */
+export function FoldCard({
+  tone = 'bold',
+  title,
+  aside,
+  badge,
+  foldable = true,
+  children,
+}: {
+  tone?: keyof typeof CARD_TONES
+  title: ReactNode
+  /** Phones only: small line under the title, e.g. "6 tips" */
+  aside?: ReactNode
+  /** A pill or score: beside the title, or on phones above the open text */
+  badge?: ReactNode
+  /** false when there is nothing more to open, so phones show just the title */
+  foldable?: boolean
+  children: ReactNode
+}) {
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  const heading = (
+    <span className="min-w-0 flex-1">
+      <span className="font-heading-family flex items-center gap-2">
+        {title}
+      </span>
+      {aside && (
+        <span className="block text-sm font-normal text-muted-foreground">
+          {aside}
+        </span>
+      )}
+    </span>
+  )
+  return (
+    <div className={`min-w-0 rounded-2xl md:p-5 ${CARD_TONES[tone]}`}>
+      <h3 className="text-lg font-extrabold md:hidden">
+        {foldable ? (
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={id}
+            onClick={() => setOpen((o) => !o)}
+            className="flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left"
+          >
+            {heading}
+            <ChevronDown
+              className={`h-5 w-5 shrink-0 text-primary transition-transform ${open ? 'rotate-180' : ''}`}
+              aria-hidden="true"
+            />
+          </button>
+        ) : (
+          <span className="flex min-h-14 items-center px-4 py-3">
+            {heading}
+          </span>
+        )}
+      </h3>
+      <div className="hidden flex-wrap items-start justify-between gap-x-3 md:flex">
+        <CardTitle>{title}</CardTitle>
+        {badge}
+      </div>
+      <div
+        id={id}
+        className={`px-4 pb-4 md:block md:p-0 ${open ? '' : 'hidden'}`}
+      >
+        {badge && <div className="mb-2 md:hidden">{badge}</div>}
+        {children}
+      </div>
+    </div>
+  )
+}
+
+export interface SectionPhoto {
+  _key?: string
+  alt?: string
+  caption?: string
+  asset?: { _id?: string; _ref?: string }
+}
+
+/** Photos from the gallery for one section; phones swipe, tablets up get a row */
+export function SectionPhotos({
+  photos,
+  onOpen,
+}: {
+  photos: SectionPhoto[]
+  onOpen: () => void
+}) {
+  // One lonely photo looks like a mistake, so a section needs two
+  if (photos.length < 2) return null
+  return (
+    <ul
+      className="scrollbar-hide -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 md:mx-0 md:grid md:gap-4 md:overflow-visible md:px-0"
+      style={{
+        gridTemplateColumns: `repeat(${Math.max(photos.length, 3)}, minmax(0, 1fr))`,
+      }}
+    >
+      {photos.map((p, i) => (
+        <li
+          key={p._key ?? i}
+          className="w-[72vw] shrink-0 snap-start md:w-auto"
+        >
+          <button
+            type="button"
+            onClick={onOpen}
+            aria-label={`${p.caption || p.alt || 'Photo'}. Open all photos`}
+            className="group block w-full text-left"
+          >
+            <span className="block aspect-[4/3] overflow-hidden rounded-2xl border-[3px] border-border-bold bg-border-bold">
+              <SanityImage
+                image={p as any}
+                width={800}
+                height={600}
+                alt={p.alt || ''}
+                sizes="(min-width: 768px) 33vw, 72vw"
+                className="h-full w-full object-cover"
+              />
+            </span>
+            {p.caption && (
+              <span className="mt-2 block text-sm text-muted-foreground group-hover:text-foreground">
+                {p.caption}
+              </span>
+            )}
+          </button>
+        </li>
+      ))}
+    </ul>
   )
 }
