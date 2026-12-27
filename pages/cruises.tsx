@@ -86,6 +86,7 @@ export default function Page(props: PageProps) {
           noun="sailings"
           hideEmptyKindTabs
           rowsFrom={ROWS_FROM}
+          favouritePills={1}
         />
         <Footer />
       </Layout>
