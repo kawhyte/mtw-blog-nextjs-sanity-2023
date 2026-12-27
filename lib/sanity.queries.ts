@@ -1577,6 +1577,8 @@ export interface ArenaHighlightCard {
   revisits?: any[]
   displayRating?: {
     average: string
+    /** Unrounded average, used to rank arenas the same way /arenas does */
+    averageRaw?: number
     textRating: string
     color: string
   }

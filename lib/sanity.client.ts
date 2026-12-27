@@ -434,8 +434,12 @@ export async function getVisitedArenaCards(): Promise<ArenaHighlightCard[]> {
     if (!results) return []
     const { getArenaDisplayRating } = await import('utils/arena/arenaUtils')
     return results.map((arena) => {
-      const { average, textRating, color } = getArenaDisplayRating(arena as any)
-      return { ...arena, displayRating: { average, textRating, color } }
+      const { average, averageRaw, textRating, color } =
+        getArenaDisplayRating(arena as any)
+      return {
+        ...arena,
+        displayRating: { average, averageRaw, textRating, color },
+      }
     })
   } catch (error) {
     console.error('Error fetching visited arenas:', error)
