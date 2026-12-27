@@ -3,11 +3,14 @@ import PreviewIndexPage from 'components/PreviewIndexPage'
 import {
   freshFromTheRoad,
   pickHeroArenas,
+  questProgress,
   toHomeArena,
   toHomeGear,
 } from 'lib/homeData'
 import { topFavourites } from 'lib/reviewListing'
 import {
+  getArenasToGo,
+  getCruiseListing,
   getFoodListing,
   getGuideListing,
   getHotelListing,
@@ -55,16 +58,27 @@ export const getStaticProps: GetStaticProps<
 > = async (ctx) => {
   const { preview = false, previewData = {} } = ctx
 
-  const [settings, arenaCards, hotels, food, guides, gear, youtube] =
-    await Promise.all([
-      getSettings(),
-      getVisitedArenaCards(),
-      getHotelListing(),
-      getFoodListing(),
-      getGuideListing(),
-      getTravelEssentialPosts(),
-      fetchChannelVideos(process.env.YOUTUBE_CHANNEL_ID || DEFAULT_CHANNEL_ID),
-    ])
+  const [
+    settings,
+    arenaCards,
+    arenasToGo,
+    hotels,
+    food,
+    guides,
+    cruises,
+    gear,
+    youtube,
+  ] = await Promise.all([
+    getSettings(),
+    getVisitedArenaCards(),
+    getArenasToGo(),
+    getHotelListing(),
+    getFoodListing(),
+    getGuideListing(),
+    getCruiseListing(),
+    getTravelEssentialPosts(),
+    fetchChannelVideos(process.env.YOUTUBE_CHANNEL_ID || DEFAULT_CHANNEL_ID),
+  ])
 
   // Long videos come from the channel; the old curated playlist is the backup
   const youtubeVideos =
@@ -78,15 +92,17 @@ export const getStaticProps: GetStaticProps<
     props: {
       settings,
       heroArenas: pickHeroArenas(arenas),
+      quest: questProgress(arenas.length, arenasToGo),
       latestArenas: arenas.slice(0, 8),
       counts: {
         arenas: arenas.length,
         hotels: hotels.length,
         food: food.length,
         guides: guides.length,
+        cruises: cruises.length,
         gear: gear.length,
       },
-      fresh: freshFromTheRoad(hotels, food, guides),
+      fresh: freshFromTheRoad(hotels, food, guides, cruises),
       favouriteHotels: topFavourites(hotels),
       favouriteFood: topFavourites(food),
       gear: toHomeGear(gear),

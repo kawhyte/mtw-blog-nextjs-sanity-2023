@@ -1344,6 +1344,7 @@ export const cruiseListingQuery = groq`
     lineTier,
     nights,
     sailingDate,
+    "postedAt": coalesce(publishedAt, _updatedAt),
     "coverImage": coalesce(coverImage, heroPhotos[0]) { asset, hotspot, crop },
     cruiseRating
   }
@@ -1517,6 +1518,11 @@ export const visitedArenasHighlightQuery = groq`
       }
     }
   }
+`
+
+// Arenas still to visit, for the quest progress in the homepage hero
+export const arenasToGoQuery = groq`
+  *[_type == "arenas" && visited != true] | order(name asc) { location }
 `
 
 export interface ArenaHighlightCard {

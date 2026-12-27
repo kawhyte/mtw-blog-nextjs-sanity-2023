@@ -11,12 +11,20 @@ export interface RawCruiseListingRow {
   lineTier?: string
   nights?: number
   sailingDate?: string
+  postedAt?: string
   coverImage?: ListingItem['coverImage']
   cruiseRating?: Record<string, number | undefined>
 }
 
+export interface CruiseListingItem extends ListingItem {
+  /** Publish date, or the last edit when none is set; `date` is the sailing */
+  postedAt: string | null
+}
+
 /** Cruises for /cruises, scored like the cruise review page */
-export function buildCruiseListing(rows: RawCruiseListingRow[]): ListingItem[] {
+export function buildCruiseListing(
+  rows: RawCruiseListingRow[],
+): CruiseListingItem[] {
   return rows
     .filter((row) => row.title && row.slug)
     .map((row) => {
@@ -35,6 +43,7 @@ export function buildCruiseListing(rows: RawCruiseListingRow[]): ListingItem[] {
             .join(' · ') || null,
         kind: row.lineTier ?? null,
         date: row.sailingDate ?? null,
+        postedAt: row.postedAt ?? null,
         coverImage: row.coverImage ?? null,
         rating: score
           ? {
