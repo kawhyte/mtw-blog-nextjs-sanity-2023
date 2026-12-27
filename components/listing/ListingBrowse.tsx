@@ -86,8 +86,8 @@ export default function ListingBrowse({
   const tab = tabs.find((t) => t.key === queryType) ?? tabs[0]
 
   // Whytes' favourites = the top 12 by score (this replaced the old "Our
-  // Top Picks" pages). Ranked #1-#12 in their row/tab; the same 12 get the
-  // white pill everywhere else.
+  // Top Picks" pages). Ranked #1-#12 in their row/tab; everywhere else only
+  // our #1 gets the white "Whytes' favourite" pill.
   const favourites = useMemo(() => topFavourites(items), [items])
   const rankOf = useMemo(
     () => new Map(favourites.map((item, i) => [item._id, i + 1])),
