@@ -1,3 +1,4 @@
+import type { CruiseListingItem } from './cruiseListing'
 import type { GuideListingItem } from './guideListing'
 import type { ListingItem } from './reviewListing'
 import type { ArenaHighlightCard, Essential } from './sanity.queries'
@@ -15,13 +16,21 @@ export interface HomeArena extends ListingItem {
   sharp: boolean
 }
 
-export type FreshKind = 'hotel' | 'food' | 'guide'
+export type FreshKind = 'hotel' | 'food' | 'guide' | 'cruise'
 
 /** One of the newest posts for "Fresh from the road" */
 export interface FreshItem {
   kind: FreshKind
   item: ListingItem
   readMinutes: number | null
+}
+
+/** How far along the arena quest is */
+export interface HomeQuest {
+  visited: number
+  total: number
+  /** Cities still to go, e.g. ["New Orleans"] */
+  toGo: string[]
 }
 
 export interface HomeGear {
@@ -105,13 +114,35 @@ export function pickHeroArenas(arenas: HomeArena[]): HomeArena[] {
   return withPhotos.slice(0, 3)
 }
 
-/** The newest hotel, food and guide posts, newest first */
+/** Quest progress for the hero; null when the arenas to go didn't load */
+export function questProgress(
+  visited: number,
+  toGo: { location?: string }[] | null,
+): HomeQuest | null {
+  if (!toGo || visited === 0) return null
+  const cities = toGo
+    .map((arena) => arena.location?.split(',')[0].trim())
+    .filter((city): city is string => !!city)
+  return {
+    visited,
+    total: visited + toGo.length,
+    toGo: [...new Set(cities)],
+  }
+}
+
+/** The newest hotel, food, cruise and guide posts, newest first */
 export function freshFromTheRoad(
   hotels: ListingItem[],
   food: ListingItem[],
   guides: GuideListingItem[],
+  cruises: CruiseListingItem[],
   limit = 8,
 ): FreshItem[] {
+  // Only the latest sailing: cruise reviews get edited for months, and the
+  // older ones would keep jumping back into the row
+  const cruise = [...cruises].sort((a, b) =>
+    (b.date ?? '').localeCompare(a.date ?? ''),
+  )[0]
   const all: FreshItem[] = [
     ...hotels.map((item) => ({
       kind: 'hotel' as const,
@@ -119,6 +150,9 @@ export function freshFromTheRoad(
       readMinutes: null,
     })),
     ...food.map((item) => ({ kind: 'food' as const, item, readMinutes: null })),
+    ...(cruise
+      ? [{ kind: 'cruise' as const, item: cruise, readMinutes: null }]
+      : []),
     ...guides.map((guide) => ({
       kind: 'guide' as const,
       item: {
@@ -134,9 +168,11 @@ export function freshFromTheRoad(
       readMinutes: guide.readMinutes,
     })),
   ]
-  return all
-    .sort((a, b) => (b.item.date ?? '').localeCompare(a.item.date ?? ''))
-    .slice(0, limit)
+  // A cruise card's date is its sailing, often months before the review goes
+  // up, so it takes its place by when it was posted instead
+  const newest = ({ kind, item }: FreshItem) =>
+    (kind === 'cruise' && cruise?.postedAt) || item.date || ''
+  return all.sort((a, b) => newest(b).localeCompare(newest(a))).slice(0, limit)
 }
 
 export const toHomeGear = (gear: Essential[], limit = 4): HomeGear[] =>

@@ -265,7 +265,10 @@ export default function ArenaQuestHero({ arenas }: ArenaQuestHeroProps) {
           <div className="flex items-end justify-between gap-9 lg:gap-10">
             <div className="flex min-w-0 flex-col gap-2 md:gap-2.5">
               <h1 className="font-heading-family text-section font-extrabold leading-[1.06] tracking-tight text-foreground md:text-page">
-                Every <span className="text-primary">NBA &amp; WNBA</span>{' '}
+                Every{' '}
+                <span className="font-heading-family text-primary">
+                  NBA &amp; WNBA
+                </span>{' '}
                 arena, visited and ranked
               </h1>
               <p className="text-base leading-relaxed text-muted-foreground lg:text-base">

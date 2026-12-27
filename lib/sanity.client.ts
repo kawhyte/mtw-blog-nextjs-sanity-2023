@@ -1,5 +1,9 @@
 import { cityKey, placeCityKey } from 'lib/cityMatch'
-import { buildCruiseListing, type RawCruiseListingRow } from 'lib/cruiseListing'
+import {
+  buildCruiseListing,
+  type CruiseListingItem,
+  type RawCruiseListingRow,
+} from 'lib/cruiseListing'
 import type { DiningType } from 'lib/foodDining'
 import {
   buildFoodListing,
@@ -32,6 +36,7 @@ import {
   arenaQuery,
   arenasInLocationQuery,
   arenaSlugsQuery,
+  arenasToGoQuery,
   cityLocationsQuery,
   type CityPageData,
   cityPageQuery,
@@ -307,7 +312,7 @@ export async function getFoodListing(): Promise<ListingItem[]> {
 }
 
 /** Every published cruise review as a lean card list for /cruises (see lib/cruiseListing). */
-export async function getCruiseListing(): Promise<ListingItem[]> {
+export async function getCruiseListing(): Promise<CruiseListingItem[]> {
   if (!client) return []
   try {
     const rows = await client.fetch<RawCruiseListingRow[]>(cruiseListingQuery)
@@ -405,6 +410,17 @@ export async function getCityPageData(
   } catch (error) {
     console.error(`Error fetching city page data for "${location}":`, error)
     return empty
+  }
+}
+
+/** Arenas still to visit; null (not an empty list) when the fetch fails */
+export async function getArenasToGo(): Promise<{ location?: string }[] | null> {
+  if (!client) return null
+  try {
+    return await client.fetch<{ location?: string }[]>(arenasToGoQuery)
+  } catch (error) {
+    console.error('Error fetching arenas still to go:', error)
+    return null
   }
 }
 

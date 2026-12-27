@@ -8,7 +8,7 @@ import HomeVideos from 'components/home/HomeVideos'
 import IndexPageHead from 'components/IndexPageHead'
 import ListingCard, { monthFormatter } from 'components/listing/ListingCard'
 import SwipeRow from 'components/listing/SwipeRow'
-import type { FreshItem, HomeArena, HomeGear } from 'lib/homeData'
+import type { FreshItem, HomeArena, HomeGear, HomeQuest } from 'lib/homeData'
 import type { ListingItem } from 'lib/reviewListing'
 import type { Settings } from 'lib/sanity.queries'
 import type { YoutubeVideo } from 'lib/youtube'
@@ -23,6 +23,8 @@ export interface IndexPageProps {
   loading?: boolean
   settings: Settings
   heroArenas?: HomeArena[]
+  /** Left out when the arenas still to go couldn't be loaded */
+  quest?: HomeQuest | null
   latestArenas?: HomeArena[]
   counts?: HomeCounts
   fresh?: FreshItem[]
@@ -40,6 +42,7 @@ const NO_COUNTS: HomeCounts = {
   hotels: 0,
   food: 0,
   guides: 0,
+  cruises: 0,
   gear: 0,
 }
 
@@ -47,6 +50,7 @@ const FRESH: Record<FreshItem['kind'], { label: string; path: string }> = {
   hotel: { label: 'Hotel', path: '/hotel' },
   food: { label: 'Food', path: '/food' },
   guide: { label: 'Guide', path: '/guide' },
+  cruise: { label: 'Cruise', path: '/cruise' },
 }
 
 const month = (date: string | null) =>
@@ -57,6 +61,7 @@ export default function IndexPage({
   loading,
   settings,
   heroArenas = [],
+  quest,
   latestArenas = [],
   counts = NO_COUNTS,
   fresh = [],
@@ -77,7 +82,7 @@ export default function IndexPage({
         </Head>
 
         <BlogHeader level={1} />
-        <HomeHero arenas={heroArenas} />
+        <HomeHero arenas={heroArenas} quest={quest} />
 
         <div className="container mx-auto flex max-w-7xl flex-col gap-12 px-4 py-7 md:gap-16 md:px-6 md:py-10">
           <HomeQuickLinks counts={counts} />
@@ -109,7 +114,7 @@ export default function IndexPage({
             <SwipeRow
               id="fresh"
               title="Fresh from the road"
-              subtitle="New hotel, food and guide posts."
+              subtitle="New hotel, food, cruise and guide posts."
             >
               {fresh.map(({ kind, item, readMinutes }) => (
                 <ListingCard
