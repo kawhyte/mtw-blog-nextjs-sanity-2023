@@ -1,6 +1,6 @@
 import PaginationComponent from 'components/PaginationComponent'
 import type { ListingItem } from 'lib/reviewListing'
-import { FAVOURITES_COUNT, topFavourites } from 'lib/reviewListing'
+import { topFavourites } from 'lib/reviewListing'
 import { LayoutGrid, LucideIcon, Star } from 'lucide-react'
 import { useRouter } from 'next/router'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -38,8 +38,6 @@ export interface ListingBrowseProps {
   hideEmptyKindTabs?: boolean
   /** Show the swipe rows only once there are this many reviews, so a short list doesn't repeat the same cards */
   rowsFrom?: number
-  /** How many of the top scorers get the "Whytes' favourite" pill; the favourites row/tab still ranks the top 12 */
-  favouritePills?: number
 }
 
 const ALL = 'all'
@@ -63,7 +61,6 @@ export default function ListingBrowse({
   noun,
   hideEmptyKindTabs = false,
   rowsFrom = 0,
-  favouritePills = FAVOURITES_COUNT,
 }: ListingBrowseProps) {
   const router = useRouter()
   const [page, setPage] = useState(1)
@@ -89,8 +86,8 @@ export default function ListingBrowse({
   const tab = tabs.find((t) => t.key === queryType) ?? tabs[0]
 
   // Whytes' favourites = the top 12 by score (this replaced the old "Our
-  // Top Picks" pages). Ranked #1-#12 in their row/tab; the same 12 get the
-  // white pill everywhere else, unless `favouritePills` sets a lower cut-off.
+  // Top Picks" pages). Ranked #1-#12 in their row/tab; everywhere else only
+  // our #1 gets the white "Whytes' favourite" pill.
   const favourites = useMemo(() => topFavourites(items), [items])
   const rankOf = useMemo(
     () => new Map(favourites.map((item, i) => [item._id, i + 1])),
@@ -125,20 +122,16 @@ export default function ListingBrowse({
   const card = (
     item: ListingItem,
     opts: { inRow?: boolean; showRank?: boolean; priority?: boolean } = {},
-  ) => {
-    const rank = rankOf.get(item._id)
-    const showBadge = rank && (opts.showRank || rank <= favouritePills)
-    return (
-      <ListingCard
-        key={item._id}
-        item={item}
-        href={`${itemPath}/${item.slug}`}
-        kindLabel={kindLabelOf(item)}
-        rank={showBadge ? rank : undefined}
-        {...opts}
-      />
-    )
-  }
+  ) => (
+    <ListingCard
+      key={item._id}
+      item={item}
+      href={`${itemPath}/${item.slug}`}
+      kindLabel={kindLabelOf(item)}
+      rank={rankOf.get(item._id)}
+      {...opts}
+    />
+  )
 
   return (
     <>

@@ -23,7 +23,7 @@ interface ListingCardProps {
   href: string
   /** Readable label for `item.kind` ("Luxury", "Dine-in", …) */
   kindLabel?: string | null
-  /** Set when the item is one of the Whytes' favourites (top 12 by score) */
+  /** Place in the Whytes' favourites (top 12 by score); #1 gets the white pill */
   rank?: number
   /** Show the #1-#12 badge (favourites row/tab) instead of the white pill */
   showRank?: boolean
@@ -81,18 +81,17 @@ export default function ListingCard({
             className="h-full w-full object-cover group-hover:scale-[1.03]"
           />
         )}
-        {rank &&
-          (showRank ? (
-            <span
-              className={`absolute left-2.5 top-2.5 flex h-8 min-w-8 items-center justify-center rounded-full px-2 text-xs font-black shadow ${getRankBadgeStyle(rank)}`}
-            >
-              #{rank}
-            </span>
-          ) : (
-            <span className="absolute left-2.5 top-2.5 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-foreground shadow">
-              Whytes’ favourite
-            </span>
-          ))}
+        {rank && showRank ? (
+          <span
+            className={`absolute left-2.5 top-2.5 flex h-8 min-w-8 items-center justify-center rounded-full px-2 text-xs font-black shadow ${getRankBadgeStyle(rank)}`}
+          >
+            #{rank}
+          </span>
+        ) : rank === 1 ? (
+          <span className="absolute left-2.5 top-2.5 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-foreground shadow">
+            Whytes’ favourite
+          </span>
+        ) : null}
         {!!item.revisitCount && (
           <span className="absolute bottom-2.5 left-2.5 flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-foreground shadow">
             <RefreshCw className="h-3 w-3" aria-hidden="true" />
