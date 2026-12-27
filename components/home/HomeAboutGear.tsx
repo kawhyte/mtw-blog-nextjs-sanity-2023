@@ -51,7 +51,7 @@ export default function HomeAboutGear({
   return (
     <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
       <section className="flex flex-col gap-5 rounded-3xl border-2 border-border bg-primary-soft-background p-6 md:gap-6 md:p-10">
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 max-[359px]:flex-wrap">
           {DUO.map((person) => (
             <div
               key={person.name}
