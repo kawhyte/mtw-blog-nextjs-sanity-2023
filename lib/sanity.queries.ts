@@ -952,6 +952,28 @@ export const globalSearchQuery = groq`
     _score,
     "title": name,
     "_contentType": "arena"
+  },
+  "cruises": *[_type == "cruiseReview" && (!defined(publishedAt) || publishedAt <= now()) &&
+    [title, shipName, cruiseLine, itineraryName, region, departurePort] match $terms
+  ] | score(
+    boost(shipName match $terms, 3),
+    boost(title match $terms, 2),
+    boost(cruiseLine match $terms, 2),
+    itineraryName match $terms,
+    region match $terms,
+    departurePort match $terms
+  ) | order(_score desc, sailingDate desc)[0...${SEARCH_RESULT_LIMIT}] {
+    _id,
+    title,
+    "slug": slug.current,
+    shipName,
+    cruiseLine,
+    nights,
+    "date": sailingDate,
+    "coverImage": coalesce(coverImage, heroPhotos[0]) { asset, hotspot, crop },
+    cruiseRating,
+    _score,
+    "_contentType": "cruise"
   }
 }`
 
@@ -967,18 +989,29 @@ export const toSearchWords = (query: string): string[] =>
 export const toSearchTerms = (query: string): string[] =>
   toSearchWords(query).map((word) => `${word}*`)
 
-// Tiny title-only query for the nav search box's as-you-type suggestions.
+// Small query for the nav search box's as-you-type suggestions. Matches the
+// name or the city (so "chicago" finds United Center), plus a cruise's ship
+// and line. Arenas get a boost: the arena quest is what most people search for.
 export const searchSuggestionsQuery = groq`
   *[(
-    (_type in ["hotelReview", "foodReview", "guide"] && (!defined(publishedAt) || publishedAt <= now())) ||
+    (_type in ["hotelReview", "foodReview", "guide", "cruiseReview"] && (!defined(publishedAt) || publishedAt <= now())) ||
     (_type == "arenas" && visited == true)
-  ) && (title match $terms || name match $terms)]
-  | score(boost(title match $terms, 2), boost(name match $terms, 2), location match $terms)
-  | order(_score desc, date desc)[0...6] {
+  ) && [title, name, location, shipName, cruiseLine] match $terms]
+  | score(
+    boost(title match $terms, 2),
+    boost(name match $terms, 2),
+    boost(shipName match $terms, 2),
+    cruiseLine match $terms,
+    location match $terms,
+    boost(_type == "arenas", 3)
+  )
+  | order(_score desc, coalesce(date, sailingDate) desc)[0...6] {
     _id,
     _type,
-    "title": coalesce(title, name),
+    "title": coalesce(shipName, title, name),
     location,
+    cruiseLine,
+    nights,
     "slug": slug.current
   }
 `
