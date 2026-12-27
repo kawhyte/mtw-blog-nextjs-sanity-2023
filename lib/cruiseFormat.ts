@@ -210,22 +210,26 @@ export const EXCURSION: Record<string, string> = {
 
 export const WIFI_VERDICT: Record<
   string,
-  { label: string; className: string }
+  { label: string; className: string; tone: 'success' | 'amber' | 'red' }
 > = {
   great: {
     label: 'Great',
+    tone: 'success',
     className: 'bg-green-50 text-success border-green-200',
   },
   good: {
     label: 'Good',
+    tone: 'success',
     className: 'bg-green-50 text-success border-green-200',
   },
   slow: {
     label: 'Slow',
+    tone: 'amber',
     className: 'bg-amber-50 text-amber-900 border-amber-200',
   },
   unusable: {
     label: 'Unusable',
+    tone: 'red',
     className: 'bg-red-50 text-destructive border-red-200',
   },
 }

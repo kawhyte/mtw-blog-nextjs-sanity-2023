@@ -576,9 +576,7 @@ export function ActivitiesSection({ review, photos }: Props) {
   const sportsFacts = [
     game && [
       'Watching games',
-      [game.league, game.venue && `at ${game.venue.split(' ')[0]}`]
-        .filter(Boolean)
-        .join(' '),
+      [game.league, game.venue && `at ${game.venue}`].filter(Boolean).join(' '),
       undefined,
     ],
     court?.available !== undefined && [
@@ -762,9 +760,11 @@ function WifiCard({ wifi }: { wifi: NonNullable<CruiseReview['wifi']> }) {
     : wifi.plan && WIFI_PLAN[wifi.plan]
   const provider = wifi.planName?.match(/\((.*)\)/)?.[1]
   return (
-    <Card tone="success">
+    <Card tone={verdict?.tone ?? 'plain'}>
       <div className="mb-3 flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-green-50 text-success">
+        <span
+          className={`flex h-10 w-10 items-center justify-center rounded-xl border ${verdict?.className ?? 'border-border bg-muted'}`}
+        >
           <Wifi className="h-5 w-5" aria-hidden="true" />
         </span>
         <div>
