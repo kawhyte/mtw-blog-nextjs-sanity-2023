@@ -26,15 +26,21 @@ const FILTER_MIN = 6
 // Sit-down venue types that earn a big card once we rated what we ate there
 const SIT_DOWN = ['specialty', 'main-dining', 'exclusive', 'experience']
 
+// Walk-up venue types: nothing to book, even when they cost extra
+const WALK_UP = ['cafe', 'casual', 'buffet', 'bar', 'room-service']
+
 /**
  * Restaurants worth planning for get big cards with dish ratings and menus:
  * anything extra cost or a cabin perk, plus included sit-down restaurants
  * with a Best Dish or rated dishes (on lines like Virgin, everything is
- * included). Cafes, quick bites, buffets and bars stay small cards.
+ * included). Cafes, quick bites, buffets and bars stay small cards, unless
+ * they cost extra and have dishes to show, which only big cards can.
  */
 function isPlanned(v: CruiseDiningVenue) {
-  if (v.cost === 'extra' || v.cost === 'cabin-perk') return true
-  const rated = !!v.bestDish || (v.dishes ?? []).some((d) => d.name)
+  const hasDishes = (v.dishes ?? []).some((d) => d.name)
+  if (v.cost === 'extra' || v.cost === 'cabin-perk')
+    return hasDishes || !WALK_UP.includes(v.venueType ?? '')
+  const rated = !!v.bestDish || hasDishes
   return rated && SIT_DOWN.includes(v.venueType ?? '')
 }
 
@@ -53,7 +59,8 @@ export default function CruiseDining({ review }: { review: CruiseReview }) {
   const shown = venues.filter(
     (v) => filter === 'all' || (v.cost ?? 'included') === filter,
   )
-  const planned = shown.filter(isPlanned)
+  const planned = shown.filter((v) => isPlanned(v) && v.worthIt !== 'skip')
+  const skipped = shown.filter((v) => isPlanned(v) && v.worthIt === 'skip')
   const everyday = shown.filter((v) => !isPlanned(v))
   const chips: [Filter, string, number][] = (
     [
@@ -103,17 +110,23 @@ export default function CruiseDining({ review }: { review: CruiseReview }) {
             Restaurants worth planning for
           </h3>
           <p className="mt-1 text-sm text-muted-foreground">
-            Sit-down restaurants we rated, plus anything that costs extra. Book
+            Sit-down restaurants we tried, including any that cost extra. Book
             these on day one.
           </p>
-          {/* Two stacked columns, so a tall open card leaves no gap beside it */}
-          <div className="mt-4 gap-6 md:columns-2">
-            {planned.map((v) => (
-              <div key={v._key} className="mb-2.5 break-inside-avoid md:mb-6">
-                <VenueCard venue={v} cabin={review.cabinType} />
-              </div>
-            ))}
-          </div>
+          <VenueCards venues={planned} cabin={review.cabinType} />
+        </div>
+      )}
+
+      {skipped.length > 0 && (
+        <div>
+          <h3 className="text-lg font-extrabold md:text-title">
+            {skipped.length === 1 ? 'One we’d skip' : 'Ones we’d skip'}
+          </h3>
+          <p className="mt-1 text-sm text-muted-foreground">
+            We tried {skipped.length === 1 ? 'it' : 'them'} so you don’t have to
+            use a booking on {skipped.length === 1 ? 'it' : 'them'}.
+          </p>
+          <VenueCards venues={skipped} cabin={review.cabinType} />
         </div>
       )}
 
@@ -123,7 +136,9 @@ export default function CruiseDining({ review }: { review: CruiseReview }) {
             Everyday spots
           </h3>
           <p className="mt-1 text-sm text-muted-foreground">
-            Included in the fare.
+            {everyday.some((v) => v.cost === 'extra')
+              ? 'Included in the fare unless a price is shown.'
+              : 'Included in the fare.'}
           </p>
           <div className="mt-4 grid items-start gap-2.5 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
             {everyday.map((v) => (
@@ -138,14 +153,19 @@ export default function CruiseDining({ review }: { review: CruiseReview }) {
                     )}
                   </>
                 }
-                aside={v.venueType && VENUE_TYPE[v.venueType]}
+                aside={[
+                  v.venueType && VENUE_TYPE[v.venueType],
+                  v.cost === 'extra' && costLabel(v),
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
                 foldable={!!(v.review || v.meals?.length)}
               >
                 <div className="text-sm text-muted-foreground md:-mt-3">
                   {[
                     v.venueType && VENUE_TYPE[v.venueType],
                     v.meals?.join(', '),
-                    'Included',
+                    costLabel(v, review.cabinType),
                   ]
                     .filter(Boolean)
                     .join(' · ')}
@@ -184,6 +204,33 @@ function costLabel(v: CruiseDiningVenue, cabin?: string) {
   if (v.cost === 'extra')
     return v.price ? `${money(v.price)} per person` : 'Extra cost'
   return 'Included'
+}
+
+/** Two stacked columns, so a tall open card leaves no gap beside it */
+function VenueCards({
+  venues,
+  cabin,
+}: {
+  venues: CruiseDiningVenue[]
+  cabin?: string
+}) {
+  return (
+    <div className="mt-4 gap-6 md:columns-2">
+      {venues.map((v) => (
+        <div key={v._key} className="mb-2.5 break-inside-avoid md:mb-6">
+          <VenueCard venue={v} cabin={cabin} />
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/** "8 dishes we rated", or "8 dishes we tried, 1 rated" when some have no score */
+function dishCount(dishes: NonNullable<CruiseDiningVenue['dishes']>) {
+  const rated = dishes.filter((d) => typeof d.rating === 'number').length
+  const total = `${dishes.length} ${dishes.length === 1 ? 'dish' : 'dishes'} we`
+  if (rated === dishes.length) return `${total} rated`
+  return rated ? `${total} tried, ${rated} rated` : `${total} tried`
 }
 
 function VenueCard({
@@ -343,8 +390,7 @@ function VenueCard({
                       : 'bg-card hover:bg-muted'
                   }`}
                 >
-                  {dishes.length} {dishes.length === 1 ? 'dish' : 'dishes'} we
-                  rated
+                  {dishCount(dishes)}
                   <ChevronDown
                     className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`}
                     aria-hidden="true"
