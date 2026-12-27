@@ -1,6 +1,6 @@
 import type { CruiseListingItem } from './cruiseListing'
 import type { GuideListingItem } from './guideListing'
-import type { ListingItem } from './reviewListing'
+import { FAVOURITES_COUNT, type ListingItem } from './reviewListing'
 import type { ArenaHighlightCard, Essential } from './sanity.queries'
 
 /*
@@ -95,6 +95,33 @@ export const toHomeArena = (arena: ArenaHighlightCard): HomeArena => {
     ratingColor: arena.displayRating?.color ?? null,
     sharp: height >= LEAD_MIN_HEIGHT && width >= LEAD_MIN_WIDTH,
   }
+}
+
+/** An arena with its place in the /arenas rankings */
+export interface RankedArena extends HomeArena {
+  rank: number
+}
+
+/**
+ * The top 12 arenas for "Whytes' favourites", ranked like /arenas: by the
+ * unrounded score, with exactly equal scores sharing a rank.
+ */
+export const topArenas = (cards: ArenaHighlightCard[]): RankedArena[] => {
+  const scored = cards
+    .map((card) => ({
+      arena: toHomeArena(card),
+      score: card.displayRating?.averageRaw ?? 0,
+    }))
+    .filter(({ arena, score }) => arena.rating && score > 0)
+    .sort((a, b) => b.score - a.score)
+  const ranked: RankedArena[] = []
+  scored.forEach(({ arena, score }, index) => {
+    const prev = scored[index - 1]
+    const rank =
+      prev && Math.abs(prev.score - score) < 1e-9 ? ranked[index - 1].rank : index + 1
+    ranked.push({ ...arena, rank })
+  })
+  return ranked.slice(0, FAVOURITES_COUNT)
 }
 
 const shuffle = <T>(items: T[]) => {

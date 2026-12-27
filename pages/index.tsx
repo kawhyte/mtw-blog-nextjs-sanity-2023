@@ -6,6 +6,7 @@ import {
   questProgress,
   toHomeArena,
   toHomeGear,
+  topArenas,
 } from 'lib/homeData'
 import { topFavourites } from 'lib/reviewListing'
 import {
@@ -103,6 +104,7 @@ export const getStaticProps: GetStaticProps<
         gear: gear.length,
       },
       fresh: freshFromTheRoad(hotels, food, guides, cruises),
+      favouriteArenas: topArenas(arenaCards),
       favouriteHotels: topFavourites(hotels),
       favouriteFood: topFavourites(food),
       gear: toHomeGear(gear),

@@ -8,7 +8,13 @@ import HomeVideos from 'components/home/HomeVideos'
 import IndexPageHead from 'components/IndexPageHead'
 import ListingCard, { monthFormatter } from 'components/listing/ListingCard'
 import SwipeRow from 'components/listing/SwipeRow'
-import type { FreshItem, HomeArena, HomeGear, HomeQuest } from 'lib/homeData'
+import type {
+  FreshItem,
+  HomeArena,
+  HomeGear,
+  HomeQuest,
+  RankedArena,
+} from 'lib/homeData'
 import type { ListingItem } from 'lib/reviewListing'
 import type { Settings } from 'lib/sanity.queries'
 import type { YoutubeVideo } from 'lib/youtube'
@@ -28,6 +34,7 @@ export interface IndexPageProps {
   latestArenas?: HomeArena[]
   counts?: HomeCounts
   fresh?: FreshItem[]
+  favouriteArenas?: RankedArena[]
   favouriteHotels?: ListingItem[]
   favouriteFood?: ListingItem[]
   gear?: HomeGear[]
@@ -65,6 +72,7 @@ export default function IndexPage({
   latestArenas = [],
   counts = NO_COUNTS,
   fresh = [],
+  favouriteArenas = [],
   favouriteHotels = [],
   favouriteFood = [],
   gear = [],
@@ -137,7 +145,11 @@ export default function IndexPage({
             </SwipeRow>
           )}
 
-          <HomeFavourites hotels={favouriteHotels} food={favouriteFood} />
+          <HomeFavourites
+            arenas={favouriteArenas}
+            hotels={favouriteHotels}
+            food={favouriteFood}
+          />
 
           <HomeAboutGear gear={gear} gearCount={counts.gear} />
 
