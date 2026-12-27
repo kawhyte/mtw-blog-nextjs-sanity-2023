@@ -23,7 +23,7 @@ interface ListingCardProps {
   href: string
   /** Readable label for `item.kind` ("Luxury", "Dine-in", …) */
   kindLabel?: string | null
-  /** Place in the Whytes' favourites (top 12 by score); #1 gets the white pill */
+  /** Place in the Whytes' favourites (top 12 by score); #1 gets the white "Top Pick" pill */
   rank?: number
   /** Show the #1-#12 badge (favourites row/tab) instead of the white pill */
   showRank?: boolean
@@ -89,7 +89,7 @@ export default function ListingCard({
           </span>
         ) : rank === 1 ? (
           <span className="absolute left-2.5 top-2.5 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-foreground shadow">
-            Whytes’ favourite
+            Whytes’ Top Pick
           </span>
         ) : null}
         {!!item.revisitCount && (

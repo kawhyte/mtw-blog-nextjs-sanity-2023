@@ -33,7 +33,6 @@ interface NBAArenaCardProps {
   highlightWords?: string[]
 }
 
-
 /**
  * NBA Arena Card Component - Optimized with React.memo
  * Prevents unnecessary re-renders when parent components update
@@ -97,16 +96,16 @@ const Arenas = React.memo(
               />
             )}
 
-            {/* Compact rank badge */}
+            {/* Compact rank badge; the full "Whytes’ Top Pick" is wider than the 96px photo */}
             {rank != null && (
               <span
                 className={`absolute left-1.5 top-1.5 z-20 flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-xs font-black ${getRankBadgeStyle(rank)}`}
                 role="status"
                 aria-label={
-                  rank === 1 ? 'Best Arena' : `Arena rank: ${rank}`
+                  rank === 1 ? 'Whytes’ Top Pick' : `Arena rank: ${rank}`
                 }
               >
-                {rank === 1 ? 'Best' : `#${rank}`}
+                {rank === 1 ? 'Top Pick' : `#${rank}`}
               </span>
             )}
           </div>
@@ -177,10 +176,10 @@ const Arenas = React.memo(
                 className={`absolute left-3 top-3 z-30 flex min-h-[28px] items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ${getRankBadgeStyle(rank)}`}
                 role="status"
                 aria-label={
-                  rank === 1 ? 'Best Arena ranking' : `Arena rank: ${rank}`
+                  rank === 1 ? 'Whytes’ Top Pick' : `Arena rank: ${rank}`
                 }
               >
-                {rank === 1 ? 'Best Arena' : `#${rank}`}
+                {rank === 1 ? 'Whytes’ Top Pick' : `#${rank}`}
               </div>
             )}
 

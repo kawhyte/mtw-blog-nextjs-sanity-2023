@@ -87,7 +87,7 @@ export default function ListingBrowse({
 
   // Whytes' favourites = the top 12 by score (this replaced the old "Our
   // Top Picks" pages). Ranked #1-#12 in their row/tab; everywhere else only
-  // our #1 gets the white "Whytes' favourite" pill.
+  // our #1 gets the white "Whytes' Top Pick" pill.
   const favourites = useMemo(() => topFavourites(items), [items])
   const rankOf = useMemo(
     () => new Map(favourites.map((item, i) => [item._id, i + 1])),
