@@ -3,7 +3,7 @@ import { scoreCircleClass, scoreTextClass } from 'components/ui/score-circle'
 import { calculateRating } from 'lib/calculateRating'
 import type { CruiseReview } from 'lib/sanity.queries'
 import { youtubeEmbed } from 'lib/youtubeEmbed'
-import { ChevronDown } from 'lucide-react'
+import { AlertTriangle, Check, ChevronDown, Lightbulb } from 'lucide-react'
 import { type ReactNode, useId, useState } from 'react'
 
 // Small building blocks shared by the cruise review sections
@@ -72,14 +72,14 @@ export function CruiseSection({
   children: ReactNode
 }) {
   return (
-    <section id={id} className="scroll-mt-32 pt-12 md:pt-16">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-border-bold pb-4">
+    <section id={id} className="scroll-mt-32 pt-14 md:pt-24">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-border-bold pb-4 md:mb-8">
         <h2 className="text-section font-extrabold md:text-page">{title}</h2>
         {typeof score === 'number' && scoreLabel && (
           <ScoreWithLabel score={score} label={scoreLabel} />
         )}
       </div>
-      <div className="flex flex-col gap-5 md:gap-6">{children}</div>
+      <div className="flex flex-col gap-8 md:gap-10">{children}</div>
     </section>
   )
 }
@@ -112,28 +112,50 @@ export function Eyebrow({
   )
 }
 
+/*
+ * Only "bold" (money, comparisons) is a box. Everything else is an open
+ * group under a thin rule, so the section reads as one page instead of a
+ * wall of cards. A tone shows only as the coloured icon in its title.
+ */
 const CARD_TONES = {
-  bold: 'border-[3px] border-border-bold bg-card',
-  plain: 'border-2 border-border bg-card',
-  dashed: 'border-[3px] border-dashed border-muted-foreground bg-card',
-  green: 'border-2 border-green-200 bg-green-50',
-  red: 'border-2 border-red-200 bg-red-50',
-  amber: 'border-2 border-amber-200 bg-amber-50',
-  success: 'border-[3px] border-success bg-card',
+  bold: 'rounded-2xl border-[3px] border-border-bold bg-card p-4 md:p-5',
+  open: 'border-t-2 border-border pt-4',
 }
+
+export type CardTone = 'bold' | 'plain' | 'green' | 'red' | 'amber'
+
+const boxed = (tone: CardTone) => tone === 'bold'
+
+const TONE_ICON: Record<CardTone, ReactNode> = {
+  bold: null,
+  plain: null,
+  green: <Check className="h-5 w-5 shrink-0 text-success" aria-hidden="true" />,
+  red: (
+    <AlertTriangle
+      className="h-5 w-5 shrink-0 text-destructive"
+      aria-hidden="true"
+    />
+  ),
+  amber: (
+    <Lightbulb className="h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
+  ),
+}
+
+/** The coloured icon that stands in for a tinted box */
+export const toneIcon = (tone: CardTone) => TONE_ICON[tone]
 
 export function Card({
   tone = 'bold',
   className = '',
   children,
 }: {
-  tone?: keyof typeof CARD_TONES
+  tone?: CardTone
   className?: string
   children: ReactNode
 }) {
   return (
     <div
-      className={`min-w-0 rounded-2xl p-4 md:p-5 ${CARD_TONES[tone]} ${className}`}
+      className={`min-w-0 ${boxed(tone) ? CARD_TONES.bold : CARD_TONES.open} ${className}`}
     >
       {children}
     </div>
@@ -158,7 +180,7 @@ export function Fact({
   sub?: ReactNode
 }) {
   return (
-    <div className="min-w-0 rounded-xl border-2 border-border bg-card px-4 py-3">
+    <div className="min-w-0 border-t border-border pt-2.5">
       <Eyebrow>{label}</Eyebrow>
       <div className="font-heading-family mt-1 text-lg font-extrabold leading-snug">
         {value}
@@ -249,14 +271,14 @@ export function SectionVideos({
  * always open from tablets up. The text stays in the page either way.
  */
 export function FoldCard({
-  tone = 'bold',
+  tone = 'plain',
   title,
   aside,
   badge,
   foldable = true,
   children,
 }: {
-  tone?: keyof typeof CARD_TONES
+  tone?: CardTone
   title: ReactNode
   /** Phones only: small line under the title, e.g. "6 tips" */
   aside?: ReactNode
@@ -268,9 +290,11 @@ export function FoldCard({
 }) {
   const [open, setOpen] = useState(false)
   const id = useId()
+  const icon = toneIcon(tone)
   const heading = (
     <span className="min-w-0 flex-1">
       <span className="font-heading-family flex items-center gap-2">
+        {icon}
         {title}
       </span>
       {aside && (
@@ -281,7 +305,14 @@ export function FoldCard({
     </span>
   )
   return (
-    <div className={`min-w-0 rounded-2xl md:p-5 ${CARD_TONES[tone]}`}>
+    // Phones: a plain tap row. Tablets up: an open group (or a box for "bold")
+    <div
+      className={`min-w-0 rounded-2xl border-2 border-border bg-card ${
+        boxed(tone)
+          ? 'md:border-[3px] md:border-border-bold md:p-5'
+          : 'md:rounded-none md:border-0 md:border-t-2 md:bg-transparent md:pt-4'
+      }`}
+    >
       <h3 className="text-lg font-extrabold md:hidden">
         {foldable ? (
           <button
@@ -304,7 +335,10 @@ export function FoldCard({
         )}
       </h3>
       <div className="hidden flex-wrap items-start justify-between gap-x-3 md:flex">
-        <CardTitle>{title}</CardTitle>
+        <CardTitle>
+          {icon}
+          {title}
+        </CardTitle>
         {badge}
       </div>
       <div
