@@ -62,3 +62,16 @@ studio/.env.development
 
 # Claude desktop preview config (recreated automatically when previewing)
 /.claude/launch.json
+
+# Impeccable design context (kept local, like docs/DESIGN_SYSTEM.md)
+/PRODUCT.md
+/DESIGN.md
+/.impeccable/design.json
+.env*
+
+# Local-only working files (Sanity content backups, payloads, design tooling)
+/backups/
+/scripts/payloads/
+/.impeccable/
+/.claude/skills/impeccable/
+/.claude/agents/impeccable-*
