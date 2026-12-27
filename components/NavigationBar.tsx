@@ -77,6 +77,7 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const searchInputRef = useRef<HTMLInputElement>(null)
+  const searchButtonRef = useRef<HTMLButtonElement>(null)
 
   const isActive = (link: NavLink) =>
     link.matches.some((path) => router.pathname.startsWith(path))
@@ -193,6 +194,7 @@ export default function Navbar() {
         {/* Below 1024px: search + menu buttons */}
         <div className="flex items-center gap-2 lg:hidden">
           <button
+            ref={searchButtonRef}
             type="button"
             onClick={openSearch}
             aria-label="Search the site"
@@ -278,7 +280,11 @@ export default function Navbar() {
         </div>
       )}
 
-      <SearchDialog open={isSearchOpen} onOpenChange={setIsSearchOpen} />
+      <SearchDialog
+        open={isSearchOpen}
+        onOpenChange={setIsSearchOpen}
+        returnFocusRef={searchButtonRef}
+      />
     </nav>
   )
 }

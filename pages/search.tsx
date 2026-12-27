@@ -79,7 +79,7 @@ const CountLine = ({ count, noun, query }: { count: number; noun: string; query:
   </h1>
 )
 
-/** All / Arenas / Hotels / Food / Guides, with counts; types with no results are left out */
+/** All / Arenas / Hotels / Food / Cruises / Guides, with counts; types with no results are left out */
 function TypeChips({
   activeType,
   counts,
@@ -235,6 +235,7 @@ const SearchResults = ({ settings, counts }: SearchPageProps) => {
             ...(data?.food || []),
             ...(data?.guides || []),
             ...(data?.arenas || []),
+            ...(data?.cruises || []),
           ]
 
           // Most relevant first; newest first among equally relevant results
@@ -277,6 +278,7 @@ const SearchResults = ({ settings, counts }: SearchPageProps) => {
       arena: 0,
       hotel: 0,
       food: 0,
+      cruise: 0,
       guide: 0,
     }
     items.forEach((item) => {
@@ -331,8 +333,8 @@ const SearchResults = ({ settings, counts }: SearchPageProps) => {
                   Search the site
                 </h1>
                 <p className="hidden text-base text-muted-foreground md:block">
-                  Every arena, hotel, restaurant and guide we&apos;ve written
-                  about.
+                  Every arena, hotel, restaurant, cruise and guide we&apos;ve
+                  written about.
                 </p>
               </div>
             }
@@ -381,7 +383,8 @@ const SearchResults = ({ settings, counts }: SearchPageProps) => {
               </h1>
               <p className="max-w-xl text-base leading-relaxed text-muted-foreground">
                 We haven&apos;t been there yet, or it might be spelled
-                differently. Try a city, a hotel, a restaurant or an arena.
+                differently. Try a city, an arena, a hotel, a restaurant or a
+                cruise ship.
               </p>
             </div>
             <SearchSuggestions counts={counts} />

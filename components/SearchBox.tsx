@@ -1,10 +1,11 @@
 // Site search. Laptops: type straight into the field in the navbar and the
 // suggestions drop down under it (⌘K / Ctrl+K focuses it). Phones and
 // tablets: the search icon opens a full-screen search where the bar becomes
-// the field. As-you-type suggestions come from a tiny title-only query;
+// the field. As-you-type suggestions match names and cities (lib/sanity.queries);
 // Enter without a highlighted suggestion goes to the full /search page.
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { useDebounce } from 'hooks/useDebounce'
+import { cruiseLineName } from 'lib/cruiseFormat'
 import { searchSuggestionsQuery, toSearchTerms } from 'lib/sanity.queries'
 import { sanityClient } from 'lib/sanity.server'
 import { Search, X } from 'lucide-react'
@@ -21,9 +22,11 @@ import HighlightText from './HighlightText'
 
 interface Suggestion {
   _id: string
-  _type: 'hotelReview' | 'foodReview' | 'guide' | 'arenas'
+  _type: 'hotelReview' | 'foodReview' | 'guide' | 'arenas' | 'cruiseReview'
   title: string
   location?: string
+  cruiseLine?: string
+  nights?: number
   slug: string
 }
 
@@ -32,6 +35,7 @@ const SUGGESTION_ROUTES: Record<Suggestion['_type'], string> = {
   foodReview: '/food',
   guide: '/guide',
   arenas: '/arena',
+  cruiseReview: '/cruise',
 }
 
 const SUGGESTION_LABELS: Record<Suggestion['_type'], string> = {
@@ -39,11 +43,23 @@ const SUGGESTION_LABELS: Record<Suggestion['_type'], string> = {
   foodReview: 'Food',
   guide: 'Guide',
   arenas: 'Arena',
+  cruiseReview: 'Cruise',
 }
+
+/** The line under a suggestion's name: the city, or a cruise's line and nights */
+const suggestionDetail = (suggestion: Suggestion) =>
+  suggestion._type === 'cruiseReview'
+    ? [
+        cruiseLineName(suggestion.cruiseLine),
+        suggestion.nights ? `${suggestion.nights} nights` : null,
+      ]
+        .filter(Boolean)
+        .join(' · ')
+    : suggestion.location
 
 const MIN_CHARS = 2
 
-const PLACEHOLDER = 'Search hotels, food, guides or arenas'
+const PLACEHOLDER = 'Search arenas, hotels, food, cruises or guides'
 
 /** The search state and actions shared by the navbar field and the phone screen */
 function useSiteSearch(onDone: () => void) {
@@ -57,6 +73,10 @@ function useSiteSearch(onDone: () => void) {
       : '',
   )
   const [suggestions, setSuggestions] = useState<Suggestion[]>([])
+  // The text the current suggestions (or error) belong to. While it differs
+  // from what's typed, a lookup is pending and the list says "Searching".
+  const [settledFor, setSettledFor] = useState('')
+  const [failed, setFailed] = useState(false)
   // -1 = nothing highlighted; suggestions.length = the "See all results" row
   const [activeIndex, setActiveIndex] = useState(-1)
 
@@ -67,6 +87,8 @@ function useSiteSearch(onDone: () => void) {
       debouncedValue.length >= MIN_CHARS ? toSearchTerms(debouncedValue) : []
     if (terms.length === 0) {
       setSuggestions([])
+      setFailed(false)
+      setSettledFor(debouncedValue)
       return
     }
     let isCurrent = true
@@ -75,17 +97,39 @@ function useSiteSearch(onDone: () => void) {
       .then((data) => {
         if (isCurrent) {
           setSuggestions(data ?? [])
+          setFailed(false)
           setActiveIndex(-1)
+          setSettledFor(debouncedValue)
         }
       })
-      // Suggestions are a nice-to-have; the full search still works
-      .catch((err) => console.error('Search suggestions failed:', err))
+      // Suggestions are a nice-to-have; the full search may still work
+      .catch((err) => {
+        console.error('Search suggestions failed:', err)
+        if (isCurrent) {
+          setSuggestions([])
+          setFailed(true)
+          setSettledFor(debouncedValue)
+        }
+      })
     return () => {
       isCurrent = false
     }
   }, [debouncedValue])
 
-  const showList = value.trim().length >= MIN_CHARS && suggestions.length > 0
+  const trimmed = value.trim()
+  const pending = trimmed.length >= MIN_CHARS && trimmed !== settledFor
+  // Keep the last list on screen while the next lookup runs, so it doesn't flicker
+  const showList = trimmed.length >= MIN_CHARS && suggestions.length > 0
+  const status: 'hint' | 'searching' | 'failed' | 'none' | 'list' =
+    trimmed.length < MIN_CHARS
+      ? 'hint'
+      : showList
+        ? 'list'
+        : pending
+          ? 'searching'
+          : failed
+            ? 'failed'
+            : 'none'
 
   const goToResults = () => {
     const query = value.trim()
@@ -129,6 +173,7 @@ function useSiteSearch(onDone: () => void) {
     activeIndex,
     setActiveIndex,
     showList,
+    status,
     goToResults,
     goToSuggestion,
     handleKeyDown,
@@ -152,7 +197,21 @@ function useSiteSearch(onDone: () => void) {
 
 type SiteSearch = ReturnType<typeof useSiteSearch>
 
-/** Suggestions with type tags, the "See all results" row, or a hint */
+/** What the panel says when there's no list to show */
+function statusText(status: SiteSearch['status'], query: string) {
+  switch (status) {
+    case 'searching':
+      return 'Searching\u2026'
+    case 'failed':
+      return 'Suggestions aren\u2019t loading right now. Press Enter to search the whole site.'
+    case 'none':
+      return `No names or cities match \u201c${query}\u201d. Press Enter to search the review text too.`
+    default:
+      return 'Try a city, an arena, a hotel, a restaurant or a cruise ship.'
+  }
+}
+
+/** Suggestions with type tags, the "See all results" row, or a status line */
 function SuggestionList({ search }: { search: SiteSearch }) {
   const {
     value,
@@ -160,6 +219,7 @@ function SuggestionList({ search }: { search: SiteSearch }) {
     activeIndex,
     setActiveIndex,
     showList,
+    status,
     goToResults,
     goToSuggestion,
     listboxId,
@@ -169,10 +229,11 @@ function SuggestionList({ search }: { search: SiteSearch }) {
 
   if (!showList) {
     return (
-      <p className="px-4 py-4 text-sm text-muted-foreground lg:px-[18px]">
-        {value.trim().length >= MIN_CHARS
-          ? 'Press Enter to see all results.'
-          : 'Try a city, a hotel, a restaurant or an arena.'}
+      <p
+        role="status"
+        className="px-4 py-4 text-sm text-muted-foreground lg:px-[18px]"
+      >
+        {statusText(status, value.trim())}
       </p>
     )
   }
@@ -202,9 +263,9 @@ function SuggestionList({ search }: { search: SiteSearch }) {
             <span className="truncate text-base font-bold text-foreground">
               <HighlightText text={suggestion.title} words={words} />
             </span>
-            {suggestion.location && (
+            {suggestionDetail(suggestion) && (
               <span className="truncate text-sm text-muted-foreground">
-                {suggestion.location}
+                {suggestionDetail(suggestion)}
               </span>
             )}
           </span>
@@ -269,6 +330,11 @@ export function NavSearch({
     <form
       ref={containerRef}
       onSubmit={search.handleSubmit}
+      // Tabbing out of the field (or its clear button) closes the list
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null))
+          setOpen(false)
+      }}
       role="search"
       aria-label="Site search"
       className="relative w-52 shrink-0 xl:w-[300px]"
@@ -375,15 +441,25 @@ function SearchSheet({ onDone }: { onDone: () => void }) {
 export default function SearchDialog({
   open,
   onOpenChange,
+  returnFocusRef,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
+  /** Where focus goes on close; the button that opened it may be gone (phone menu) */
+  returnFocusRef?: RefObject<HTMLElement>
 }) {
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
         <DialogPrimitive.Content
           aria-describedby={undefined}
+          onCloseAutoFocus={(event) => {
+            const target = returnFocusRef?.current
+            if (target) {
+              event.preventDefault()
+              target.focus()
+            }
+          }}
           className="fixed inset-0 z-[60] bg-card outline-none"
         >
           <DialogPrimitive.Title className="sr-only">
