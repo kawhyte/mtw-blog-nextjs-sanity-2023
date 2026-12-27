@@ -17,6 +17,8 @@ interface SwipeRowProps {
   /** The link leaves the site (opens in a new tab) */
   linkExternal?: boolean
   id?: string
+  /** Homepage: bigger title on laptops and more space above the cards */
+  roomy?: boolean
   /** Shown between the header and the cards, e.g. filter chips */
   toolbar?: ReactNode
   children: ReactNode
@@ -37,6 +39,7 @@ export default function SwipeRow({
   linkHref,
   linkExternal = false,
   id,
+  roomy = false,
   toolbar,
   children,
 }: SwipeRowProps) {
@@ -67,12 +70,17 @@ export default function SwipeRow({
     'flex h-10 w-10 items-center justify-center rounded-full border-2 bg-card transition-colors enabled:border-border-bold enabled:text-foreground enabled:hover:bg-muted disabled:cursor-default disabled:border-border disabled:text-muted-foreground/50'
 
   return (
-    <section id={id} className="flex scroll-mt-24 flex-col gap-5">
+    <section
+      id={id}
+      className={`flex scroll-mt-24 flex-col ${roomy ? 'gap-6' : 'gap-5'}`}
+    >
       <div
         className={`flex justify-between gap-4 ${subtitle ? 'items-end' : 'items-center'}`}
       >
-        <div className="flex min-w-0 flex-col gap-1">
-          <h2 className="text-title font-extrabold tracking-tight sm:text-title">
+        <div className={`flex min-w-0 flex-col ${roomy ? 'gap-1.5' : 'gap-1'}`}>
+          <h2
+            className={`text-title font-extrabold tracking-tight ${roomy ? 'md:text-section' : ''}`}
+          >
             {seeAllHref && !linkLabel ? (
               <Link
                 href={seeAllHref}

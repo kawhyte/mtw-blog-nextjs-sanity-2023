@@ -49,7 +49,7 @@ export default function HomeAboutGear({
   gearCount: number
 }) {
   return (
-    <div className="mt-2 grid gap-6 md:mt-4 md:grid-cols-2 md:gap-8">
+    <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
       <section className="flex flex-col gap-5 rounded-3xl border-2 border-border bg-primary-soft-background p-6 md:gap-6 md:p-10">
         <div className="flex items-center gap-4">
           {DUO.map((person) => (
@@ -69,12 +69,14 @@ export default function HomeAboutGear({
                   className="h-[86%] w-[86%] rounded-full object-cover"
                 />
               </span>
-              <span className={`text-sm font-bold ${person.text}`}>
+              <span
+                className={`whitespace-nowrap text-sm font-bold ${person.text}`}
+              >
                 {person.name}
               </span>
             </div>
           ))}
-          <h2 className="ml-2 text-title font-extrabold tracking-tight md:text-title">
+          <h2 className="ml-2 text-title font-extrabold tracking-tight md:text-section">
             Meet the Whytes
           </h2>
         </div>
@@ -123,7 +125,7 @@ export default function HomeAboutGear({
                 className="h-6 w-6 text-foreground"
                 aria-hidden="true"
               />
-              <h2 className="text-title font-extrabold tracking-tight md:text-title">
+              <h2 className="text-title font-extrabold tracking-tight md:text-section">
                 What we pack
               </h2>
             </div>
@@ -144,7 +146,7 @@ export default function HomeAboutGear({
                   href="/essentials"
                   className="flex min-w-0 flex-col gap-1.5 hover:text-primary"
                 >
-                  <span className="flex aspect-square items-center justify-center overflow-hidden rounded-2xl border-2 border-border bg-white">
+                  <span className="flex aspect-square items-center lg:aspect-[3/4] justify-center overflow-hidden rounded-2xl border-2 border-border bg-white">
                     {item.image && (
                       <SanityImage
                         image={item.image}

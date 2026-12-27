@@ -34,7 +34,7 @@ function VideoCard({
 
   return (
     <div
-      className={`flex shrink-0 snap-start flex-col gap-2 ${
+      className={`flex shrink-0 snap-start flex-col gap-3 ${
         vertical
           ? 'w-[42vw] max-w-[200px] sm:w-[180px] md:w-[calc((100%-3.75rem)/4)] md:max-w-none lg:w-[calc((100%-6.25rem)/6)]'
           : 'w-[78vw] max-w-[300px] sm:w-[340px] sm:max-w-none md:w-[calc((100%-2.5rem)/3)]'
@@ -88,7 +88,7 @@ function VideoCard({
 }
 
 /**
- * Newest Shorts, then long videos (the pinned one from Settings first). Both
+ * Long videos (the pinned one from Settings first), then the newest Shorts. Both
  * come from the channel's own feeds, so new uploads show up on their own.
  */
 export default function HomeVideos({
@@ -114,8 +114,22 @@ export default function HomeVideos({
 
   return (
     <>
+      <SwipeRow
+        roomy
+        title="Watch us on YouTube"
+        subtitle="Walking tours, arena visits and trip highlights."
+        linkLabel="Our channel"
+        shortLinkLabel="Channel"
+        linkHref={CHANNEL_URL}
+        linkExternal
+      >
+        {shown.map((video) => (
+          <VideoCard key={video.id} id={video.id} title={video.title} />
+        ))}
+      </SwipeRow>
       {shorts.length > 0 && (
         <SwipeRow
+          roomy
           title="Latest Shorts"
           subtitle="Quick looks at arenas, food and hotels."
           linkLabel="All Shorts"
@@ -133,18 +147,6 @@ export default function HomeVideos({
           ))}
         </SwipeRow>
       )}
-      <SwipeRow
-        title="Watch us on YouTube"
-        subtitle="Walking tours, arena visits and trip highlights."
-        linkLabel="Our channel"
-        shortLinkLabel="Channel"
-        linkHref={CHANNEL_URL}
-        linkExternal
-      >
-        {shown.map((video) => (
-          <VideoCard key={video.id} id={video.id} title={video.title} />
-        ))}
-      </SwipeRow>
     </>
   )
 }
