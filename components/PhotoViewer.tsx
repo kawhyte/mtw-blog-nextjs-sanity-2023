@@ -1,4 +1,5 @@
 import * as DialogPrimitive from '@radix-ui/react-dialog'
+import { useReturnFocus } from 'hooks/useReturnFocus'
 import { urlForImage } from 'lib/sanity.image'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import {
@@ -39,6 +40,7 @@ export function PhotoViewerProvider({
 }) {
   const [index, setIndex] = useState<number | null>(null)
   const touchStartX = useRef<number | null>(null)
+  const returnFocus = useReturnFocus()
 
   const open = useCallback(
     (key: string) => {
@@ -75,6 +77,7 @@ export function PhotoViewerProvider({
         <DialogPrimitive.Portal>
           <DialogPrimitive.Overlay className="fixed inset-0 z-[60] bg-black/90" />
           <DialogPrimitive.Content
+            {...returnFocus}
             className="fixed inset-0 z-[60] flex flex-col outline-none"
             onKeyDown={(event) => {
               if (count < 2) return

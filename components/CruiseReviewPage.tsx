@@ -22,7 +22,7 @@ import * as demo from 'lib/demo.data'
 import type { CruiseReview, Settings } from 'lib/sanity.queries'
 import { ChevronRight } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import BreadcrumbStructuredData from './BreadcrumbStructuredData'
 import FAQStructuredData from './FAQStructuredData'
@@ -74,6 +74,7 @@ const photosFor = (review: CruiseReview, categories: string[]) => {
 function JumpNav() {
   const [links, setLinks] = useState(JUMP_LINKS)
   const [active, setActive] = useState<string | null>(null)
+  const listRef = useRef<HTMLUListElement>(null)
 
   useEffect(() => {
     // Empty sections aren't rendered, so drop their links
@@ -90,12 +91,31 @@ function JumpNav() {
     return () => observer.disconnect()
   }, [])
 
+  // Phones can't fit every link, so slide the row to keep the current one
+  // centered. Moves only the row: scrollIntoView would also move the page
+  useEffect(() => {
+    const list = listRef.current
+    const link = list?.querySelector('[aria-current]')
+    if (!list || !link) return
+    const row = list.getBoundingClientRect()
+    const box = link.getBoundingClientRect()
+    list.scrollBy({
+      left: box.left + box.width / 2 - (row.left + row.width / 2),
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth',
+    })
+  }, [active])
+
   return (
     <nav
       aria-label="On this page"
       className="sticky top-[69px] z-30 -mx-4 mt-8 border-y border-border bg-background/95 backdrop-blur md:-mx-6 md:mt-10"
     >
-      <ul className="flex overflow-x-auto px-2 [scrollbar-width:none] md:justify-center md:px-6">
+      <ul
+        ref={listRef}
+        className="flex overflow-x-auto px-2 [scrollbar-width:none] md:justify-center md:px-6"
+      >
         {links.map(([id, label]) => (
           <li key={id} className="shrink-0">
             <a
