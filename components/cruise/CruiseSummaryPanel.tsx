@@ -1,9 +1,11 @@
 import { scoreCircleClass, scoreTextClass } from 'components/ui/score-circle'
 import type { RatingResult } from 'lib/calculateRating'
 import {
+  cruiseCost,
   cruiseLineName,
   formatSailingRange,
   LINE_TIER,
+  money,
   REGION,
   SAIL_AGAIN,
   WIFI_VERDICT,
@@ -61,6 +63,7 @@ export default function CruiseSummaryPanel({
         timeZone: 'UTC',
       })
     : null
+  const { total, perNight } = cruiseCost(review)
   const by = review.reviewedBy?.map((n) => NAMES[n] ?? n).join(' & ')
 
   return (
@@ -145,23 +148,40 @@ export default function CruiseSummaryPanel({
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-2">
-        {review.youtube && (
-          <a
-            href="#cabin-tour"
-            className="flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-border-bold bg-card text-sm font-bold transition-colors hover:bg-muted"
-          >
-            <Play className="h-4 w-4 fill-current" aria-hidden="true" />
-            Cabin tour
-          </a>
-        )}
+      {total > 0 && (
         <a
           href="#cost"
-          className={`flex min-h-11 items-center justify-center rounded-xl border-2 border-border-bold bg-card text-sm font-bold transition-colors hover:bg-muted ${review.youtube ? '' : 'col-span-2'}`}
+          className="group block rounded-2xl border-2 border-border-bold bg-card px-4 py-3 transition-colors hover:bg-muted"
         >
-          Jump to cost
+          <Eyebrow>What we paid</Eyebrow>
+          {perNight && (
+            <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2">
+              <span className="font-heading-family text-section font-extrabold leading-tight">
+                {money(perNight)}
+              </span>
+              <span className="text-sm text-muted-foreground">
+                per person, per night
+              </span>
+            </div>
+          )}
+          <div className="mt-0.5 text-sm">
+            {money(total)} all in{review.guests ? ` for ${review.guests}` : ''}{' '}
+            <span className="font-bold whitespace-nowrap text-primary group-hover:underline">
+              See the breakdown
+            </span>
+          </div>
         </a>
-      </div>
+      )}
+
+      {review.youtube && (
+        <a
+          href="#cabin-tour"
+          className="flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-border-bold bg-card text-sm font-bold transition-colors hover:bg-muted"
+        >
+          <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+          Cabin tour
+        </a>
+      )}
 
       {(by || sailed) && (
         <p className="text-sm text-muted-foreground">

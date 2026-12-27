@@ -11,6 +11,7 @@ import {
   CardTitle,
   CruiseSection,
   Eyebrow,
+  FoldCard,
   OurTake,
   Pill,
   ScoreCircle,
@@ -108,7 +109,7 @@ export default function CruiseDining({ review }: { review: CruiseReview }) {
           {/* Two stacked columns, so a tall open card leaves no gap beside it */}
           <div className="mt-4 gap-6 md:columns-2">
             {planned.map((v) => (
-              <div key={v._key} className="mb-4 break-inside-avoid md:mb-6">
+              <div key={v._key} className="mb-2.5 break-inside-avoid md:mb-6">
                 <VenueCard venue={v} cabin={review.cabinType} />
               </div>
             ))}
@@ -124,37 +125,37 @@ export default function CruiseDining({ review }: { review: CruiseReview }) {
           <p className="mt-1 text-sm text-muted-foreground">
             Included in the fare.
           </p>
-          <div className="mt-4 grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid items-start gap-2.5 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
             {everyday.map((v) => (
-              <div
+              <FoldCard
                 key={v._key}
-                className="min-w-0 rounded-2xl border-2 border-border bg-card p-4"
+                tone="plain"
+                title={
+                  <>
+                    <span className="font-heading-family flex-1">{v.name}</span>
+                    {typeof v.rating === 'number' && (
+                      <ScoreCircle score={v.rating} size="sm" />
+                    )}
+                  </>
+                }
+                aside={v.venueType && VENUE_TYPE[v.venueType]}
+                foldable={!!(v.review || v.meals?.length)}
               >
-                <div className="flex items-start gap-3">
-                  <div className="min-w-0 flex-1">
-                    <h4 className="font-heading-family text-lg font-extrabold">
-                      {v.name}
-                    </h4>
-                    <div className="text-sm text-muted-foreground">
-                      {[
-                        v.venueType && VENUE_TYPE[v.venueType],
-                        v.meals?.join(', '),
-                        'Included',
-                      ]
-                        .filter(Boolean)
-                        .join(' · ')}
-                    </div>
-                  </div>
-                  {typeof v.rating === 'number' && (
-                    <ScoreCircle score={v.rating} size="sm" />
-                  )}
+                <div className="text-sm text-muted-foreground md:-mt-3">
+                  {[
+                    v.venueType && VENUE_TYPE[v.venueType],
+                    v.meals?.join(', '),
+                    'Included',
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
                 </div>
                 {v.review && (
                   <p className="mt-2 text-base leading-relaxed text-stone-700">
                     {v.review}
                   </p>
                 )}
-              </div>
+              </FoldCard>
             ))}
           </div>
         </div>
@@ -172,6 +173,12 @@ export default function CruiseDining({ review }: { review: CruiseReview }) {
   )
 }
 
+const WORTH_TEXT: Record<string, string> = {
+  yes: 'text-success',
+  once: 'text-amber-900',
+  skip: 'text-destructive',
+}
+
 function costLabel(v: CruiseDiningVenue, cabin?: string) {
   if (v.cost === 'cabin-perk') return cabin ? `${cabin} perk` : 'Cabin perk'
   if (v.cost === 'extra')
@@ -187,6 +194,8 @@ function VenueCard({
   cabin?: string
 }) {
   const [open, setOpen] = useState(false)
+  // Phones list the restaurants as short rows; tapping one opens its card
+  const [expanded, setExpanded] = useState(false)
   const worth = v.worthIt && WORTH_IT[v.worthIt]
   const dishes = (v.dishes ?? []).filter((d) => d.name)
   const menu = (v.menu ?? []).filter((m) => m.url)
@@ -199,171 +208,217 @@ function VenueCard({
 
   return (
     <article className="min-w-0 overflow-hidden rounded-[20px] border-[3px] border-border-bold bg-card">
-      {hero && (
-        // Whole photo, never cropped: phone shots are mostly portrait, so a
-        // blurred copy fills the sides instead of zooming into the plate
-        <div className="relative h-[300px] overflow-hidden bg-muted md:h-[380px]">
-          {/* Blur lives on the wrapper so SanityImage's load fade can't undo it */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 scale-110 blur-2xl brightness-90"
-          >
+      <h4 className="md:hidden">
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-controls={`venue-${v._key}`}
+          onClick={() => setExpanded((o) => !o)}
+          className="flex w-full items-center gap-3 p-2.5 pr-3 text-left"
+        >
+          {hero && (
             <SanityImage
               image={hero as any}
-              width={400}
+              width={180}
+              height={180}
               alt=""
-              sizes="400px"
-              className="h-full w-full object-cover"
+              sizes="76px"
+              className="h-[76px] w-[76px] shrink-0 rounded-xl object-cover"
             />
-          </div>
-          <SanityImage
-            image={hero as any}
-            width={1200}
-            alt={hero.alt || v.bestDish || 'Best dish'}
-            sizes="(min-width: 768px) 600px, 100vw"
-            className="relative h-full w-full object-contain"
-          />
-          <div className="absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-2xl bg-white/95 py-2 pl-4 pr-2.5 text-stone-900 shadow-lg md:inset-x-4 md:bottom-4">
-            <div className="min-w-0 flex-1">
-              <Eyebrow className="text-success">Best dish</Eyebrow>
-              <div className="text-base font-extrabold md:text-lg">
-                {v.bestDish}
-              </div>
-            </div>
-            {typeof bestScore === 'number' && (
-              <ScoreCircle score={bestScore} size="sm" />
-            )}
-          </div>
-        </div>
-      )}
-
-      <div className="p-4 md:p-5">
-        <div className="flex items-start gap-3">
-          <div className="min-w-0 flex-1">
-            <h4 className="font-heading-family text-xl font-extrabold">
-              {v.name}
-            </h4>
-            {v.meals?.length ? (
-              <div className="text-sm text-muted-foreground">
-                {v.meals.join(', ')}
-              </div>
-            ) : null}
-          </div>
-          {typeof v.rating === 'number' && <ScoreCircle score={v.rating} />}
-        </div>
-
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Pill>{costLabel(v, cabin)}</Pill>
-          {v.venueType && (
-            <Pill className="bg-primary-soft-background text-stone-700">
-              {VENUE_TYPE[v.venueType]}
-            </Pill>
           )}
-          {worth && <Pill className={worth.className}>{worth.label}</Pill>}
-        </div>
-
-        {v.bestDish && !hero && (
-          <div className="mt-4 rounded-xl bg-primary-soft-background px-3.5 py-2.5">
-            <Eyebrow className="text-success">Best dish</Eyebrow>
-            <div className="text-base font-bold">{v.bestDish}</div>
-          </div>
-        )}
-
-        {v.review && (
-          <p className="mt-3 text-base leading-relaxed text-stone-700">
-            {v.review}
-          </p>
-        )}
-
-        {(dishes.length > 0 || menu.length > 0) && (
-          <div className="mt-4 flex flex-wrap gap-2.5">
-            {dishes.length > 0 && (
-              <button
-                type="button"
-                aria-expanded={open}
-                aria-controls={listId}
-                onClick={() => setOpen((o) => !o)}
-                className={`flex min-h-12 w-full items-center justify-center gap-1.5 rounded-xl border-2 border-border-bold px-4 text-sm font-bold transition-colors sm:min-h-11 sm:w-auto ${
-                  open
-                    ? 'bg-foreground text-background'
-                    : 'bg-card hover:bg-muted'
-                }`}
-              >
-                {dishes.length} {dishes.length === 1 ? 'dish' : 'dishes'} we
-                rated
-                <ChevronDown
-                  className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`}
-                  aria-hidden="true"
-                />
-              </button>
-            )}
-            {menu.length > 0 && (
-              <MenuViewer
-                files={menu}
-                restaurant={v.name}
-                triggerClassName="inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-border-bold bg-card px-4 text-sm font-bold transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          <span className="min-w-0 flex-1">
+            <span className="font-heading-family block text-base font-extrabold leading-tight">
+              {v.name}
+            </span>
+            <span className="mt-1 block text-sm font-normal text-muted-foreground">
+              {costLabel(v, cabin)}
+              {worth && (
+                <>
+                  {' · '}
+                  <b className={WORTH_TEXT[v.worthIt!]}>{worth.label}</b>
+                </>
+              )}
+            </span>
+          </span>
+          {typeof v.rating === 'number' && (
+            <ScoreCircle score={v.rating} size="sm" />
+          )}
+          <ChevronDown
+            className={`h-5 w-5 shrink-0 text-primary transition-transform ${expanded ? 'rotate-180' : ''}`}
+            aria-hidden="true"
+          />
+        </button>
+      </h4>
+      <div
+        id={`venue-${v._key}`}
+        className={`md:block ${expanded ? '' : 'hidden'}`}
+      >
+        {hero && (
+          // Whole photo, never cropped: phone shots are mostly portrait, so a
+          // blurred copy fills the sides instead of zooming into the plate
+          <div className="relative h-[300px] overflow-hidden bg-muted md:h-[380px]">
+            {/* Blur lives on the wrapper so SanityImage's load fade can't undo it */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 scale-110 blur-2xl brightness-90"
+            >
+              <SanityImage
+                image={hero as any}
+                width={400}
+                alt=""
+                sizes="400px"
+                className="h-full w-full object-cover"
               />
-            )}
+            </div>
+            <SanityImage
+              image={hero as any}
+              width={1200}
+              alt={hero.alt || v.bestDish || 'Best dish'}
+              sizes="(min-width: 768px) 600px, 100vw"
+              className="relative h-full w-full object-contain"
+            />
+            <div className="absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-2xl bg-white/95 py-2 pl-4 pr-2.5 text-stone-900 shadow-lg md:inset-x-4 md:bottom-4">
+              <div className="min-w-0 flex-1">
+                <Eyebrow className="text-success">Best dish</Eyebrow>
+                <div className="text-base font-extrabold md:text-lg">
+                  {v.bestDish}
+                </div>
+              </div>
+              {typeof bestScore === 'number' && (
+                <ScoreCircle score={bestScore} size="sm" />
+              )}
+            </div>
           </div>
         )}
 
-        {open && dishes.length > 0 && (
-          <div id={listId} className="mt-4">
-            {photoDishes.length > 0 && (
-              <ul className="grid grid-cols-2 gap-x-2.5 gap-y-4 lg:grid-cols-3">
-                {photoDishes.map((d) => (
-                  <li key={d._key} className="min-w-0">
-                    <div className="relative overflow-hidden rounded-xl bg-muted">
-                      <SanityImage
-                        image={d.photo as any}
-                        width={480}
-                        height={360}
-                        alt={d.photo?.alt || d.name || 'Dish'}
-                        sizes="(min-width: 1024px) 190px, (min-width: 768px) 170px, 50vw"
-                        className="aspect-[4/3] w-full object-cover"
-                      />
-                      {typeof d.rating === 'number' && (
-                        <span className="absolute right-1.5 top-1.5 rounded-full ring-2 ring-white">
-                          <ScoreCircle score={d.rating} size="sm" />
-                        </span>
-                      )}
-                    </div>
-                    <div className="mt-1.5 text-base font-extrabold leading-snug">
-                      {d.name}
-                    </div>
-                    {d.note && (
-                      <div className="mt-0.5 text-sm leading-snug text-muted-foreground">
-                        {d.note}
-                      </div>
-                    )}
-                  </li>
-                ))}
-              </ul>
+        <div className="p-4 md:p-5">
+          <div className="hidden items-start gap-3 md:flex">
+            <div className="min-w-0 flex-1">
+              <h4 className="font-heading-family text-xl font-extrabold">
+                {v.name}
+              </h4>
+              {v.meals?.length ? (
+                <div className="text-sm text-muted-foreground">
+                  {v.meals.join(', ')}
+                </div>
+              ) : null}
+            </div>
+            {typeof v.rating === 'number' && <ScoreCircle score={v.rating} />}
+          </div>
+
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Pill>{costLabel(v, cabin)}</Pill>
+            {v.venueType && (
+              <Pill className="bg-primary-soft-background text-stone-700">
+                {VENUE_TYPE[v.venueType]}
+              </Pill>
             )}
-            {plainDishes.length > 0 && (
-              <ul className={photoDishes.length > 0 ? 'mt-4' : ''}>
-                {plainDishes.map((d) => (
-                  <li
-                    key={d._key}
-                    className="flex items-center gap-3 border-t border-border py-3"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <div className="text-base font-extrabold">{d.name}</div>
+            {worth && <Pill className={worth.className}>{worth.label}</Pill>}
+          </div>
+
+          {v.bestDish && !hero && (
+            <div className="mt-4 rounded-xl bg-primary-soft-background px-3.5 py-2.5">
+              <Eyebrow className="text-success">Best dish</Eyebrow>
+              <div className="text-base font-bold">{v.bestDish}</div>
+            </div>
+          )}
+
+          {v.review && (
+            <p className="mt-3 text-base leading-relaxed text-stone-700">
+              {v.review}
+            </p>
+          )}
+
+          {(dishes.length > 0 || menu.length > 0) && (
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              {dishes.length > 0 && (
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={listId}
+                  onClick={() => setOpen((o) => !o)}
+                  className={`flex min-h-12 w-full items-center justify-center gap-1.5 rounded-xl border-2 border-border-bold px-4 text-sm font-bold transition-colors sm:min-h-11 sm:w-auto ${
+                    open
+                      ? 'bg-foreground text-background'
+                      : 'bg-card hover:bg-muted'
+                  }`}
+                >
+                  {dishes.length} {dishes.length === 1 ? 'dish' : 'dishes'} we
+                  rated
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`}
+                    aria-hidden="true"
+                  />
+                </button>
+              )}
+              {menu.length > 0 && (
+                <MenuViewer
+                  files={menu}
+                  restaurant={v.name}
+                  triggerClassName="inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-border-bold bg-card px-4 text-sm font-bold transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                />
+              )}
+            </div>
+          )}
+
+          {open && dishes.length > 0 && (
+            <div id={listId} className="mt-4">
+              {photoDishes.length > 0 && (
+                <ul className="grid grid-cols-2 gap-x-2.5 gap-y-4 lg:grid-cols-3">
+                  {photoDishes.map((d) => (
+                    <li key={d._key} className="min-w-0">
+                      <div className="relative overflow-hidden rounded-xl bg-muted">
+                        <SanityImage
+                          image={d.photo as any}
+                          width={480}
+                          height={360}
+                          alt={d.photo?.alt || d.name || 'Dish'}
+                          sizes="(min-width: 1024px) 190px, (min-width: 768px) 170px, 50vw"
+                          className="aspect-[4/3] w-full object-cover"
+                        />
+                        {typeof d.rating === 'number' && (
+                          <span className="absolute right-1.5 top-1.5 rounded-full ring-2 ring-white">
+                            <ScoreCircle score={d.rating} size="sm" />
+                          </span>
+                        )}
+                      </div>
+                      <div className="mt-1.5 text-base font-extrabold leading-snug">
+                        {d.name}
+                      </div>
                       {d.note && (
                         <div className="mt-0.5 text-sm leading-snug text-muted-foreground">
                           {d.note}
                         </div>
                       )}
-                    </div>
-                    {typeof d.rating === 'number' && (
-                      <ScoreCircle score={d.rating} size="sm" />
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {plainDishes.length > 0 && (
+                <ul className={photoDishes.length > 0 ? 'mt-4' : ''}>
+                  {plainDishes.map((d) => (
+                    <li
+                      key={d._key}
+                      className="flex items-center gap-3 border-t border-border py-3"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="text-base font-extrabold">{d.name}</div>
+                        {d.note && (
+                          <div className="mt-0.5 text-sm leading-snug text-muted-foreground">
+                            {d.note}
+                          </div>
+                        )}
+                      </div>
+                      {typeof d.rating === 'number' && (
+                        <ScoreCircle score={d.rating} size="sm" />
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+        </div>
       </div>
     </article>
   )

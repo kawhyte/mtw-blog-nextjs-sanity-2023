@@ -251,3 +251,16 @@ export const LINES: Record<string, string> = {
   moderate: 'Moderate',
   long: 'Long',
 }
+
+/** What the trip cost all in, and per person per night when we know both */
+export function cruiseCost(review: CruiseReview) {
+  const total = (review.costItems ?? []).reduce(
+    (sum, item) => sum + (item.amount || 0),
+    0,
+  )
+  const perNight =
+    total && review.guests && review.nights
+      ? Math.round(total / review.guests / review.nights)
+      : null
+  return { total, perNight }
+}

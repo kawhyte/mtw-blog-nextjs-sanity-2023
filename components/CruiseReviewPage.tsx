@@ -11,7 +11,7 @@ import {
   VerdictSection,
 } from 'components/cruise/CruiseSections'
 import CruiseSummaryPanel from 'components/cruise/CruiseSummaryPanel'
-import { Eyebrow } from 'components/cruise/parts'
+import { Eyebrow, SectionPhotos } from 'components/cruise/parts'
 import Footer from 'components/Footer'
 import ImageGallery from 'components/ImageGallery'
 import PostPageHead from 'components/PostPageHead'
@@ -48,6 +48,27 @@ const JUMP_LINKS: [string, string][] = [
 
 const barClass = (score: number) =>
   score >= 8 ? 'bg-success' : score >= 5.5 ? 'bg-warning' : 'bg-destructive'
+
+const SECTION_PHOTOS_MAX = 4
+
+/**
+ * Up to 4 photos for one section, by the category set in the Studio. They
+ * follow the gallery's order there, so dragging a photo up brings it in; the
+ * hero photos only fill in when the gallery runs short.
+ */
+const photosFor = (review: CruiseReview, categories: string[]) => {
+  const heroIds = new Set(review.heroPhotos?.map((p: any) => p.asset?._id))
+  const gallery = (review.gallery ?? []).filter(
+    (p: any) => !heroIds.has(p.asset?._id),
+  )
+  return categories
+    .flatMap((category) =>
+      [...gallery, ...(review.heroPhotos ?? [])].filter(
+        (p: any) => p.asset?._id && p.category === category,
+      ),
+    )
+    .slice(0, SECTION_PHOTOS_MAX)
+}
 
 /** "On this page" links; sticks under the navbar and marks the section in view */
 function JumpNav() {
@@ -114,6 +135,9 @@ function CruiseReviewPageContent({
     .trim()
   const ratings = RATING_LABELS.filter(
     ([key]) => typeof review.cruiseRating?.[key] === 'number',
+  )
+  const sectionPhotos = (...categories: string[]) => (
+    <SectionPhotos photos={photosFor(review, categories)} onOpen={openModal} />
   )
   const path = `/cruise/${review.slug}`
   const shipName = review.shipName || review.title
@@ -239,12 +263,15 @@ function CruiseReviewPageContent({
 
           <JumpNav />
 
-          <ShipSection review={review} />
-          <CabinSection review={review} />
+          <ShipSection review={review} photos={sectionPhotos('ship')} />
+          <CabinSection review={review} photos={sectionPhotos('cabin')} />
           <CostSection review={review} />
           <CruiseDining review={review} />
-          <ActivitiesSection review={review} />
-          <PortsSection review={review} />
+          <ActivitiesSection
+            review={review}
+            photos={sectionPhotos('entertainment', 'sports-fitness')}
+          />
+          <PortsSection review={review} photos={sectionPhotos('ports')} />
           <VerdictSection review={review} overall={overall?.numericalRating} />
           <FaqSection review={review} />
 
