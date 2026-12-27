@@ -29,6 +29,8 @@ interface ListingCardProps {
   showRank?: boolean
   /** In a swipe row the card has a fixed width; in the grid it fills its cell */
   inRow?: boolean
+  /** Homepage rows: more space between the photo and the name */
+  roomy?: boolean
   priority?: boolean
   /** Replaces the "location · kind" line (homepage rows) */
   meta?: string
@@ -45,6 +47,7 @@ export default function ListingCard({
   rank,
   showRank = false,
   inRow = false,
+  roomy = false,
   priority = false,
   meta: metaOverride,
   detail,
@@ -59,7 +62,7 @@ export default function ListingCard({
   return (
     <Link
       href={href}
-      className={`group flex flex-col gap-2 ${
+      className={`group flex flex-col ${roomy ? 'gap-3' : 'gap-2'} ${
         inRow
           ? 'w-[68vw] max-w-64 shrink-0 snap-start sm:w-60 lg:w-62'
           : 'min-w-0'

@@ -9,7 +9,6 @@ import {
   Clapperboard,
   Copy,
   Image as ImageIcon,
-  Instagram,
   Play,
 } from 'lucide-react'
 import Image from 'next/image'
@@ -131,24 +130,54 @@ export default function HomeInstagram() {
   const start = posts ? active : 0
 
   const arrowClass =
-    'flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
+    'flex h-10 w-10 items-center justify-center rounded-full border-2 border-border-bold bg-card text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
 
   return (
     <section
-      className="flex flex-col gap-5"
+      className="flex flex-col gap-6"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="flex min-w-0 flex-col gap-1">
-        <h2 className="text-title font-extrabold tracking-tight">
-          Follow along on Instagram
-        </h2>
-        <p className="text-sm text-muted-foreground sm:text-base">
-          What we&apos;re eating, where we&apos;re staying and who&apos;s
-          playing tonight.
-        </p>
+      <div className="flex items-end justify-between gap-4">
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <h2 className="text-title font-extrabold tracking-tight md:text-section">
+            Follow along on Instagram
+          </h2>
+          <p className="text-sm text-muted-foreground sm:text-base">
+            What we&apos;re eating, where we&apos;re staying and who&apos;s
+            playing tonight.
+          </p>
+        </div>
+        <div className="flex shrink-0 items-center gap-5">
+          <a
+            href={PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="-my-3 whitespace-nowrap py-3 text-sm font-bold text-pink-700 hover:underline"
+          >
+            @mtwtravel <span aria-hidden="true">↗</span>
+          </a>
+          <div className="hidden gap-2 md:flex">
+            <button
+              type="button"
+              aria-label="Previous Instagram post"
+              className={arrowClass}
+              onClick={() => step(-1)}
+            >
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next Instagram post"
+              className={arrowClass}
+              onClick={() => step(1)}
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
       </div>
 
       <div
@@ -220,36 +249,6 @@ export default function HomeInstagram() {
             </a>
           )
         })}
-      </div>
-
-      <div className="flex items-center justify-between gap-4">
-        <a
-          href={PROFILE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="-my-2 inline-flex items-center gap-2 py-2 text-sm font-bold hover:text-primary"
-        >
-          <Instagram className="h-5 w-5" aria-hidden="true" />
-          @mtwtravel
-        </a>
-        <div className="flex gap-1">
-          <button
-            type="button"
-            aria-label="Previous Instagram post"
-            className={arrowClass}
-            onClick={() => step(-1)}
-          >
-            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            aria-label="Next Instagram post"
-            className={arrowClass}
-            onClick={() => step(1)}
-          >
-            <ChevronRight className="h-5 w-5" aria-hidden="true" />
-          </button>
-        </div>
       </div>
     </section>
   )

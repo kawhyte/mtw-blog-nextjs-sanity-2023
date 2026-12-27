@@ -25,7 +25,7 @@ const photoFrame =
 function QuestProgress({ quest }: { quest: HomeQuest }) {
   const { visited, total, toGo } = quest
   return (
-    <div className="flex max-w-xl flex-col gap-2">
+    <div className="flex flex-col gap-2 pt-2 lg:max-w-xl lg:pt-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <span className="flex items-baseline gap-1.5">
           <b className="font-heading-family text-section font-extrabold leading-none">
@@ -61,7 +61,7 @@ function QuestProgress({ quest }: { quest: HomeQuest }) {
 /**
  * Homepage hero: headline, intro, quest progress, two buttons and 3 arena
  * photos picked at random on the server (one big, two small). Phones get the
- * big photo only, between the quest progress and the buttons.
+ * big photo only, under the buttons.
  */
 export default function HomeHero({
   arenas,
@@ -77,10 +77,9 @@ export default function HomeHero({
 
   return (
     <section className="border-b border-border bg-primary-soft-background">
-      <div className="container mx-auto flex max-w-7xl flex-col gap-5 px-4 py-8 md:px-6 md:py-12 lg:grid lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-14">
-        {/* Phones: its children flow around the photo; laptops: one column */}
-        <div className="contents lg:flex lg:flex-col lg:gap-7">
-          <div className="order-1 flex flex-col gap-4 lg:gap-6">
+      <div className="container mx-auto flex max-w-7xl flex-col gap-7 px-4 py-8 md:px-6 md:py-12 lg:grid lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-14">
+        <div className="flex flex-col gap-6 lg:gap-7">
+          <div className="flex flex-col gap-4 lg:gap-5">
             <h1 className="text-page font-black uppercase leading-[1.02] tracking-tight text-foreground sm:text-page xl:text-display">
               Our quest to visit every{' '}
               <span className="font-heading-family text-primary">
@@ -94,7 +93,7 @@ export default function HomeHero({
             </p>
             {quest && <QuestProgress quest={quest} />}
           </div>
-          <div className="order-3 flex flex-col gap-3 sm:flex-row">
+          <div className="flex flex-col gap-3 sm:flex-row">
             <Link
               href="/arenas"
               className="inline-flex h-12 items-center justify-center rounded-full border-[3px] border-border-bold bg-primary px-[22px] text-base font-extrabold text-white transition-colors hover:bg-pink-700"
@@ -111,7 +110,7 @@ export default function HomeHero({
         </div>
 
         {lead && (
-          <div className="order-2 lg:order-none lg:grid lg:h-[480px] lg:grid-cols-[1.35fr_1fr] lg:grid-rows-2 lg:gap-3.5 xl:h-[520px]">
+          <div className="lg:grid lg:h-[480px] lg:grid-cols-[1.35fr_1fr] lg:grid-rows-2 lg:gap-3.5 xl:h-[520px]">
             <Link
               href={`/arena/${lead.slug}`}
               className={`${photoFrame} h-56 rounded-2xl sm:h-80 lg:row-span-2 lg:h-auto lg:rounded-3xl`}

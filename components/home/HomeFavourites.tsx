@@ -56,6 +56,7 @@ export default function HomeFavourites({
 
   return (
     <SwipeRow
+      roomy
       key={active.id}
       title="Whytes’ favourites"
       subtitle={`Our ${FAVOURITES_COUNT} highest-rated arenas, stays and meals.`}
@@ -92,6 +93,7 @@ export default function HomeFavourites({
           showRank
           showMonth={false}
           inRow
+          roomy
         />
       ))}
     </SwipeRow>

@@ -80,6 +80,9 @@ export default function IndexPage({
   youtubeShorts = [],
   showInstagram = false,
 }: IndexPageProps) {
+  const hasFavourites =
+    favouriteArenas.length + favouriteHotels.length + favouriteFood.length > 0
+
   return (
     <>
       <IndexPageHead settings={settings} />
@@ -92,11 +95,27 @@ export default function IndexPage({
         <BlogHeader level={1} />
         <HomeHero arenas={heroArenas} quest={quest} />
 
-        <div className="container mx-auto flex max-w-7xl flex-col gap-12 px-4 py-7 md:gap-16 md:px-6 md:py-10">
+        <div className="container mx-auto max-w-7xl px-4 md:px-6 py-7 md:py-10">
           <HomeQuickLinks counts={counts} />
+        </div>
 
+        {/* A full-width linen band sets the rankings apart from the rows below */}
+        {hasFavourites && (
+          <div className="border-y border-border bg-primary-soft-background">
+            <div className="container mx-auto max-w-7xl px-4 md:px-6 py-10 md:py-16">
+              <HomeFavourites
+                arenas={favouriteArenas}
+                hotels={favouriteHotels}
+                food={favouriteFood}
+              />
+            </div>
+          </div>
+        )}
+
+        <div className="container mx-auto flex max-w-7xl flex-col gap-12 px-4 pt-12 md:gap-16 md:px-6 md:pt-16">
           {latestArenas.length > 0 && (
             <SwipeRow
+              roomy
               title="Latest arena visits"
               subtitle="Our newest reviews from the quest."
               linkLabel={`All ${counts.arenas} arenas`}
@@ -113,6 +132,7 @@ export default function IndexPage({
                     .join(' · ')}
                   showMonth={false}
                   inRow
+                  roomy
                 />
               ))}
             </SwipeRow>
@@ -120,6 +140,7 @@ export default function IndexPage({
 
           {fresh.length > 0 && (
             <SwipeRow
+              roomy
               id="fresh"
               title="Fresh from the road"
               subtitle="New hotel, food, cruise and guide posts."
@@ -140,16 +161,11 @@ export default function IndexPage({
                       : undefined
                   }
                   inRow
+                  roomy
                 />
               ))}
             </SwipeRow>
           )}
-
-          <HomeFavourites
-            arenas={favouriteArenas}
-            hotels={favouriteHotels}
-            food={favouriteFood}
-          />
 
           <HomeAboutGear gear={gear} gearCount={counts.gear} />
 
