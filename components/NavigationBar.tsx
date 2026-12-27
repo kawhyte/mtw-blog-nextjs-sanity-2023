@@ -78,6 +78,8 @@ export default function Navbar() {
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const searchInputRef = useRef<HTMLInputElement>(null)
   const searchButtonRef = useRef<HTMLButtonElement>(null)
+  const navRef = useRef<HTMLElement>(null)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
 
   const isActive = (link: NavLink) =>
     link.matches.some((path) => router.pathname.startsWith(path))
@@ -109,11 +111,48 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
-  // The full-screen phone menu shouldn't let the page scroll behind it
+  // While the full-screen phone menu is open, the page behind it can't scroll
+  // or take keyboard focus, and Esc closes the menu
   useEffect(() => {
-    document.body.style.overflow = isMenuOpen ? 'hidden' : ''
+    if (!isMenuOpen) return
+    document.body.style.overflow = 'hidden'
+
+    // Everything outside the navbar goes inert
+    const behind: HTMLElement[] = []
+    let node: HTMLElement | null = navRef.current
+    while (node && node !== document.body) {
+      for (const sibling of Array.from(node.parentElement?.children ?? [])) {
+        if (
+          sibling !== node &&
+          sibling instanceof HTMLElement &&
+          !sibling.inert
+        ) {
+          sibling.inert = true
+          behind.push(sibling)
+        }
+      }
+      node = node.parentElement
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setIsMenuOpen(false)
+      menuButtonRef.current?.focus()
+    }
+    window.addEventListener('keydown', onKeyDown)
+
+    // The menu is hidden from 1024px up, e.g. when a tablet is turned
+    const laptop = window.matchMedia('(min-width: 1024px)')
+    const onResize = () => laptop.matches && setIsMenuOpen(false)
+    laptop.addEventListener('change', onResize)
+
     return () => {
       document.body.style.overflow = ''
+      behind.forEach((element) => {
+        element.inert = false
+      })
+      window.removeEventListener('keydown', onKeyDown)
+      laptop.removeEventListener('change', onResize)
     }
   }, [isMenuOpen])
 
@@ -127,6 +166,7 @@ export default function Navbar() {
 
   return (
     <nav
+      ref={navRef}
       aria-label="Main"
       className="sticky top-0 z-50 w-full border-b border-border"
     >
@@ -203,6 +243,7 @@ export default function Navbar() {
             <Search className="h-[19px] w-[19px]" aria-hidden="true" />
           </button>
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setIsMenuOpen((open) => !open)}
             aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
