@@ -244,6 +244,7 @@ function dishCount(dishes: NonNullable<CruiseDiningVenue['dishes']>) {
 
 /** Columns for a full-width dish list, picked so no photo sits alone in a row */
 function wideColumns(count: number) {
+  if (count === 2) return 'md:gap-x-4'
   if (count % 5 === 0) return 'md:grid-cols-3 md:gap-x-4 lg:grid-cols-5'
   if (count % 3 === 0 && count % 4 !== 0) return 'md:grid-cols-3 md:gap-x-4'
   return 'md:grid-cols-4 md:gap-x-4'
@@ -271,6 +272,9 @@ function VenueCard({
   const bestScore = dishes.find((d) => d.name === v.bestDish)?.rating
   const photoDishes = dishes.filter((d) => d.photo?.asset)
   const plainDishes = dishes.filter((d) => !d.photo?.asset)
+  // One or two photos can't fill a full-width row, so the photos and the text
+  // rows share two newspaper-style columns instead
+  const flow = wide && photoDishes.length <= 2 && plainDishes.length > 1
 
   return (
     <article className="min-w-0 overflow-hidden rounded-2xl bg-background">
@@ -319,9 +323,11 @@ function VenueCard({
       >
         {hero && (
           // Whole photo, never cropped: phone shots are mostly portrait, so a
-          // blurred copy fills the sides instead of zooming into the plate
+          // blurred copy fills the sides instead of zooming into the plate.
+          // Full-width cards are the exception from tablets up: a 4:3 crop, so
+          // a tall photo can't stretch the card and leave the text side empty
           <div
-            className={`relative h-[300px] overflow-hidden bg-muted md:h-[380px] ${wide ? 'md:h-full md:min-h-[380px]' : ''}`}
+            className={`relative h-[300px] overflow-hidden bg-muted md:h-[380px] ${wide ? 'md:aspect-[4/3] md:h-auto md:min-h-[380px] md:w-full' : ''}`}
           >
             {/* Blur lives on the wrapper so SanityImage's load fade can't undo it */}
             <div
@@ -341,7 +347,7 @@ function VenueCard({
               width={1200}
               alt={hero.alt || v.bestDish || 'Best dish'}
               sizes="(min-width: 768px) 600px, 100vw"
-              className="relative h-full w-full object-contain"
+              className={`relative h-full w-full object-contain ${wide ? 'md:absolute md:inset-0 md:object-cover' : ''}`}
             />
             <div className="absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-2xl bg-white py-2 pl-4 pr-2.5 md:inset-x-4 md:bottom-4">
               <div className="min-w-0 flex-1">
@@ -432,11 +438,11 @@ function VenueCard({
         {open && dishes.length > 0 && (
           <div
             id={listId}
-            className={`px-4 pb-4 md:col-span-2 md:px-5 md:pb-5 ${wide && hero ? 'md:pt-5' : ''}`}
+            className={`px-4 pb-4 md:col-span-2 md:px-5 md:pb-5 ${wide && hero ? 'md:pt-5' : ''} ${flow ? 'md:columns-2 md:gap-x-10' : ''}`}
           >
             {photoDishes.length > 0 && (
               <ul
-                className={`grid grid-cols-2 gap-x-2.5 gap-y-4 ${wide ? wideColumns(photoDishes.length) : 'lg:grid-cols-3'}`}
+                className={`grid grid-cols-2 gap-x-2.5 gap-y-4 ${flow ? 'break-inside-avoid' : wide ? wideColumns(photoDishes.length) : 'lg:grid-cols-3'}`}
               >
                 {photoDishes.map((d) => (
                   <li key={d._key} className="min-w-0">
@@ -473,12 +479,12 @@ function VenueCard({
             )}
             {plainDishes.length > 0 && (
               <ul
-                className={`${photoDishes.length > 0 ? 'mt-4' : ''} ${wide && plainDishes.length > 1 ? 'md:grid md:grid-cols-2 md:gap-x-10' : ''}`}
+                className={`${photoDishes.length > 0 ? 'mt-4' : ''} ${wide && !flow && plainDishes.length > 1 ? 'md:grid md:grid-cols-2 md:gap-x-10' : ''}`}
               >
                 {plainDishes.map((d) => (
                   <li
                     key={d._key}
-                    className="flex items-center gap-3 border-t border-border py-3"
+                    className="flex break-inside-avoid items-center gap-3 border-t border-border py-3"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="text-base font-extrabold">{d.name}</div>
