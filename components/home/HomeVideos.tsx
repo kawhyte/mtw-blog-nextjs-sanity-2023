@@ -2,16 +2,10 @@ import SwipeRow from 'components/listing/SwipeRow'
 import YoutubePlayer from 'components/YoutubePlayer'
 import type { Settings } from 'lib/sanity.queries'
 import type { YoutubeVideo } from 'lib/youtube'
+import { BACKUP_SHORTS, BACKUP_VIDEOS } from 'lib/youtubeBackup'
 import { parseYoutubeUrl } from 'lib/youtubeEmbed'
 
 const CHANNEL_URL = 'https://www.youtube.com/@mtwtravel'
-
-// Shown when the YouTube feed can't be reached at build time
-const FALLBACK_VIDEOS: Pick<YoutubeVideo, 'id' | 'title'>[] = [
-  { id: 'ylK35CxiGtU', title: 'Walking Tour Highlight' },
-  { id: '2lOgqf0MDIQ', title: 'Trip Highlights' },
-  { id: 'U1zTABvzInk', title: 'Travel Video' },
-]
 
 function VideoCard({
   id,
@@ -43,7 +37,8 @@ function VideoCard({
 
 /**
  * Long videos (the pinned one from Settings first), then the newest Shorts. Both
- * come from the channel's own feeds, so new uploads show up on their own.
+ * come from the channel's own feeds, so new uploads show up on their own; a
+ * saved list stands in while a feed is down.
  */
 export default function HomeVideos({
   videos,
@@ -55,7 +50,9 @@ export default function HomeVideos({
   featuredVideo?: Settings['featuredVideo']
 }) {
   const list: Pick<YoutubeVideo, 'id' | 'title'>[] =
-    videos.length > 0 ? videos : FALLBACK_VIDEOS
+    videos.length > 0 ? videos : BACKUP_VIDEOS
+  const shownShorts: Pick<YoutubeVideo, 'id' | 'title'>[] =
+    shorts.length > 0 ? shorts : BACKUP_SHORTS
   const pinnedId = featuredVideo?.url
     ? (parseYoutubeUrl(featuredVideo.url).id ?? '')
     : ''
@@ -84,27 +81,25 @@ export default function HomeVideos({
           <VideoCard key={video.id} id={video.id} title={video.title} />
         ))}
       </SwipeRow>
-      {shorts.length > 0 && (
-        <SwipeRow
-          roomy
-          pastel
-          title="Latest Shorts"
-          subtitle="Quick looks at arenas, food and hotels."
-          linkLabel="All Shorts"
-          shortLinkLabel="Shorts"
-          linkHref={`${CHANNEL_URL}/shorts`}
-          linkExternal
-        >
-          {shorts.map((video) => (
-            <VideoCard
-              key={video.id}
-              id={video.id}
-              title={video.title}
-              vertical
-            />
-          ))}
-        </SwipeRow>
-      )}
+      <SwipeRow
+        roomy
+        pastel
+        title="Latest Shorts"
+        subtitle="Quick looks at arenas, food and hotels."
+        linkLabel="All Shorts"
+        shortLinkLabel="Shorts"
+        linkHref={`${CHANNEL_URL}/shorts`}
+        linkExternal
+      >
+        {shownShorts.map((video) => (
+          <VideoCard
+            key={video.id}
+            id={video.id}
+            title={video.title}
+            vertical
+          />
+        ))}
+      </SwipeRow>
     </>
   )
 }

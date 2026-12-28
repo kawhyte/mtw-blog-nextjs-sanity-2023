@@ -104,7 +104,7 @@ export default function SwipeRow({
             </p>
           )}
         </div>
-        <div className="flex shrink-0 items-center gap-5">
+        <div className="flex shrink-0 items-center gap-5 md:min-h-10">
           {linkLabel && linkHref && (
             <Link
               href={linkHref}
@@ -130,8 +130,8 @@ export default function SwipeRow({
             </Link>
           )}
           <div
-            // Nothing to scroll: no arrows (the space stays, so no jump)
-            className={`hidden gap-2 md:flex ${pastel && atStart && atEnd ? 'invisible' : ''}`}
+            // Nothing to scroll: no arrows, so the link sits at the right edge
+            className={`hidden gap-2 ${pastel && atStart && atEnd ? '' : 'md:flex'}`}
           >
             <button
               type="button"
