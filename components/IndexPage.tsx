@@ -14,6 +14,7 @@ import type {
   HomeGear,
   HomeQuest,
   RankedArena,
+  SeatArena,
 } from 'lib/homeData'
 import type { ListingItem } from 'lib/reviewListing'
 import type { Settings } from 'lib/sanity.queries'
@@ -29,6 +30,7 @@ export interface IndexPageProps {
   loading?: boolean
   settings: Settings
   heroArenas?: HomeArena[]
+  heroSeats?: SeatArena[]
   /** Left out when the arenas still to go couldn't be loaded */
   quest?: HomeQuest | null
   latestArenas?: HomeArena[]
@@ -68,6 +70,7 @@ export default function IndexPage({
   loading,
   settings,
   heroArenas = [],
+  heroSeats = [],
   quest,
   latestArenas = [],
   counts = NO_COUNTS,
@@ -93,10 +96,12 @@ export default function IndexPage({
         </Head>
 
         <BlogHeader level={1} />
-        <HomeHero arenas={heroArenas} quest={quest} />
-
-        <div className="container mx-auto max-w-7xl px-4 md:px-6 py-7 md:py-10">
-          <HomeQuickLinks counts={counts} />
+        {/* First section with the pastel look; the rest of the site follows */}
+        <div className="theme-pastel bg-background text-foreground">
+          <HomeHero arenas={heroArenas} seats={heroSeats} quest={quest} />
+          <div className="container mx-auto max-w-7xl px-4 md:px-6 py-7 md:py-10">
+            <HomeQuickLinks counts={counts} />
+          </div>
         </div>
 
         {/* A full-width linen band sets the rankings apart from the rows below */}

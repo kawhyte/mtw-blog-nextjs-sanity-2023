@@ -102,11 +102,19 @@ export interface RankedArena extends HomeArena {
   rank: number
 }
 
+/** A seat in the hero's seating chart */
+export interface SeatArena {
+  slug: string
+  name: string
+  score: string
+  rank: number
+}
+
 /**
- * The top 12 arenas for "Whytes' favourites", ranked like /arenas: by the
- * unrounded score, with exactly equal scores sharing a rank.
+ * Every scored arena, ranked like /arenas: by the unrounded score, with
+ * exactly equal scores sharing a rank.
  */
-export const topArenas = (cards: ArenaHighlightCard[]): RankedArena[] => {
+export const rankArenas = (cards: ArenaHighlightCard[]): RankedArena[] => {
   const scored = cards
     .map((card) => ({
       arena: toHomeArena(card),
@@ -121,8 +129,23 @@ export const topArenas = (cards: ArenaHighlightCard[]): RankedArena[] => {
       prev && Math.abs(prev.score - score) < 1e-9 ? ranked[index - 1].rank : index + 1
     ranked.push({ ...arena, rank })
   })
-  return ranked.slice(0, FAVOURITES_COUNT)
+  return ranked
 }
+
+/** The top 12 arenas for "Whytes' favourites" */
+export const topArenas = (ranked: RankedArena[]): RankedArena[] =>
+  ranked.slice(0, FAVOURITES_COUNT)
+
+/** The seating chart needs names, scores and links only, not photos */
+export const toSeats = (ranked: RankedArena[]): SeatArena[] =>
+  ranked
+    .filter((arena) => arena.slug && arena.rating)
+    .map(({ slug, title, rating, rank }) => ({
+      slug,
+      name: title,
+      score: rating!.display,
+      rank,
+    }))
 
 const shuffle = <T>(items: T[]) => {
   const out = [...items]
@@ -133,7 +156,7 @@ const shuffle = <T>(items: T[]) => {
   return out
 }
 
-/** 3 random visited arenas with photos; the first (big) one has a sharp photo */
+/** 3 random visited arenas with photos; the first (the only one on phones) has a sharp photo */
 export function pickHeroArenas(arenas: HomeArena[]): HomeArena[] {
   const withPhotos = shuffle(arenas.filter((a) => a.coverImage && a.slug))
   const leadIndex = withPhotos.findIndex((a) => a.sharp)

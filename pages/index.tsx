@@ -4,9 +4,11 @@ import {
   freshFromTheRoad,
   pickHeroArenas,
   questProgress,
+  rankArenas,
   toHomeArena,
   toHomeGear,
   topArenas,
+  toSeats,
 } from 'lib/homeData'
 import { topFavourites } from 'lib/reviewListing'
 import {
@@ -88,11 +90,13 @@ export const getStaticProps: GetStaticProps<
       : await fetchPlaylistVideos(process.env.YOUTUBE_PLAYLIST_ID ?? '')
 
   const arenas = arenaCards.map(toHomeArena)
+  const rankedArenas = rankArenas(arenaCards)
 
   return {
     props: {
       settings,
       heroArenas: pickHeroArenas(arenas),
+      heroSeats: toSeats(rankedArenas),
       quest: questProgress(arenas.length, arenasToGo),
       latestArenas: arenas.slice(0, 8),
       counts: {
@@ -104,7 +108,7 @@ export const getStaticProps: GetStaticProps<
         gear: gear.length,
       },
       fresh: freshFromTheRoad(hotels, food, guides, cruises),
-      favouriteArenas: topArenas(arenaCards),
+      favouriteArenas: topArenas(rankedArenas),
       favouriteHotels: topFavourites(hotels),
       favouriteFood: topFavourites(food),
       gear: toHomeGear(gear),
