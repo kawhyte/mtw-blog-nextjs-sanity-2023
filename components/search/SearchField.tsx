@@ -46,9 +46,9 @@ export default function SearchField({
       role="search"
       aria-label="Search the site"
       onSubmit={submit}
-      className="flex h-[50px] w-full max-w-[720px] items-center gap-3 rounded-full border-[3px] border-border-bold bg-card pl-4 pr-3 md:h-14 md:pl-5 md:pr-4"
+      className="flex h-[50px] w-full max-w-[720px] items-center gap-3 rounded-[10px] bg-white pl-4 focus-within:ring-2 focus-within:ring-foreground pr-3 md:h-14 md:pl-5 md:pr-4"
     >
-      <Search className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+      <Search className="h-5 w-5 shrink-0 text-foreground" aria-hidden="true" />
       <input
         ref={inputRef}
         type="search"
@@ -65,7 +65,7 @@ export default function SearchField({
           type="button"
           onClick={clear}
           aria-label="Clear search"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors hover:bg-pastel-butter"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>

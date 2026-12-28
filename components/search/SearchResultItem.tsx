@@ -32,7 +32,7 @@ export default function SearchResultItem({
       href={item.href}
       className={`group flex items-center gap-3.5 py-2.5 md:flex-col md:items-stretch md:gap-2.5 md:py-0 ${className}`}
     >
-      <div className="relative h-[76px] w-[76px] shrink-0 overflow-hidden rounded-[14px] border-2 border-border-bold bg-border-bold md:aspect-square md:h-auto md:w-full md:rounded-2xl md:border-[3px]">
+      <div className="relative h-[76px] w-[76px] shrink-0 overflow-hidden rounded-xl bg-muted md:aspect-square md:h-auto md:w-full md:rounded-2xl">
         {item.image?.asset && (
           <SanityImage
             image={item.image}

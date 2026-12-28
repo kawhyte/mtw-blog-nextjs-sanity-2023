@@ -8,7 +8,7 @@ import Head from 'next/head'
 
 /**
  * Shared layout for the 404 and 500 pages: the normal navbar and footer, a
- * linen band with a small label and the headline, then ways back into the
+ * pale blue band with a small label and the headline, then ways back into the
  * site, so nobody lands on a dead end.
  */
 export default function ErrorPage({
@@ -21,7 +21,7 @@ export default function ErrorPage({
   children,
   after,
 }: {
-  /** Small pink label, e.g. "404 · PAGE NOT FOUND" */
+  /** Small label, e.g. "404 · Page not found" */
   label: string
   /** Browser tab title */
   title: string
@@ -30,7 +30,7 @@ export default function ErrorPage({
   counts: SectionCounts
   /** Show the popular searches (off on the 500 page) */
   popular?: boolean
-  /** Under the text in the linen band: the search box or buttons */
+  /** Under the text in the band: the search box or buttons */
   children?: React.ReactNode
   /** Under the section tiles */
   after?: React.ReactNode
@@ -42,13 +42,11 @@ export default function ErrorPage({
         <meta name="robots" content="noindex" />
       </Head>
       <BlogHeader title={title} level={1} />
-      <main className="min-h-[60vh]">
-        <section className="bg-primary-soft-background">
+      <main className="theme-pastel min-h-[60vh] bg-white text-foreground">
+        <section className="bg-background">
           <div className="container mx-auto flex max-w-7xl flex-col gap-3 px-4 pb-6 pt-7 md:gap-3.5 md:px-6 md:pb-10 md:pt-14">
-            <p className="text-xs font-extrabold tracking-[0.14em] text-primary">
-              {label}
-            </p>
-            <h1 className="font-heading-family max-w-[820px] text-section font-extrabold leading-tight tracking-tight text-foreground md:text-page">
+            <p className="text-base text-muted-foreground">{label}</p>
+            <h1 className="max-w-[820px] text-section font-extrabold leading-tight tracking-tight text-foreground md:text-page">
               {headline}
             </h1>
             <p className="max-w-[620px] text-base leading-relaxed text-muted-foreground">
