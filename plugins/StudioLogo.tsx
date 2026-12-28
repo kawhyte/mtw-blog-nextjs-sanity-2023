@@ -5,7 +5,7 @@ export function StudioLogo() {
     <img
       src="/icon/mtw-logo.svg"
       alt="Meet the Whytes"
-      style={{ width: '100%', height: '100%', borderRadius: 6, objectFit: 'cover' }}
+      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
     />
   )
 }

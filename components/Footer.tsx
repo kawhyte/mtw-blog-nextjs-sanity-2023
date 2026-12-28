@@ -48,7 +48,6 @@ export default function Footer() {
                 aria-label="Meet the Whytes home"
               >
                 <Image
-                  className="rounded-xl"
                   src="/icon/mtw-logo.svg"
                   unoptimized
                   alt=""
