@@ -8,6 +8,7 @@ import SearchSuggestions, {
   type SectionCounts,
 } from 'components/search/SearchSuggestions'
 import { pastelLink } from 'components/ui/pastel-styles'
+import { isFlagCountry } from 'lib/countryFlags'
 import {
   countryForQuery,
   idsInCountry,
@@ -225,11 +226,13 @@ const SearchResults = ({ settings, counts }: SearchPageProps) => {
   const country = searchQuery ? countryForQuery(searchQuery) : null
   const groups = country ? COUNTRY_SEARCH_GROUPS : SEARCH_GROUPS
 
-  // Words to highlight in card titles (none for a country, or "United States"
-  // would light up United Center)
+  // Words to highlight in card titles. None when browsing a country (a tapped
+  // flag): it reads like Ctrl+F, and "United States" would light up United Center
+  const browsingCountry =
+    country !== null || (!!searchQuery && isFlagCountry(searchQuery))
   const highlightWords = useMemo(
-    () => (searchQuery && !country ? toSearchWords(searchQuery) : []),
-    [searchQuery, country],
+    () => (searchQuery && !browsingCountry ? toSearchWords(searchQuery) : []),
+    [searchQuery, browsingCountry],
   )
 
   // Debounce the query so rapid URL changes (browser back/forward) don't fire

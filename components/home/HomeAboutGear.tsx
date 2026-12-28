@@ -1,5 +1,6 @@
 import SanityImage from 'components/SanityImage'
 import { pastelLink } from 'components/ui/pastel-styles'
+import { FLAGS } from 'lib/countryFlags'
 import type { HomeGear } from 'lib/homeData'
 import { Globe } from 'lucide-react'
 import Image from 'next/image'
@@ -13,27 +14,6 @@ const DUO = [
 
 // Typed in by hand (not in Sanity): bump it after a new country
 const COUNTRIES_VISITED = 18
-
-// A sample of the countries above; SVGs live in public/flags/<code>.svg
-// (from the MIT-licensed country-flag-icons package). Each flag opens our
-// reviews there: a site search for the country name, which matches review
-// locations like "Tokyo, Japan". US and Canadian ones are stored by state or
-// province ("Chicago, IL"); lib/countrySearch.ts finds those.
-const FLAGS: { code: string; name: string }[] = [
-  { code: 'us', name: 'United States' },
-  { code: 'jm', name: 'Jamaica' },
-  { code: 'jp', name: 'Japan' },
-  { code: 'sg', name: 'Singapore' },
-  { code: 'id', name: 'Indonesia' },
-  { code: 'ca', name: 'Canada' },
-  { code: 'mx', name: 'Mexico' },
-  { code: 'gb', name: 'United Kingdom' },
-  { code: 'fr', name: 'France' },
-  { code: 'nl', name: 'Netherlands' },
-  { code: 'dk', name: 'Denmark' },
-  { code: 'se', name: 'Sweden' },
-  { code: 'fi', name: 'Finland' },
-]
 
 export interface AboutStats {
   arenasVisited: number
