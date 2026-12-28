@@ -44,6 +44,7 @@ import {
   Pill,
   ScoreCircle,
   SectionVideos,
+  toneIcon,
 } from './parts'
 
 type Props = { review: CruiseReview; photos?: ReactNode }
@@ -90,12 +91,12 @@ export function ShipSection({ review, photos }: Props) {
     <CruiseSection id="ship" title="Ship & vibe">
       {photos}
       <div
-        className={`grid gap-5 ${facts.length && hasVibe ? 'lg:grid-cols-[3fr_2fr]' : ''}`}
+        className={`grid gap-8 ${facts.length && hasVibe ? 'lg:grid-cols-[3fr_2fr] lg:gap-12' : ''}`}
       >
         {facts.length > 0 && (
-          <Card>
+          <Card tone="plain">
             <CardTitle>Ship facts</CardTitle>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-3">
               {facts.map(([label, value, sub]) => (
                 <Fact key={label} label={label} value={value} sub={sub} />
               ))}
@@ -114,7 +115,7 @@ export function ShipSection({ review, photos }: Props) {
           </Card>
         )}
         {hasVibe && (
-          <Card>
+          <Card tone="plain">
             <CardTitle>The vibe</CardTitle>
             <div className="flex flex-col gap-3">
               {crowd.length > 0 && (
@@ -133,7 +134,7 @@ export function ShipSection({ review, photos }: Props) {
                 </div>
               )}
               {(v?.crowdAge || v?.nightlife) && (
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-x-6 gap-y-4">
                   {v?.crowdAge && (
                     <Fact
                       label="Age mix"
@@ -281,24 +282,24 @@ export function CabinSection({ review, photos }: Props) {
       <OurTake text={review.cabinTake} />
       {photos}
       <div
-        className={`grid items-start gap-5 ${isShort ? 'lg:grid-cols-[minmax(0,1fr)_270px]' : ''}`}
+        className={`grid items-start gap-8 ${isShort ? 'lg:grid-cols-[minmax(0,1fr)_270px] lg:gap-12' : ''}`}
       >
-        <div className="flex min-w-0 flex-col gap-5">
+        <div className="flex min-w-0 flex-col gap-8">
           {facts.length > 0 && (
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-4">
               {facts.map(([label, value, sub]) => (
                 <Fact key={label} label={label} value={value} sub={sub} />
               ))}
             </div>
           )}
           {(has(c.liked) || has(c.disliked)) && (
-            <div className="grid gap-5 md:grid-cols-2">{likes}</div>
+            <div className="grid gap-8 md:grid-cols-2 md:gap-12">{likes}</div>
           )}
         </div>
         {isShort && video}
       </div>
       {(has(c.tips) || hasPerks) && (
-        <div className="grid items-start gap-5 md:grid-cols-2">
+        <div className="grid items-start gap-3 md:grid-cols-2 md:gap-x-12 md:gap-y-8">
           {has(c.tips) && (
             <FoldCard
               tone="amber"
@@ -392,7 +393,7 @@ export function CostSection({ review }: Props) {
       scoreLabel="Value score"
     >
       <OurTake text={review.valueTake} />
-      <div className="grid items-start gap-5 lg:grid-cols-2">
+      <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
         {items.length > 0 && (
           <Card>
             <div className="flex flex-wrap items-end gap-x-8 gap-y-3">
@@ -449,7 +450,7 @@ export function CostSection({ review }: Props) {
           </Card>
         )}
         {(packages.length > 0 || has(review.moneyTips)) && (
-          <div className="flex min-w-0 flex-col gap-5">
+          <div className="flex min-w-0 flex-col gap-3 md:gap-8">
             {packages.map((p) => (
               <PackageCard key={p._key} pkg={p} />
             ))}
@@ -466,7 +467,7 @@ export function CostSection({ review }: Props) {
         )}
       </div>
       {(has(audit?.frictionFree) || has(audit?.traps)) && (
-        <div className="grid items-start gap-5 md:grid-cols-2">
+        <div className="grid items-start gap-3 md:grid-cols-2 md:gap-x-12 md:gap-y-8">
           {has(audit?.frictionFree) && (
             <FoldCard
               tone="green"
@@ -621,7 +622,7 @@ export function ActivitiesSection({ review, photos }: Props) {
       <OurTake text={review.entertainmentTake} />
       {photos}
       {(shows.length > 0 || attractions.length > 0) && (
-        <div className="grid items-start gap-2.5 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
+        <div className="grid items-start gap-2.5 md:grid-cols-2 md:gap-x-10 md:gap-y-6 lg:grid-cols-3">
           {shows.map((s) => (
             <FoldCard
               key={s._key}
@@ -667,10 +668,10 @@ export function ActivitiesSection({ review, photos }: Props) {
       )}
       {(sportsFacts.length > 0 || showWifi) && (
         <div
-          className={`grid items-start gap-5 ${sportsFacts.length && showWifi ? 'lg:grid-cols-[3fr_2fr]' : ''}`}
+          className={`grid items-start gap-8 ${sportsFacts.length && showWifi ? 'lg:grid-cols-[3fr_2fr] lg:gap-12' : ''}`}
         >
           {sportsFacts.length > 0 && (
-            <Card>
+            <Card tone="plain">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="flex items-center gap-2 text-lg font-extrabold md:text-title">
                   <Tv className="h-5 w-5" aria-hidden="true" />
@@ -683,7 +684,7 @@ export function ActivitiesSection({ review, photos }: Props) {
                   </div>
                 )}
               </div>
-              <div className="grid gap-3 sm:grid-cols-3">
+              <div className="grid gap-x-6 gap-y-4 sm:grid-cols-3">
                 {sportsFacts.map(([label, value, sub]) => (
                   <Fact key={label} label={label} value={value} sub={sub} />
                 ))}
@@ -744,7 +745,10 @@ export function ActivitiesSection({ review, photos }: Props) {
       )}
       {has(review.reservationTips) && (
         <Card tone="amber">
-          <CardTitle>Book ahead</CardTitle>
+          <CardTitle>
+            {toneIcon('amber')}
+            Book ahead
+          </CardTitle>
           <Bullets items={review.reservationTips} />
         </Card>
       )}
@@ -760,7 +764,7 @@ function WifiCard({ wifi }: { wifi: NonNullable<CruiseReview['wifi']> }) {
     : wifi.plan && WIFI_PLAN[wifi.plan]
   const provider = wifi.planName?.match(/\((.*)\)/)?.[1]
   return (
-    <Card tone={verdict?.tone ?? 'plain'}>
+    <Card tone="plain">
       <div className="mb-3 flex items-center gap-3">
         <span
           className={`flex h-10 w-10 items-center justify-center rounded-xl border ${verdict?.className ?? 'border-border bg-muted'}`}
@@ -776,7 +780,7 @@ function WifiCard({ wifi }: { wifi: NonNullable<CruiseReview['wifi']> }) {
           </div>
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-4">
         {plan && <Fact label="Plan" value={plan} sub={provider} />}
         {wifi.devices && (
           <Fact
@@ -864,10 +868,10 @@ export function PortsSection({ review, photos }: Props) {
       <OurTake text={review.portsTake} />
       {photos}
       <div
-        className={`grid items-start gap-5 ${days.length && hasLogistics ? 'lg:grid-cols-[3fr_2fr]' : ''}`}
+        className={`grid items-start gap-8 ${days.length && hasLogistics ? 'lg:grid-cols-[3fr_2fr] lg:gap-12' : ''}`}
       >
         {days.length > 0 && (
-          <Card>
+          <Card tone="plain">
             {review.itineraryName && (
               <CardTitle>{review.itineraryName}</CardTitle>
             )}
@@ -945,7 +949,7 @@ export function PortsSection({ review, photos }: Props) {
           </Card>
         )}
         {hasLogistics && (
-          <div className="flex min-w-0 flex-col gap-5">
+          <div className="flex min-w-0 flex-col gap-3 md:gap-8">
             {(g?.airport || g?.terminal) && (
               <FoldCard
                 tone="plain"
@@ -962,7 +966,7 @@ export function PortsSection({ review, photos }: Props) {
                   .filter(Boolean)
                   .join(' · ')}
               >
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-x-6 gap-y-4">
                   {g?.airport && <Fact label="Fly into" value={g.airport} />}
                   {g?.transfer && (
                     <Fact
@@ -1004,7 +1008,7 @@ export function PortsSection({ review, photos }: Props) {
                   .filter(Boolean)
                   .join('')}
               >
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-x-6 gap-y-4">
                   {emb?.lines && (
                     <Fact
                       label="Boarding lines"
@@ -1075,7 +1079,7 @@ export function VerdictSection({
       scoreLabel="Overall"
     >
       {(has(review.positives) || has(review.negatives)) && (
-        <div className="grid items-start gap-5 md:grid-cols-2">
+        <div className="grid items-start gap-3 md:grid-cols-2 md:gap-x-12 md:gap-y-8">
           {has(review.positives) && (
             <Card tone="plain">
               <CardTitle>
@@ -1097,16 +1101,22 @@ export function VerdictSection({
         </div>
       )}
       {(has(review.bookItIf) || has(review.skipItIf)) && (
-        <div className="grid items-start gap-5 md:grid-cols-2">
+        <div className="grid items-start gap-3 md:grid-cols-2 md:gap-x-12 md:gap-y-8">
           {has(review.bookItIf) && (
             <Card tone="green">
-              <CardTitle>Book it if</CardTitle>
+              <CardTitle>
+                {toneIcon('green')}
+                Book it if
+              </CardTitle>
               <Bullets items={review.bookItIf} />
             </Card>
           )}
           {has(review.skipItIf) && (
             <Card tone="red">
-              <CardTitle>Skip it if</CardTitle>
+              <CardTitle>
+                <X className="h-5 w-5 text-destructive" aria-hidden="true" />
+                Skip it if
+              </CardTitle>
               <Bullets items={review.skipItIf} />
             </Card>
           )}
