@@ -219,7 +219,7 @@ export default function CityPage({ location, data, settings }: CityPageProps) {
                       href={`/arena/${arena.slug}`}
                       className="group relative flex flex-col overflow-hidden rounded-2xl bg-background"
                     >
-                      {arena.arenaImage?.asset?._ref && (
+                      {arena.arenaImage?.asset && (
                         <SanityImage
                           image={arena.arenaImage}
                           width={600}
