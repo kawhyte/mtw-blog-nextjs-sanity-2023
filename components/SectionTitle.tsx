@@ -29,7 +29,7 @@ export default function SectionTitle({
     >
       <h2
         className={cn(
-          'text-sm font-bold uppercase tracking-widest border-b-4 border-foreground pb-2 mb-6',
+          'text-sm font-bold uppercase tracking-widest border-b-4 border-foreground pb-2 mb-6 pastel:border-b-0 pastel:pb-0 pastel:text-title pastel:normal-case pastel:tracking-tight',
           { 'mx-auto max-w-fit': isCentered },
           { 'flex flex-wrap items-center gap-x-3 gap-y-1': !!badge },
         )}

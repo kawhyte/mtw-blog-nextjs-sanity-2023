@@ -41,7 +41,7 @@ export default function DishCard({ dish }: { dish: FoodReviewDish }) {
           />
         )}
         {chefsKiss && (
-          <span className="absolute left-2.5 top-2.5 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-foreground shadow">
+          <span className="absolute left-2.5 top-2.5 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-foreground shadow pastel:rounded-lg pastel:shadow-none">
             Chef’s kiss
           </span>
         )}

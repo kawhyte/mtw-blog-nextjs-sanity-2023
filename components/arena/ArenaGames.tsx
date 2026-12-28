@@ -4,13 +4,11 @@ import Image from 'next/image'
 
 const gameDate = (date?: string) =>
   date
-    ? new Date(`${date}T12:00:00`)
-        .toLocaleDateString('en-US', {
-          month: 'short',
-          day: 'numeric',
-          year: 'numeric',
-        })
-        .toUpperCase()
+    ? new Date(`${date}T12:00:00`).toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+      })
     : null
 
 const headshot = (team: any, playerId: number) =>
@@ -38,7 +36,7 @@ function TeamLogo({ team, size }: { team: any; size: number }) {
       width={size}
       height={size}
       loading="lazy"
-      className="shrink-0 rounded-xl border-2 border-border bg-white object-contain p-0.5"
+      className="shrink-0 rounded-xl border border-border bg-white object-contain p-0.5"
     />
   )
 }
@@ -61,14 +59,16 @@ function GameCard({ game, team }: { game: any; team: any }) {
       : null
 
   return (
-    <div className="flex w-[78vw] max-w-[268px] shrink-0 snap-start flex-col gap-3 rounded-2xl border-[3px] border-border-bold bg-card p-4">
-      <div className="flex flex-wrap items-center gap-1.5 text-xs font-extrabold tracking-[0.1em] text-muted-foreground">
+    <div className="flex w-[78vw] max-w-[268px] shrink-0 snap-start flex-col gap-3 rounded-2xl bg-background p-4">
+      <div className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
         <span>
-          FINAL{gameDate(game.gameDate) ? ` · ${gameDate(game.gameDate)}` : ''}
+          Final{gameDate(game.gameDate) ? ` · ${gameDate(game.gameDate)}` : ''}
         </span>
-        {overtime && <span className="text-warning">· {overtime}</span>}
+        {overtime && (
+          <span className="font-bold text-foreground">· {overtime}</span>
+        )}
         {extra && (
-          <span className="rounded-full bg-primary-soft-background px-2 py-0.5 tracking-normal text-primary">
+          <span className="rounded-md bg-pastel-butter px-2 py-0.5 text-xs font-bold text-pastel-ink">
             {extra}
           </span>
         )}
@@ -99,16 +99,14 @@ function GameCard({ game, team }: { game: any; team: any }) {
       </div>
 
       {game.playerOfGame?.length > 0 && (
-        <div className="flex flex-col gap-2.5 border-t-2 border-muted pt-3">
-          <span className="text-xs font-extrabold tracking-[0.1em] text-muted-foreground">
-            TOP SCORERS
-          </span>
+        <div className="flex flex-col gap-2.5 border-t border-border pt-3">
+          <span className="text-sm text-muted-foreground">Top scorers</span>
           {game.playerOfGame.map((player: any, i: number) => (
             <div
               key={player._key ?? i}
               className="flex min-w-0 items-center gap-2.5"
             >
-              <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted text-xs font-extrabold text-muted-foreground">
+              <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white text-xs font-bold text-muted-foreground">
                 {initials(player.playerName)}
                 {player.nbaPlayerId && (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -118,7 +116,7 @@ function GameCard({ game, team }: { game: any; team: any }) {
                     width={36}
                     height={36}
                     loading="lazy"
-                    className="absolute inset-0 h-full w-full bg-muted object-cover"
+                    className="absolute inset-0 h-full w-full bg-white object-cover"
                     onError={(e) => {
                       ;(e.target as HTMLImageElement).style.display = 'none'
                     }}
@@ -202,6 +200,7 @@ export default function ArenaGames({ teams }: { teams: any[] }) {
         }
         return (
           <SwipeRow
+            pastel
             key={team.name}
             title={i === 0 ? 'Games we attended' : `${team.name} games`}
             subtitle={
@@ -220,14 +219,12 @@ export default function ArenaGames({ teams }: { teams: any[] }) {
 
       {others.length > 0 && (
         <div className="flex flex-col gap-3">
-          <span className="text-xs font-extrabold tracking-[0.12em] text-muted-foreground">
-            ALSO PLAYS HERE
-          </span>
+          <span className="text-sm text-muted-foreground">Also plays here</span>
           <ul className="flex flex-wrap gap-2">
             {others.map((team) => (
               <li
                 key={team.name}
-                className="flex items-center gap-2 rounded-full border-2 border-border bg-card py-1 pl-1 pr-3 text-sm"
+                className="flex items-center gap-2 rounded-[10px] bg-background py-1 pl-1 pr-3 text-sm"
               >
                 <TeamLogo team={team} size={28} />
                 <span className="font-semibold">{team.name}</span>

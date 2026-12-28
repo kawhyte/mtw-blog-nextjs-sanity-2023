@@ -102,8 +102,8 @@ export default function ArenaViewFromSeat({
     facts.map((fact) => (
       <span
         key={fact}
-        className={`rounded-full px-3 py-1.5 text-sm font-extrabold ${
-          onPhoto ? 'bg-white text-foreground shadow' : 'bg-muted text-foreground'
+        className={`rounded-lg px-3 py-1.5 text-sm font-bold ${
+          onPhoto ? 'bg-white text-foreground' : 'bg-muted text-foreground'
         }`}
       >
         {fact}
@@ -133,10 +133,10 @@ export default function ArenaViewFromSeat({
                 setActiveTab(i)
                 setIsModalOpen(false)
               }}
-              className={`min-h-10 rounded-full px-4 text-sm font-bold transition-colors ${
+              className={`min-h-11 rounded-[10px] px-4 text-base font-bold transition-colors ${
                 activeTab === i
-                  ? 'bg-foreground text-background'
-                  : 'border-2 border-border bg-card text-foreground hover:border-foreground/40'
+                  ? 'bg-foreground text-white'
+                  : 'bg-background text-foreground hover:bg-pastel-butter'
               }`}
             >
               {entry.seatInfo ||
@@ -205,7 +205,7 @@ export default function ArenaViewFromSeat({
                   }
                   className={`relative overflow-hidden bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     fewThumbs
-                      ? 'aspect-[4/5] rounded-2xl border-2 border-border'
+                      ? 'aspect-[4/5] rounded-2xl border-[3px] border-border-bold'
                       : 'aspect-[4/3] rounded-xl'
                   }`}
                 >

@@ -31,3 +31,15 @@ export default function ScoreChip({
     </span>
   )
 }
+
+/**
+ * The chip's colours for a score badge shared with old-look pages: they only
+ * apply inside `.theme-pastel` (and win over an inline background).
+ */
+export const pastelScoreClass = (display: string) => {
+  const score = Number(display)
+  const base = 'pastel:text-pastel-ink!'
+  if (score >= 4) return `${base} pastel:bg-pastel-green!`
+  if (score >= 3) return `${base} pastel:bg-pastel-butter!`
+  return `${base} pastel:bg-pastel-peach!`
+}

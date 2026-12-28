@@ -75,7 +75,7 @@ export default function HeroPhotoGallery({
   return (
     <div className={bare ? 'relative' : 'container mx-auto px-4 py-8 relative'}>
       {/* Mobile: Main image only */}
-      <div className="relative h-96 md:hidden">
+      <div className="relative h-96 md:hidden pastel:overflow-hidden pastel:rounded-2xl">
         <FadeImage
           image={mainImage}
           src={
@@ -89,14 +89,14 @@ export default function HeroPhotoGallery({
           alt={mainImage.alt || 'Main photo'}
           fill
           sizes="100vw"
-          className="rounded-xl object-cover"
+          className="rounded-xl object-cover pastel:rounded-none"
           priority={true}
         />
       </div>
 
       {/* Desktop: 1 large photo + up to 4 small tiles; layout adapts to how many there are */}
       <div
-        className={`hidden md:grid h-[550px] gap-2 overflow-hidden rounded-xl ${otherImages.length > 0 ? 'grid-cols-2' : 'grid-cols-1'}`}
+        className={`hidden md:grid h-[550px] gap-2 overflow-hidden rounded-xl pastel:rounded-2xl ${otherImages.length > 0 ? 'grid-cols-2' : 'grid-cols-1'}`}
       >
         <div className="relative">
           <FadeImage
@@ -153,7 +153,7 @@ export default function HeroPhotoGallery({
       {/* Show all photos button */}
       <button
         onClick={onShowAllPhotos}
-        className="absolute bottom-12 right-8 bg-background text-foreground border border-border font-semibold py-2 px-4 rounded-lg flex items-center space-x-2 hover:bg-muted transition-colors duration-200"
+        className="absolute bottom-12 right-8 pastel:bottom-4 pastel:right-4 bg-background text-foreground border border-border font-semibold py-2 px-4 rounded-lg flex items-center space-x-2 hover:bg-muted transition-colors duration-200 pastel:rounded-[10px] pastel:border-0 pastel:bg-white pastel:font-bold pastel:hover:bg-pastel-butter"
       >
         <Camera className="h-5 w-5" />
         <span>Show all photos</span>

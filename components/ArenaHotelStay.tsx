@@ -3,12 +3,11 @@ import { calculateRating } from 'lib/calculateRating'
 import { hotelScoreOptions } from 'lib/poolExpected'
 import { HOTEL_WEIGHTS } from 'lib/ratingWeights'
 import { urlForImage } from 'lib/sanity.image'
-import { BedDouble, MapPin } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { Badge } from '@/components/ui/badge'
-import { Card, CardContent } from '@/components/ui/card'
+import { pastelLink } from '@/components/ui/pastel-styles'
+import ScoreChip from '@/components/ui/score-chip'
 
 import SectionTitle from './SectionTitle'
 
@@ -52,75 +51,47 @@ function HotelStayCard({ stay }: { stay: HotelStayData }) {
     : null
 
   return (
-    <Card className="max-w-2xl border-2 border-border shadow-brutalist-sm">
-      <CardContent className="p-4 sm:p-6">
-        <div className="flex items-start gap-4">
-          {hasReview && hotel?.coverImage && (
-            <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-lg">
-              <Image
-                src={urlForImage(hotel.coverImage)
-                  .width(224)
-                  .height(160)
-                  .fit('crop')
-                  .url()}
-                alt={`${displayName} hotel`}
-                fill
-                className="object-cover"
-                sizes="112px"
-                loading="lazy"
-              />
-            </div>
-          )}
-
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1">
-              Hotel Stay
-            </p>
-            <h3 className="text-lg font-bold text-foreground leading-tight mb-2">
-              {displayName}
-            </h3>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
-              {hotel?.location && (
-                <span className="flex items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5 shrink-0" />
-                  {hotel.location}
-                </span>
-              )}
-              {nightsLabel && (
-                <span className="flex items-center gap-1">
-                  <BedDouble className="h-3.5 w-3.5 shrink-0" />
-                  {nightsLabel}
-                </span>
-              )}
-            </div>
-
-            <div className="mt-3 flex flex-wrap items-center gap-3">
-              {ratingResult && (
-                <Badge
-                  className="font-bold text-sm"
-                  style={{
-                    backgroundColor: ratingResult.color,
-                    color: ratingResult.textColor,
-                  }}
-                >
-                  {ratingResult.displayRating} / 5 &bull;{' '}
-                  {ratingResult.textRating}
-                </Badge>
-              )}
-              {hasReview && hotel?.slug && (
-                <Link
-                  href={`/hotel/${hotel.slug}`}
-                  className="text-sm font-semibold text-primary hover:underline"
-                >
-                  Read our review &rarr;
-                </Link>
-              )}
-            </div>
-          </div>
+    <div className="flex max-w-2xl items-center gap-4 rounded-2xl bg-background p-4">
+      {hasReview && hotel?.coverImage && (
+        <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl sm:h-24 sm:w-32">
+          <Image
+            src={urlForImage(hotel.coverImage)
+              .width(256)
+              .height(192)
+              .fit('crop')
+              .url()}
+            alt={`${displayName} hotel`}
+            fill
+            className="object-cover"
+            sizes="128px"
+            loading="lazy"
+          />
         </div>
-      </CardContent>
-    </Card>
+      )}
+
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
+        <h3 className="text-lg font-bold leading-tight">{displayName}</h3>
+        <p className="text-sm text-muted-foreground">
+          {[hotel?.location, nightsLabel].filter(Boolean).join(' · ')}
+        </p>
+        {hasReview && (
+          <Link
+            href={`/hotel/${hotel!.slug}`}
+            className={`-mb-1 py-1 font-bold ${pastelLink}`}
+          >
+            Read our review
+          </Link>
+        )}
+      </div>
+
+      {ratingResult && (
+        <ScoreChip
+          score={Number(ratingResult.displayRating)}
+          textRating={ratingResult.textRating}
+          className="shrink-0 self-start"
+        />
+      )}
+    </div>
   )
 }
 
@@ -143,9 +114,9 @@ export default function ArenaHotelStay({
   const isMultiple = validStays.length > 1
 
   return (
-    <section className="py-8 md:py-12">
-      <SectionTitle header="Where We Stayed" />
-      <div className="container mx-auto px-4 md:px-6">
+    <section>
+      <SectionTitle header="Where we stayed" flush />
+      <div>
         <div className="flex flex-col gap-6">
           {validStays.map((stay, i) => {
             // Use the stay's explicit date, fall back to the arena's visit date for single stays
@@ -158,7 +129,7 @@ export default function ArenaHotelStay({
             return (
               <div key={stay.visitDate ?? i}>
                 {dateLabel && (
-                  <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-2">
+                  <p className="mb-2 text-sm text-muted-foreground">
                     {dateLabel}
                   </p>
                 )}
