@@ -169,7 +169,21 @@ export default function IndexPage({
               </SwipeRow>
             )}
 
-            <HomeAboutGear gear={gear} gearCount={counts.gear} />
+            <HomeAboutGear
+              gear={gear}
+              gearCount={counts.gear}
+              stats={
+                counts.arenas > 0
+                  ? {
+                      arenasVisited: quest?.visited ?? counts.arenas,
+                      arenasTotal: quest?.total ?? counts.arenas,
+                      hotels: counts.hotels,
+                      food: counts.food,
+                      cruises: counts.cruises,
+                    }
+                  : undefined
+              }
+            />
 
             <HomeVideos
               videos={youtubeVideos}
