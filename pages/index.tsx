@@ -2,12 +2,11 @@ import IndexPage, { type IndexPageProps } from 'components/IndexPage'
 import PreviewIndexPage from 'components/PreviewIndexPage'
 import {
   freshFromTheRoad,
+  pickHeroArenas,
   questProgress,
-  rankArenas,
   toHomeArena,
   toHomeGear,
   topArenas,
-  toSeats,
 } from 'lib/homeData'
 import { topFavourites } from 'lib/reviewListing'
 import {
@@ -89,12 +88,11 @@ export const getStaticProps: GetStaticProps<
       : await fetchPlaylistVideos(process.env.YOUTUBE_PLAYLIST_ID ?? '')
 
   const arenas = arenaCards.map(toHomeArena)
-  const rankedArenas = rankArenas(arenaCards)
 
   return {
     props: {
       settings,
-      heroSeats: toSeats(rankedArenas),
+      heroArenas: pickHeroArenas(arenas),
       quest: questProgress(arenas.length, arenasToGo),
       latestArenas: arenas.slice(0, 8),
       counts: {
@@ -106,7 +104,7 @@ export const getStaticProps: GetStaticProps<
         gear: gear.length,
       },
       fresh: freshFromTheRoad(hotels, food, guides, cruises),
-      favouriteArenas: topArenas(rankedArenas),
+      favouriteArenas: topArenas(arenaCards),
       favouriteHotels: topFavourites(hotels),
       favouriteFood: topFavourites(food),
       gear: toHomeGear(gear),
@@ -116,7 +114,7 @@ export const getStaticProps: GetStaticProps<
       preview,
       token: previewData.token ?? null,
     },
-    // Also picks up new YouTube uploads
+    // Also re-picks the random hero arenas and picks up new YouTube uploads
     // about once a minute
     revalidate: 60,
   }

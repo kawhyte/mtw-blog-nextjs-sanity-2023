@@ -53,7 +53,7 @@ export default function HomeQuickLinks({ counts }: { counts: HomeCounts }) {
         <Link
           key={href}
           href={href}
-          className="flex min-w-0 flex-col items-center gap-0.5 rounded-lg bg-card px-1 py-3 text-xs font-medium transition-colors hover:bg-seat-butter md:rounded-xl md:text-sm lg:flex-row lg:items-baseline lg:gap-2.5 lg:p-5 lg:text-base"
+          className="flex min-w-0 flex-col items-center gap-0.5 rounded-lg bg-card px-1 py-3 text-xs font-medium transition-colors hover:bg-pastel-butter md:rounded-xl md:text-sm lg:flex-row lg:items-baseline lg:gap-2.5 lg:p-5 lg:text-base"
         >
           <b className="text-title leading-none tracking-tight lg:text-3xl">
             {count}

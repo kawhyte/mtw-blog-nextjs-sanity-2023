@@ -5,12 +5,15 @@ import type { ArenaHighlightCard, Essential } from './sanity.queries'
 
 /*
  * Homepage data, shaped on the server so the page ships only what the cards
- * need. Everything here runs in getStaticProps.
+ * need. Everything here runs in getStaticProps, so the random hero pick is
+ * made once per page refresh (no photo swap in the browser).
  */
 
 /** An arena as a homepage card, plus the colour of its score */
 export interface HomeArena extends ListingItem {
   ratingColor: string | null
+  /** The photo is big enough for the large hero spot without looking pixelated */
+  sharp: boolean
 }
 
 export type FreshKind = 'hotel' | 'food' | 'guide' | 'cruise'
@@ -41,9 +44,11 @@ const dimensions = (image: any) => {
   return { width, height }
 }
 
-// Short side, in pixels, a photo needs for the ~250px square cards (2x for
-// sharp screens)
+// Short side, in pixels, the photo needs for each spot (2x for sharp screens):
+// the square cards are ~250px, the big hero tile ~380 x 480
 const CARD_MIN = 500
+const LEAD_MIN_HEIGHT = 900
+const LEAD_MIN_WIDTH = 700
 
 /**
  * The arena's sharpest photo: the first hero photo when it's big enough
@@ -70,6 +75,7 @@ function bestPhoto(arena: ArenaHighlightCard) {
 export const toHomeArena = (arena: ArenaHighlightCard): HomeArena => {
   const average = Number(arena.displayRating?.average)
   const photo = bestPhoto(arena)
+  const { width, height } = dimensions(photo)
   return {
     _id: arena._id,
     title: arena.name ?? '',
@@ -87,6 +93,7 @@ export const toHomeArena = (arena: ArenaHighlightCard): HomeArena => {
           }
         : null,
     ratingColor: arena.displayRating?.color ?? null,
+    sharp: height >= LEAD_MIN_HEIGHT && width >= LEAD_MIN_WIDTH,
   }
 }
 
@@ -95,19 +102,11 @@ export interface RankedArena extends HomeArena {
   rank: number
 }
 
-/** A seat in the hero's seating chart */
-export interface SeatArena {
-  slug: string
-  name: string
-  score: string
-  rank: number
-}
-
 /**
- * Every scored arena, ranked like /arenas: by the unrounded score, with
- * exactly equal scores sharing a rank.
+ * The top 12 arenas for "Whytes' favourites", ranked like /arenas: by the
+ * unrounded score, with exactly equal scores sharing a rank.
  */
-export const rankArenas = (cards: ArenaHighlightCard[]): RankedArena[] => {
+export const topArenas = (cards: ArenaHighlightCard[]): RankedArena[] => {
   const scored = cards
     .map((card) => ({
       arena: toHomeArena(card),
@@ -122,23 +121,25 @@ export const rankArenas = (cards: ArenaHighlightCard[]): RankedArena[] => {
       prev && Math.abs(prev.score - score) < 1e-9 ? ranked[index - 1].rank : index + 1
     ranked.push({ ...arena, rank })
   })
-  return ranked
+  return ranked.slice(0, FAVOURITES_COUNT)
 }
 
-/** The top 12 arenas for "Whytes' favourites" */
-export const topArenas = (ranked: RankedArena[]): RankedArena[] =>
-  ranked.slice(0, FAVOURITES_COUNT)
+const shuffle = <T>(items: T[]) => {
+  const out = [...items]
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[out[i], out[j]] = [out[j], out[i]]
+  }
+  return out
+}
 
-/** The seating chart needs names, scores and links only, not photos */
-export const toSeats = (ranked: RankedArena[]): SeatArena[] =>
-  ranked
-    .filter((arena) => arena.slug && arena.rating)
-    .map(({ slug, title, rating, rank }) => ({
-      slug,
-      name: title,
-      score: rating!.display,
-      rank,
-    }))
+/** 3 random visited arenas with photos; the first (big) one has a sharp photo */
+export function pickHeroArenas(arenas: HomeArena[]): HomeArena[] {
+  const withPhotos = shuffle(arenas.filter((a) => a.coverImage && a.slug))
+  const leadIndex = withPhotos.findIndex((a) => a.sharp)
+  if (leadIndex > 0) withPhotos.unshift(...withPhotos.splice(leadIndex, 1))
+  return withPhotos.slice(0, 3)
+}
 
 /** Quest progress for the hero; null when the arenas to go didn't load */
 export function questProgress(
