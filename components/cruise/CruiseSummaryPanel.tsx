@@ -1,4 +1,5 @@
-import { scoreCircleClass, scoreTextClass } from 'components/ui/score-circle'
+import { pastelLink } from 'components/ui/pastel-styles'
+import { chipColor } from 'components/ui/score-chip'
 import type { RatingResult } from 'lib/calculateRating'
 import {
   cruiseCost,
@@ -17,12 +18,6 @@ import { Play, Tv, Wifi } from 'lucide-react'
 import { Eyebrow, Pill } from './parts'
 
 const NAMES: Record<string, string> = { rene: 'René', kenny: 'Kenny' }
-
-const SAIL_AGAIN_TEXT = {
-  success: 'text-success',
-  warning: 'text-warning',
-  destructive: 'text-destructive',
-}
 
 /**
  * The cruise's score, name and key facts. Sits in the left column next to the
@@ -67,22 +62,18 @@ export default function CruiseSummaryPanel({
   const by = review.reviewedBy?.map((n) => NAMES[n] ?? n).join(' & ')
 
   return (
-    <div className="flex flex-col gap-4 xl:rounded-3xl xl:border-[3px] xl:border-border-bold xl:bg-card xl:p-6">
+    <div className="flex flex-col gap-4 xl:rounded-2xl xl:bg-background xl:p-6">
       {overall && (
         <div className="flex items-center gap-4">
           <div
             role="img"
             aria-label={`Rated ${overall.displayRating} out of 5, ${overall.textRating}`}
-            className={`font-heading-family flex h-[4.75rem] w-[4.75rem] shrink-0 items-center justify-center rounded-full pt-[0.2em] text-[1.9rem] font-extrabold xl:h-[5.5rem] xl:w-[5.5rem] xl:text-page ${scoreCircleClass(overall.textRating)}`}
+            className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-section font-bold tracking-tight text-pastel-ink xl:h-[5.5rem] xl:w-[5.5rem] xl:text-page ${chipColor(overall.displayRating)}`}
           >
             {overall.displayRating}
           </div>
           <div>
-            <div
-              className={`font-heading-family text-title font-extrabold ${scoreTextClass(overall.textRating)}`}
-            >
-              {overall.textRating}
-            </div>
+            <div className="text-title font-bold">{overall.textRating}</div>
             <div className="text-sm text-muted-foreground">
               Weighted across {scoredCount}{' '}
               {scoredCount === 1 ? 'category' : 'categories'}
@@ -92,7 +83,7 @@ export default function CruiseSummaryPanel({
       )}
 
       <div>
-        <h1 className="text-section font-extrabold leading-tight xl:text-[2rem]">
+        <h1 className="text-section font-extrabold leading-tight">
           {review.shipName || review.title}
         </h1>
         <p className="mt-1.5 text-base text-muted-foreground">
@@ -105,7 +96,7 @@ export default function CruiseSummaryPanel({
           {chips.map((chip, i) => (
             <li
               key={chip}
-              className={`rounded-full px-3 py-1 text-xs font-semibold ${i === 0 && review.lineTier ? 'bg-foreground text-background' : 'border border-border bg-stone-100 text-foreground'}`}
+              className={`rounded-lg px-2.5 py-1 text-sm font-semibold ${i === 0 && review.lineTier ? 'bg-foreground text-white' : 'bg-background xl:bg-white text-foreground'}`}
             >
               {chip}
             </li>
@@ -116,15 +107,13 @@ export default function CruiseSummaryPanel({
       {(wifiBadge || typeof sports === 'number') && (
         <div className="flex flex-wrap gap-2">
           {wifiBadge && (
-            <Pill
-              className={`min-h-9 rounded-xl border px-3 text-sm ${wifiBadge.className}`}
-            >
+            <Pill className={`min-h-9 ${wifiBadge.className}`}>
               <Wifi className="h-4 w-4" aria-hidden="true" />
               Wi-Fi: {wifiBadge.label}
             </Pill>
           )}
           {typeof sports === 'number' && (
-            <Pill className="min-h-9 rounded-xl border border-border bg-card px-3 text-sm text-foreground">
+            <Pill className="min-h-9 bg-background xl:bg-white text-foreground">
               <Tv className="h-4 w-4" aria-hidden="true" />
               Sports fans: {(sports / 2).toFixed(1)}
             </Pill>
@@ -133,13 +122,9 @@ export default function CruiseSummaryPanel({
       )}
 
       {sailAgain && (
-        <div className="rounded-2xl bg-primary-soft-background px-4 py-3">
+        <div className="rounded-2xl bg-pastel-cream p-4">
           <Eyebrow>Would we sail again?</Eyebrow>
-          <div
-            className={`font-heading-family mt-0.5 text-lg font-extrabold ${SAIL_AGAIN_TEXT[sailAgain.tone]}`}
-          >
-            {sailAgain.label}
-          </div>
+          <div className="mt-0.5 text-lg font-bold">{sailAgain}</div>
           {review.wouldSailAgainNote && (
             <p className="mt-0.5 text-sm leading-relaxed">
               {review.wouldSailAgainNote}
@@ -151,7 +136,7 @@ export default function CruiseSummaryPanel({
       {total > 0 && (
         <a
           href="#cost"
-          className="group block rounded-2xl border-2 border-border-bold bg-card px-4 py-3 transition-colors hover:bg-muted"
+          className="group block rounded-2xl bg-background xl:bg-white p-4 transition-colors hover:bg-pastel-butter xl:hover:bg-pastel-butter"
         >
           <Eyebrow>What we paid</Eyebrow>
           {perNight && (
@@ -166,7 +151,7 @@ export default function CruiseSummaryPanel({
           )}
           <div className="mt-0.5 text-sm">
             {money(total)} all in{review.guests ? ` for ${review.guests}` : ''}{' '}
-            <span className="font-bold whitespace-nowrap text-primary group-hover:underline">
+            <span className={`whitespace-nowrap font-bold ${pastelLink}`}>
               See the breakdown
             </span>
           </div>
@@ -176,7 +161,7 @@ export default function CruiseSummaryPanel({
       {review.youtube && (
         <a
           href="#cabin-tour"
-          className="flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-border-bold bg-card text-sm font-bold transition-colors hover:bg-muted"
+          className="flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-background xl:bg-white text-base font-bold transition-colors hover:bg-pastel-butter xl:hover:bg-pastel-butter"
         >
           <Play className="h-4 w-4 fill-current" aria-hidden="true" />
           Cabin tour

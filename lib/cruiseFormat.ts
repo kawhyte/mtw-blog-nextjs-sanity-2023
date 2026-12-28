@@ -74,14 +74,11 @@ export const BEST_FOR: Record<string, string> = {
   loyalty: 'Loyalty points runs',
 }
 
-export const SAIL_AGAIN: Record<
-  string,
-  { label: string; tone: 'success' | 'warning' | 'destructive' }
-> = {
-  yes: { label: 'Yes, absolutely', tone: 'success' },
-  conditional: { label: 'Yes, with conditions', tone: 'warning' },
-  maybe: { label: 'Maybe', tone: 'warning' },
-  no: { label: 'No', tone: 'destructive' },
+export const SAIL_AGAIN: Record<string, string> = {
+  yes: 'Yes, absolutely',
+  conditional: 'Yes, with conditions',
+  maybe: 'Maybe',
+  no: 'No',
 }
 
 export const RATING_LABELS: [string, string][] = [
@@ -180,15 +177,15 @@ export const VENUE_TYPE: Record<string, string> = {
 export const WORTH_IT: Record<string, { label: string; className: string }> = {
   yes: {
     label: 'Worth it',
-    className: 'bg-green-50 text-success border border-green-200',
+    className: 'bg-pastel-green text-pastel-ink',
   },
   once: {
     label: 'Worth it once',
-    className: 'bg-amber-50 text-amber-900 border border-amber-200',
+    className: 'bg-pastel-butter text-pastel-ink',
   },
   skip: {
     label: 'Skip it',
-    className: 'bg-red-50 text-destructive border border-red-200',
+    className: 'bg-pastel-peach text-pastel-ink',
   },
 }
 
@@ -215,22 +212,22 @@ export const WIFI_VERDICT: Record<
   great: {
     label: 'Great',
     tone: 'success',
-    className: 'bg-green-50 text-success border-green-200',
+    className: 'bg-pastel-green text-pastel-ink',
   },
   good: {
     label: 'Good',
     tone: 'success',
-    className: 'bg-green-50 text-success border-green-200',
+    className: 'bg-pastel-green text-pastel-ink',
   },
   slow: {
     label: 'Slow',
     tone: 'amber',
-    className: 'bg-amber-50 text-amber-900 border-amber-200',
+    className: 'bg-pastel-butter text-pastel-ink',
   },
   unusable: {
     label: 'Unusable',
     tone: 'red',
-    className: 'bg-red-50 text-destructive border-red-200',
+    className: 'bg-pastel-peach text-pastel-ink',
   },
 }
 

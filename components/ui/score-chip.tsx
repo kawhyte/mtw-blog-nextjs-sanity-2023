@@ -1,5 +1,5 @@
 /** Green from 4.0, butter from 3.0, peach below; goes by the score as shown */
-const chipColor = (display: string) => {
+export const chipColor = (display: string) => {
   const score = Number(display)
   if (score >= 4) return 'bg-pastel-green'
   if (score >= 3) return 'bg-pastel-butter'
