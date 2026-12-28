@@ -1,8 +1,5 @@
 import NBAArenaCard from 'components/NBAArenaCard'
-import { MapPin } from 'lucide-react'
 import { ArenaWithRating } from 'utils/arena/arenaConstants'
-
-import { Separator } from '@/components/ui/separator'
 
 interface ArenaGridProps {
   arenas: ArenaWithRating[]
@@ -16,7 +13,7 @@ function ArenaCardGrid({
   priorityOffset?: number
 }) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-8 px-4 md:gap-x-6 md:gap-y-10 md:px-6 lg:gap-x-8 mx-auto container max-w-7xl">
+    <div className="container mx-auto grid max-w-7xl grid-cols-1 gap-x-4 gap-y-5 px-4 sm:grid-cols-2 sm:gap-y-8 md:gap-x-6 md:gap-y-10 md:px-6 lg:grid-cols-3">
       {arenas.map((arena, index) => {
         const displayRating = arena.displayRating!
         const isPriority = index + priorityOffset < 6
@@ -26,18 +23,13 @@ function ArenaCardGrid({
             key={arena._id}
             arenaImageSrc={arena.arenaImage}
             location={arena.location ?? ''}
-            constructionDate={arena.buildDate ?? ''}
-            capacity={arena.capacity ?? 0}
             alt={`${arena.name ?? 'Arena'} exterior`}
-            arenaReview={arena.arenaReview || {}}
             arenaName={arena.name ?? 'Arena'}
             slug={arena.slug ?? ''}
             visited={arena.visited ?? false}
             dateVisited={arena.date ?? ''}
-            id={arena._id}
             averageRating={displayRating.average}
             textRating={displayRating.textRating}
-            ratingColor={displayRating.color}
             rank={arena.rank ?? undefined}
             priority={isPriority}
             revisitCount={arena.revisitCount}
@@ -66,25 +58,19 @@ export default function ArenaGrid({ arenas }: ArenaGridProps) {
   }
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-14">
       <ArenaCardGrid arenas={visitedArenas} />
 
       {bucketListArenas.length > 0 && (
         <div>
-          <div className="container mx-auto max-w-7xl px-4 md:px-6 mb-8">
-            <Separator className="mb-8" />
-            <div className="flex items-center gap-3">
-              <MapPin className="h-5 w-5 text-muted-foreground shrink-0" />
-              <div>
-                <h2 className="text-title font-bold tracking-tight">
-                  Still on Our Bucket List
-                </h2>
-                <p className="text-sm text-muted-foreground mt-0.5">
-                  {bucketListArenas.length} arena
-                  {bucketListArenas.length !== 1 ? 's' : ''} left to visit
-                </p>
-              </div>
-            </div>
+          <div className="container mx-auto mb-6 max-w-7xl px-4 md:px-6">
+            <h2 className="text-title font-bold tracking-tight md:text-section">
+              Still on our bucket list
+            </h2>
+            <p className="mt-1 text-base text-muted-foreground">
+              {bucketListArenas.length} arena
+              {bucketListArenas.length !== 1 ? 's' : ''} left to visit
+            </p>
           </div>
           <ArenaCardGrid
             arenas={bucketListArenas}

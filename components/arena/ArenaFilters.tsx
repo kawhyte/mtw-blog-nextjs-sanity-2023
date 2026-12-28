@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import {
   FILTER_OPTIONS,
   FilterCriteriaType,
@@ -27,23 +28,35 @@ export default function ArenaFilters({
     : SORT_OPTIONS
 
   return (
-    // Outer padding matches the arena grid (px-4 / md:px-6) so the bar
-    // never touches the screen edge on phones
-    <div className="px-4 md:px-6">
-      <div className="container mx-auto mb-12 mt-6 flex max-w-4xl flex-col items-center justify-between gap-y-4 rounded-lg border-2 border-border-bold bg-card px-4 py-4 shadow-brutalist-sm md:flex-row md:gap-y-0 md:px-6">
-        {/* Sort By Dropdown */}
-        <div className="flex w-full items-center md:w-auto">
-          <label
-            htmlFor="sort"
-            className="mr-2 whitespace-nowrap text-sm font-bold text-foreground"
+    <div className="container mx-auto mb-8 mt-5 flex max-w-7xl flex-col gap-4 px-4 md:flex-row md:items-center md:justify-between md:px-6">
+      <div className="flex gap-2" role="group" aria-label="Filter arenas">
+        {FILTER_OPTIONS.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            aria-pressed={filterCriteria === option.value}
+            onClick={() => onFilterChange(option.value)}
+            className={`min-h-11 whitespace-nowrap rounded-[10px] px-4 text-base font-bold transition-colors ${
+              filterCriteria === option.value
+                ? 'bg-foreground text-white'
+                : 'bg-background text-foreground hover:bg-pastel-butter'
+            }`}
           >
-            Sort by:
-          </label>
+            {option.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="flex items-center gap-3">
+        <label htmlFor="sort" className="whitespace-nowrap text-base">
+          Sort by
+        </label>
+        <div className="relative min-w-0 grow md:grow-0">
           <select
             id="sort"
             value={sortCriteria}
             onChange={(e) => onSortChange(e.target.value as SortCriteriaType)}
-            className="grow appearance-none rounded-md border-2 border-border-bold bg-background px-3 py-2 text-sm font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring md:grow-0"
+            className="min-h-11 w-full cursor-pointer appearance-none rounded-[10px] bg-background pl-4 pr-10 text-base font-bold text-foreground transition-colors hover:bg-pastel-butter focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {visibleSortOptions.map((option) => (
               <option key={option.value} value={option.value}>
@@ -51,26 +64,10 @@ export default function ArenaFilters({
               </option>
             ))}
           </select>
-        </div>
-
-        {/* Filter By Buttons */}
-        <div className="flex w-full items-center justify-center gap-x-2 overflow-x-auto px-1 py-1 md:w-auto md:justify-end">
-          <span className="mr-1 hidden shrink-0 text-sm font-bold text-foreground sm:inline">
-            Filter:
-          </span>
-          {FILTER_OPTIONS.map((option) => (
-            <button
-              key={option.value}
-              onClick={() => onFilterChange(option.value)}
-              className={`shrink-0 rounded-md border-2 border-border-bold px-3 py-2 text-sm font-bold capitalize transition-all duration-150 ${
-                filterCriteria === option.value
-                  ? 'bg-primary text-primary-foreground shadow-brutalist-sm hover:bg-primary/90'
-                  : 'bg-card text-card-foreground hover:bg-accent hover:text-accent-foreground'
-              }`}
-            >
-              {option.label}
-            </button>
-          ))}
+          <ChevronDown
+            aria-hidden="true"
+            className="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2"
+          />
         </div>
       </div>
     </div>

@@ -13,16 +13,19 @@ const chipColor = (display: string) => {
 export default function ScoreChip({
   score,
   textRating,
+  className = 'absolute left-2.5 top-2.5 z-30',
 }: {
   score: number
   textRating: string
+  /** Where the chip sits; the default is the photo's top left corner */
+  className?: string
 }) {
   const display = score.toFixed(1)
   return (
     <span
       role="img"
       aria-label={`Rated ${display} out of 5, ${textRating}`}
-      className={`absolute left-2.5 top-2.5 z-30 flex h-10 min-w-13.5 items-center justify-center rounded-[10px] px-2.5 text-[1.375rem] font-bold leading-none tracking-tight text-pastel-ink ${chipColor(display)}`}
+      className={`flex h-10 min-w-13.5 items-center justify-center rounded-[10px] px-2.5 text-[1.375rem] font-bold leading-none tracking-tight text-pastel-ink ${chipColor(display)} ${className}`}
     >
       {display}
     </span>

@@ -1,10 +1,6 @@
 import { formatDate } from 'components/PostDate'
 import SanityImage from 'components/SanityImage'
-import {
-  ARENA_COORDINATES,
-  clusterMapPoints,
-  projectToMap,
-} from 'lib/arenaMap'
+import { ARENA_COORDINATES, clusterMapPoints, projectToMap } from 'lib/arenaMap'
 import type { Arena } from 'lib/sanity.queries'
 import {
   US_MAP_HEIGHT,
@@ -77,9 +73,9 @@ function ArenaDetails({ arena }: { arena: MapArena }) {
         {arena.visited && arena.slug && (
           <Link
             href={`/arena/${arena.slug}`}
-            className="text-xs font-bold text-primary hover:underline"
+            className="text-xs font-bold text-foreground underline decoration-primary decoration-2 underline-offset-4 hover:text-primary"
           >
-            Read review →
+            Read review
           </Link>
         )}
       </div>
@@ -91,9 +87,7 @@ function ClusterDetails({ arenas }: { arenas: MapArena[] }) {
   if (arenas.length === 1) return <ArenaDetails arena={arenas[0]} />
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-        {arenas.length} arenas here
-      </span>
+      <span className="text-sm font-bold">{arenas.length} arenas here</span>
       {arenas.map((arena) => (
         <div
           key={arena.id}
@@ -115,9 +109,9 @@ function ClusterDetails({ arenas }: { arenas: MapArena[] }) {
           {arena.visited && arena.slug && (
             <Link
               href={`/arena/${arena.slug}`}
-              className="flex min-h-11 shrink-0 items-center text-xs font-bold text-primary hover:underline"
+              className="flex min-h-11 shrink-0 items-center text-xs font-bold text-foreground underline decoration-primary decoration-2 underline-offset-4 hover:text-primary"
             >
-              Review →
+              Review
             </Link>
           )}
         </div>
@@ -209,7 +203,10 @@ export default function ArenaQuestMap({
       if (e.key === 'Escape') setActiveIndex(null)
     }
     const onPointerDown = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse' && !mapRef.current?.contains(e.target as Node)) {
+      if (
+        e.pointerType !== 'mouse' &&
+        !mapRef.current?.contains(e.target as Node)
+      ) {
         setActiveIndex(null)
       }
     }
@@ -249,14 +246,14 @@ export default function ArenaQuestMap({
         >
           <path
             d={US_OUTLINE_PATH}
-            className="fill-card stroke-border-bold"
+            className="fill-white stroke-border-bold"
             strokeWidth={2.5}
             strokeLinejoin="round"
           />
           <path
             d={US_STATE_BORDERS_PATH}
             fill="none"
-            className="stroke-primary/30"
+            className="stroke-border"
             strokeWidth={1}
           />
         </svg>
@@ -286,7 +283,7 @@ export default function ArenaQuestMap({
               className="absolute z-10 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:h-7 md:w-7"
             >
               <span
-                className={`flex items-center justify-center rounded-full border-2 border-border-bold text-xs font-black leading-none transition-transform ${
+                className={`flex items-center justify-center rounded-full border-2 border-border-bold text-xs font-bold leading-none transition-transform ${
                   cluster.items.length > 1 ? 'h-5 w-5' : 'h-3.5 w-3.5'
                 } ${
                   allVisited
@@ -333,7 +330,7 @@ export default function ArenaQuestMap({
         {active && (
           <div
             style={cardStyle}
-            className="pointer-events-auto absolute z-20 hidden w-64 rounded-2xl border-[3px] border-border-bold bg-card p-3 shadow-brutalist md:block"
+            className="pointer-events-auto absolute z-20 hidden w-64 rounded-2xl border-2 border-border-bold bg-white p-3 shadow-brutalist md:block"
           >
             <ClusterDetails arenas={active.items} />
           </div>
@@ -343,7 +340,7 @@ export default function ArenaQuestMap({
       {/* Tap card, phones (no hover on touch screens); only takes up
           space once a pin is tapped */}
       {active && (
-        <div className="rounded-2xl border-2 border-border bg-card p-3 md:hidden">
+        <div className="rounded-2xl bg-white p-3 md:hidden">
           <ClusterDetails arenas={active.items} />
         </div>
       )}
