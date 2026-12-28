@@ -1,7 +1,7 @@
 import type { HomeQuest, SeatArena } from 'lib/homeData'
 import { CHART_HEIGHT, CHART_WIDTH, seatingChart } from 'lib/seatingChart'
 import Link from 'next/link'
-import { useMemo, useState } from 'react'
+import { type CSSProperties, useMemo, useState } from 'react'
 
 /** Seat colours by the score shown on the site, best first */
 const TIERS = [
@@ -15,6 +15,9 @@ const TIERS = [
   },
   { min: 0, label: 'Under 3.5', fill: 'fill-seat-mint', bg: 'bg-seat-mint' },
 ]
+
+/** Seats pop in one by one, in rank order (.seat-pop in globals.css) */
+const popOrder = (index: number) => ({ '--seat': index }) as CSSProperties
 
 const CX = CHART_WIDTH / 2
 const CY = CHART_HEIGHT / 2
@@ -126,26 +129,32 @@ export default function ArenaSeatingChart({
                 onMouseEnter={() => setActive(arena)}
                 className="group pointer-events-none lg:pointer-events-auto"
               >
-                <path
-                  d={seat.path}
-                  strokeWidth={6}
-                  strokeLinejoin="round"
-                  className={`stroke-background transition-opacity group-hover:opacity-75 ${tier?.fill}`}
-                />
-                <text
-                  x={seat.x}
-                  y={seat.y + 6}
-                  textAnchor="middle"
-                  fontSize={18}
-                  className="hidden fill-foreground font-bold lg:block"
-                >
-                  {arena.rank}
-                </text>
+                <g className="seat-pop" style={popOrder(index)}>
+                  <path
+                    d={seat.path}
+                    strokeWidth={6}
+                    strokeLinejoin="round"
+                    className={`stroke-background transition-opacity group-hover:opacity-75 ${tier?.fill}`}
+                  />
+                  <text
+                    x={seat.x}
+                    y={seat.y + 6}
+                    textAnchor="middle"
+                    fontSize={18}
+                    className="hidden fill-foreground font-bold lg:block"
+                  >
+                    {arena.rank}
+                  </text>
+                </g>
               </Link>
             )
           })}
-          {seats.slice(arenas.length).map((seat) => (
-            <g key={seat.path}>
+          {seats.slice(arenas.length).map((seat, index) => (
+            <g
+              key={seat.path}
+              className="seat-pop"
+              style={popOrder(arenas.length + index)}
+            >
               <path
                 d={seat.path}
                 strokeWidth={3}
