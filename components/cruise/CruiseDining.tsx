@@ -430,7 +430,10 @@ function VenueCard({
         {/* Outside the text column, so on a wide card the list opens under the
             photo at full width instead of stretching the photo beside it */}
         {open && dishes.length > 0 && (
-          <div id={listId} className="px-4 pb-4 md:col-span-2 md:px-5 md:pb-5">
+          <div
+            id={listId}
+            className={`px-4 pb-4 md:col-span-2 md:px-5 md:pb-5 ${wide && hero ? 'md:pt-5' : ''}`}
+          >
             {photoDishes.length > 0 && (
               <ul
                 className={`grid grid-cols-2 gap-x-2.5 gap-y-4 ${wide ? wideColumns(photoDishes.length) : 'lg:grid-cols-3'}`}
