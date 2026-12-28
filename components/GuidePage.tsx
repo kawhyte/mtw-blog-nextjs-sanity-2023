@@ -10,19 +10,13 @@ import { formatDate } from 'components/PostDate'
 import PostPageHead from 'components/PostPageHead'
 import SanityImage from 'components/SanityImage'
 import SectionTitle from 'components/SectionTitle'
+import { pastelLink } from 'components/ui/pastel-styles'
 import { usePhotoGallery } from 'hooks/usePhotoGallery'
 import { GUIDE_CATEGORY_LABELS, type GuideListingItem } from 'lib/guideListing'
 import { sectionHeadings } from 'lib/headings'
 import { calculateReadingTime } from 'lib/readingTime'
 import { Guide, Settings } from 'lib/sanity.queries'
-import {
-  Check,
-  ChevronDown,
-  ChevronRight,
-  Images,
-  Share2,
-  Tag,
-} from 'lucide-react'
+import { Check, ChevronDown, ChevronRight, Share2 } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 
@@ -78,16 +72,14 @@ function SectionLinks({
   active?: string
 }) {
   return (
-    <nav aria-label="On this page" className="flex flex-col">
+    <nav aria-label="On this page" className="flex flex-col gap-0.5">
       {sections.map(({ id, text }) => (
         <a
           key={id}
           href={`#${id}`}
           aria-current={id === active ? 'location' : undefined}
-          className={`border-l-[3px] py-2 pl-3.5 text-sm leading-snug transition-colors ${
-            id === active
-              ? 'border-primary font-bold text-primary'
-              : 'border-border font-medium text-foreground/80 hover:border-primary/50 hover:text-foreground'
+          className={`rounded-[10px] px-3 py-2 text-base leading-snug transition-colors ${
+            id === active ? 'bg-white font-bold' : 'hover:bg-white'
           }`}
         >
           {text}
@@ -151,194 +143,197 @@ export default function GuidePage({
       <Layout preview={preview} loading={loading}>
         <BlogHeader title={title} level={2} />
 
-        <article className="container mx-auto max-w-7xl px-4 pb-12 pt-6 md:px-6 md:pt-10">
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground"
-          >
-            <Link href="/" className="transition-colors hover:text-foreground">
-              Home
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 shrink-0" />
-            <Link
-              href="/guides"
-              className="transition-colors hover:text-foreground"
+        <div className="theme-pastel bg-white text-foreground">
+          <article className="container mx-auto max-w-7xl px-4 pb-12 pt-6 md:px-6 md:pt-10">
+            <nav
+              aria-label="Breadcrumb"
+              className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground"
             >
-              Stories &amp; Guides
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 shrink-0" />
-            <span className="line-clamp-1 text-foreground">{guide.title}</span>
-          </nav>
+              <Link
+                href="/"
+                className="transition-colors hover:text-foreground"
+              >
+                Home
+              </Link>
+              <ChevronRight className="h-3.5 w-3.5 shrink-0" />
+              <Link
+                href="/guides"
+                className="transition-colors hover:text-foreground"
+              >
+                Stories &amp; Guides
+              </Link>
+              <ChevronRight className="h-3.5 w-3.5 shrink-0" />
+              <span className="line-clamp-1 text-foreground">
+                {guide.title}
+              </span>
+            </nav>
 
-          {/* Same layout as the review pages: photo and article on the
+            {/* Same layout as the review pages: photo and article on the
               right, a sticky panel on the left on large screens. On phones
               the order is photo → panel → article. */}
-          <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[300px_minmax(0,1fr)] xl:gap-12">
-            {guide.coverImage?.asset && (
-              <div className="relative aspect-[16/10] min-w-0 overflow-hidden rounded-3xl bg-muted sm:aspect-[16/9] xl:col-start-2 xl:row-start-1">
-                <SanityImage
-                  image={guide.coverImage}
-                  width={1400}
-                  height={788}
-                  alt={guide.coverImage.alt || guide.title || 'Travel guide'}
-                  sizes="(min-width: 1280px) 860px, (min-width: 768px) 90vw, 100vw"
-                  priority
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              </div>
-            )}
+            <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[300px_minmax(0,1fr)] xl:gap-12">
+              {guide.coverImage?.asset && (
+                <div className="relative aspect-[16/10] min-w-0 overflow-hidden rounded-2xl bg-muted sm:aspect-[16/9] xl:col-start-2 xl:row-start-1">
+                  <SanityImage
+                    image={guide.coverImage}
+                    width={1400}
+                    height={788}
+                    alt={guide.coverImage.alt || guide.title || 'Travel guide'}
+                    sizes="(min-width: 1280px) 860px, (min-width: 768px) 90vw, 100vw"
+                    priority
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                </div>
+              )}
 
-            <aside className="self-start xl:sticky xl:top-24 xl:col-start-1 xl:row-span-2 xl:row-start-1">
-              <div className="xl:flex xl:max-h-[calc(100vh-7rem)] xl:flex-col xl:overflow-hidden xl:rounded-3xl xl:border-[3px] xl:border-border-bold xl:bg-card">
-                <div className="scrollbar-hide flex flex-col gap-5 xl:overflow-y-auto xl:overscroll-contain xl:p-6">
-                  {categoryLabel && (
-                    <Link
-                      href={`/guides?type=${guide.category}`}
-                      className="self-start rounded-full bg-foreground px-3 py-1 text-xs font-bold text-background transition-opacity hover:opacity-80"
-                    >
-                      {categoryLabel}
-                    </Link>
-                  )}
-                  <h1 className="font-heading-family text-section font-extrabold leading-tight xl:text-section">
-                    {guide.title}
-                  </h1>
-                  <p className="text-sm text-muted-foreground">{meta}</p>
-
-                  {/* Phones/tablets: collapsible "On this page" + share icon */}
-                  <div className="flex items-start gap-2.5 xl:hidden">
-                    {showSections && (
-                      <details className="group min-w-0 flex-1 rounded-2xl border-2 border-border-bold bg-card">
-                        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 text-sm font-bold [&::-webkit-details-marker]:hidden">
-                          On this page
-                          <ChevronDown
-                            className="h-4 w-4 transition-transform group-open:rotate-180"
-                            aria-hidden="true"
-                          />
-                        </summary>
-                        <div className="px-4 pb-3">
-                          <SectionLinks sections={sections} active={active} />
-                        </div>
-                      </details>
+              <aside className="self-start xl:sticky xl:top-24 xl:col-start-1 xl:row-span-2 xl:row-start-1">
+                <div className="xl:flex xl:max-h-[calc(100vh-7rem)] xl:flex-col xl:overflow-hidden xl:rounded-2xl xl:bg-background">
+                  <div className="scrollbar-hide flex flex-col gap-5 xl:overflow-y-auto xl:overscroll-contain xl:p-6">
+                    {categoryLabel && (
+                      <Link
+                        href={`/guides?type=${guide.category}`}
+                        className="self-start rounded-lg bg-pastel-butter px-2.5 py-1 text-sm font-bold text-pastel-ink transition-colors hover:bg-pastel-peach"
+                      >
+                        {categoryLabel}
+                      </Link>
                     )}
+                    <h1 className="text-section font-extrabold leading-tight tracking-tight">
+                      {guide.title}
+                    </h1>
+                    <p className="text-sm text-muted-foreground">{meta}</p>
+
+                    {/* Phones/tablets: collapsible "On this page" + share icon */}
+                    <div className="flex items-start gap-2.5 xl:hidden">
+                      {showSections && (
+                        <details className="group min-w-0 flex-1 rounded-[10px] bg-background">
+                          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 text-base font-bold [&::-webkit-details-marker]:hidden">
+                            On this page
+                            <ChevronDown
+                              className="h-4 w-4 transition-transform group-open:rotate-180"
+                              aria-hidden="true"
+                            />
+                          </summary>
+                          <div className="px-1 pb-2">
+                            <SectionLinks sections={sections} active={active} />
+                          </div>
+                        </details>
+                      )}
+                      <button
+                        type="button"
+                        onClick={share}
+                        aria-label={copied ? 'Link copied' : 'Share this guide'}
+                        className={`flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-background text-base font-bold transition-colors hover:bg-pastel-butter ${
+                          showSections ? 'w-11 shrink-0' : 'px-4'
+                        }`}
+                      >
+                        {copied ? (
+                          <Check className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                          <Share2 className="h-4 w-4" aria-hidden="true" />
+                        )}
+                        {!showSections && (copied ? 'Link copied' : 'Share')}
+                      </button>
+                    </div>
+
+                    {/* Large screens: share button + always-open section list */}
                     <button
                       type="button"
                       onClick={share}
-                      aria-label={copied ? 'Link copied' : 'Share this guide'}
-                      className={`flex min-h-11 items-center justify-center gap-2 rounded-2xl border-2 border-border-bold bg-card text-sm font-bold transition-colors hover:bg-muted ${
-                        showSections ? 'w-11 shrink-0' : 'px-4'
-                      }`}
+                      className="hidden min-h-11 items-center justify-center gap-2 rounded-[10px] bg-white text-base font-bold transition-colors hover:bg-pastel-butter xl:flex"
                     >
                       {copied ? (
                         <Check className="h-4 w-4" aria-hidden="true" />
                       ) : (
                         <Share2 className="h-4 w-4" aria-hidden="true" />
                       )}
-                      {!showSections && (copied ? 'Link copied' : 'Share')}
+                      {copied ? 'Link copied' : 'Share this guide'}
                     </button>
-                  </div>
-
-                  {/* Large screens: share button + always-open section list */}
-                  <button
-                    type="button"
-                    onClick={share}
-                    className="hidden min-h-11 items-center justify-center gap-2 rounded-2xl border-2 border-border-bold bg-card text-sm font-bold transition-colors hover:bg-muted xl:flex"
-                  >
-                    {copied ? (
-                      <Check className="h-4 w-4" aria-hidden="true" />
-                    ) : (
-                      <Share2 className="h-4 w-4" aria-hidden="true" />
+                    {showSections && (
+                      <div className="hidden flex-col gap-2 xl:flex">
+                        <span className="text-base text-muted-foreground">
+                          On this page
+                        </span>
+                        <SectionLinks sections={sections} active={active} />
+                      </div>
                     )}
-                    {copied ? 'Link copied' : 'Share this guide'}
-                  </button>
-                  {showSections && (
-                    <div className="hidden flex-col gap-2.5 border-t-2 border-muted pt-5 xl:flex">
-                      <span className="text-xs font-bold tracking-[0.14em] text-muted-foreground">
-                        ON THIS PAGE
+                  </div>
+                </div>
+              </aside>
+
+              <div className="min-w-0 xl:col-start-2 xl:row-start-2">
+                <div className="max-w-[760px]">
+                  {guide.summary && (
+                    <section className="mb-8 flex flex-col gap-2">
+                      <span className="text-base text-muted-foreground">
+                        In short
                       </span>
-                      <SectionLinks sections={sections} active={active} />
+                      <p className="text-title font-extrabold leading-snug tracking-tight">
+                        {guide.summary}
+                      </p>
+                    </section>
+                  )}
+
+                  <PostBody content={guide.content} flush />
+
+                  {guide.tags && guide.tags.length > 0 && (
+                    <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-border pt-5">
+                      <span className="mr-1 text-base text-muted-foreground">
+                        Tagged
+                      </span>
+                      {/* Each tag opens search results for it (search matches tags) */}
+                      {guide.tags.map((tag) => (
+                        <Link
+                          key={tag}
+                          href={`/search?q=${encodeURIComponent(tag)}`}
+                          className="inline-flex min-h-11 items-center rounded-[10px] bg-background px-4 text-base font-bold capitalize text-foreground transition-colors hover:bg-pastel-butter"
+                        >
+                          {tag}
+                        </Link>
+                      ))}
                     </div>
                   )}
                 </div>
-              </div>
-            </aside>
 
-            <div className="min-w-0 xl:col-start-2 xl:row-start-2">
-              <div className="max-w-[760px]">
-                {guide.summary && (
-                  <section className="mb-8 flex flex-col gap-3 border-b-[3px] border-border-bold pb-8">
-                    <span className="text-xs font-bold tracking-[0.14em] text-primary">
-                      IN SHORT
-                    </span>
-                    <p className="font-heading-family text-title font-extrabold leading-snug text-foreground md:text-section">
-                      {guide.summary}
-                    </p>
+                {hasGallery && (
+                  <section className="my-12" aria-label="Photos">
+                    <SectionTitle header="Photos" flush />
+                    <div className="-mt-2 mb-4 flex justify-end">
+                      <button
+                        type="button"
+                        onClick={openModal}
+                        className={`min-h-11 font-bold ${pastelLink}`}
+                      >
+                        View all {guide.gallery!.length} photos
+                      </button>
+                    </div>
+                    <ImageGallery
+                      images={guide.gallery}
+                      isOpen={isOpen}
+                      openModal={openModal}
+                      closeModal={closeModal}
+                      showInlineGrid={true}
+                    />
                   </section>
                 )}
 
-                <PostBody content={guide.content} flush />
-
-                {guide.tags && guide.tags.length > 0 && (
-                  <div className="mt-10 flex flex-wrap items-center gap-2 border-t-2 border-border pt-5">
-                    <span className="mr-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">
-                      <Tag
-                        className="h-3.5 w-3.5 shrink-0"
-                        aria-hidden="true"
-                      />
-                      Tagged
-                    </span>
-                    {/* Each tag opens search results for it (search matches tags) */}
-                    {guide.tags.map((tag) => (
-                      <Link
-                        key={tag}
-                        href={`/search?q=${encodeURIComponent(tag)}`}
-                        className="inline-flex min-h-9 items-center rounded-full border-2 border-border bg-card px-3 text-sm font-medium capitalize text-foreground transition-colors hover:border-primary hover:text-primary"
-                      >
-                        {tag}
-                      </Link>
-                    ))}
-                  </div>
+                {relatedGuides.length > 0 && (
+                  <section className="mt-12">
+                    <SwipeRow
+                      pastel
+                      title="More guides"
+                      seeAllHref="/guides"
+                      seeAllLabel="See all guides"
+                    >
+                      {relatedGuides.map((related) => (
+                        <GuideCard key={related._id} guide={related} inRow />
+                      ))}
+                    </SwipeRow>
+                  </section>
                 )}
               </div>
-
-              {hasGallery && (
-                <section className="my-12" aria-label="Photos">
-                  <SectionTitle header="Photos" flush />
-                  <div className="-mt-2 mb-4 flex justify-end">
-                    <button
-                      type="button"
-                      onClick={openModal}
-                      className="flex min-h-11 items-center gap-1.5 text-sm font-bold text-primary hover:opacity-75"
-                    >
-                      <Images className="h-4 w-4" aria-hidden="true" />
-                      View all {guide.gallery!.length} photos
-                    </button>
-                  </div>
-                  <ImageGallery
-                    images={guide.gallery}
-                    isOpen={isOpen}
-                    openModal={openModal}
-                    closeModal={closeModal}
-                    showInlineGrid={true}
-                  />
-                </section>
-              )}
-
-              {relatedGuides.length > 0 && (
-                <section className="mt-12">
-                  <SwipeRow
-                    title="More guides"
-                    seeAllHref="/guides"
-                    seeAllLabel="See all guides"
-                  >
-                    {relatedGuides.map((related) => (
-                      <GuideCard key={related._id} guide={related} inRow />
-                    ))}
-                  </SwipeRow>
-                </section>
-              )}
             </div>
-          </div>
-        </article>
+          </article>
+        </div>
         <Footer />
       </Layout>
     </div>

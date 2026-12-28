@@ -67,6 +67,10 @@
   quotes: '\201C' '\201D' '\2018' '\2019';
 }
 
+:global(.theme-pastel) .portableText blockquote {
+  @apply rounded-2xl border-l-0 bg-background p-5 font-bold not-italic text-foreground md:p-6;
+}
+
 .portableText blockquote::before {
   content: open-quote;
   font-size: 2em;

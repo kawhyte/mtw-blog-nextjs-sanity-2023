@@ -185,7 +185,7 @@ export default function ImageGallery({
                     onClick={openModal}
                   >
                     <Image
-                      className="h-auto w-full rounded-lg object-cover shadow-md transition-all duration-300 group-hover:shadow-xl group-hover:scale-105"
+                      className="h-auto w-full rounded-lg object-cover"
                       src={imageUrl}
                       alt={imageAlt}
                       width={item.asset.metadata?.dimensions?.width || 800}
@@ -220,17 +220,17 @@ export default function ImageGallery({
         onOpenChange={(open) => !open && closeModal()}
       >
         <DialogPrimitive.Portal>
-          <DialogPrimitive.Overlay className="fixed inset-0 z-[60] bg-background" />
+          <DialogPrimitive.Overlay className="fixed inset-0 z-[60] bg-white" />
           <DialogPrimitive.Content
             {...returnFocus}
             aria-describedby={undefined}
-            className="fixed inset-0 z-[60] overflow-y-auto bg-background outline-none"
+            className="theme-pastel fixed inset-0 z-[60] overflow-y-auto bg-white text-foreground outline-none"
           >
             {/* Sticky header */}
-            <div className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b border-border">
+            <div className="sticky top-0 z-10 bg-white border-b border-border">
               <div className="flex items-center justify-between p-4">
                 <DialogPrimitive.Title asChild>
-                  <span className="font-semibold text-foreground">
+                  <span className="text-lg font-bold">
                     {byVisit
                       ? `All photos (${totalVisitPhotos})`
                       : hasCategories
@@ -239,7 +239,7 @@ export default function ImageGallery({
                   </span>
                 </DialogPrimitive.Title>
                 <DialogPrimitive.Close
-                  className="flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex h-11 w-11 items-center justify-center rounded-[10px] bg-background transition-colors hover:bg-pastel-butter focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   aria-label="Close gallery"
                 >
                   <X className="h-6 w-6" aria-hidden="true" />
@@ -268,10 +268,10 @@ export default function ImageGallery({
                         type="button"
                         aria-pressed={on}
                         onClick={() => onVisitFilterChange?.(chip.key)}
-                        className={`flex min-h-[40px] flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-sm font-bold transition-colors ${
+                        className={`flex min-h-11 flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[10px] px-4 text-base font-bold transition-colors ${
                           on
-                            ? 'bg-foreground text-background'
-                            : 'bg-muted text-foreground hover:bg-border'
+                            ? 'bg-foreground text-white'
+                            : 'bg-background text-foreground hover:bg-pastel-butter'
                         }`}
                       >
                         {chip.label}
@@ -291,7 +291,7 @@ export default function ImageGallery({
                     <button
                       key={section.key}
                       onClick={() => scrollToSection(section.key)}
-                      className="flex-shrink-0 rounded-full border border-border px-4 py-1.5 text-sm font-medium transition-colors hover:bg-muted hover:border-foreground/30 whitespace-nowrap"
+                      className="min-h-11 flex-shrink-0 whitespace-nowrap rounded-[10px] bg-background px-4 text-base font-bold transition-colors hover:bg-pastel-butter"
                     >
                       {section.label}
                       <span className="ml-1.5 text-muted-foreground text-xs">
@@ -309,7 +309,7 @@ export default function ImageGallery({
                 shownVisitGroups.map((group) => (
                   <div key={group.key}>
                     <div className="mb-4 flex items-baseline gap-2 border-t border-border pt-4 first:border-t-0 first:pt-0">
-                      <h2 className="text-title font-semibold text-foreground">
+                      <h2 className="text-title font-extrabold tracking-tight">
                         {group.title}
                       </h2>
                       <span className="text-sm font-medium text-muted-foreground">
@@ -341,10 +341,10 @@ export default function ImageGallery({
                               />
                               {/* Which visit this photo is from, even full screen */}
                               <span
-                                className={`absolute bottom-2 left-2 rounded-full px-2.5 py-0.5 text-[11px] font-extrabold tracking-wide shadow ${
+                                className={`absolute bottom-2 left-2 rounded-lg px-2.5 py-1 text-sm font-bold ${
                                   group.revisit
-                                    ? 'bg-white text-gray-900'
-                                    : 'bg-gray-900/75 text-white'
+                                    ? 'bg-pastel-butter text-pastel-ink'
+                                    : 'bg-white text-foreground'
                                 }`}
                               >
                                 {group.month}
@@ -371,7 +371,7 @@ export default function ImageGallery({
                     }}
                     className="scroll-mt-32"
                   >
-                    <h2 className="mb-4 text-title font-semibold text-foreground">
+                    <h2 className="mb-4 text-title font-extrabold tracking-tight">
                       {section.label}
                     </h2>
                     <div className="columns-1 md:columns-2 space-y-4">

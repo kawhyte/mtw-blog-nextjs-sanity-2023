@@ -48,7 +48,9 @@ export default function Page(props: PageProps) {
       />
       <Layout preview={false} loading={false}>
         <BlogHeader level={1} />
-        <GuidesBrowse guides={guides} />
+        <div className="theme-pastel bg-white text-foreground">
+          <GuidesBrowse guides={guides} />
+        </div>
         <Footer />
       </Layout>
     </>
