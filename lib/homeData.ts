@@ -37,6 +37,9 @@ export interface HomeGear {
   _id: string
   name: string
   image: Essential['productImage'] | null
+  /** One line on why it's in our bag */
+  why: string | null
+  price: number | null
 }
 
 const dimensions = (image: any) => {
@@ -210,4 +213,6 @@ export const toHomeGear = (gear: Essential[], limit = 4): HomeGear[] =>
       _id: item._id,
       name: item.name ?? '',
       image: item.productImage ?? null,
+      why: item.whyWePack?.trim() || null,
+      price: item.price && item.price > 0 ? item.price : null,
     }))

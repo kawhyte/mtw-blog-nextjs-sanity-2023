@@ -57,7 +57,8 @@ export default function GearCard({
   const store = storeName(item.link)
 
   return (
-    <div className="flex min-w-0 flex-col gap-2">
+    // The id lets the homepage link straight to this item
+    <div id={`gear-${item._id}`} className="flex min-w-0 scroll-mt-28 flex-col gap-2">
       <a
         href={item.link}
         target="_blank"
