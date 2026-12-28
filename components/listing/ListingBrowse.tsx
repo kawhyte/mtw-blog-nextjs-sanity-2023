@@ -38,6 +38,8 @@ export interface ListingBrowseProps {
   hideEmptyKindTabs?: boolean
   /** Show the swipe rows only once there are this many reviews, so a short list doesn't repeat the same cards */
   rowsFrom?: number
+  /** Pastel look (use inside `.theme-pastel`) */
+  pastel?: boolean
 }
 
 const ALL = 'all'
@@ -61,6 +63,7 @@ export default function ListingBrowse({
   noun,
   hideEmptyKindTabs = false,
   rowsFrom = 0,
+  pastel = false,
 }: ListingBrowseProps) {
   const router = useRouter()
   const [page, setPage] = useState(1)
@@ -129,6 +132,7 @@ export default function ListingBrowse({
       href={`${itemPath}/${item.slug}`}
       kindLabel={kindLabelOf(item)}
       rank={rankOf.get(item._id)}
+      pastel={pastel}
       {...opts}
     />
   )
@@ -150,6 +154,12 @@ export default function ListingBrowse({
               title="Recently reviewed"
               seeAllHref="#all-reviews"
               seeAllLabel={`See all ${items.length} ${noun}`}
+              pastel={pastel}
+              {...(pastel && {
+                linkHref: '#all-reviews',
+                linkLabel: `All ${items.length} ${noun}`,
+                shortLinkLabel: `All ${items.length}`,
+              })}
             >
               {items
                 .slice(0, ROW_LIMIT)
@@ -160,6 +170,12 @@ export default function ListingBrowse({
               <SwipeRow
                 title="Whytes’ favourites"
                 seeAllHref={tabHref(FAVOURITES)}
+                pastel={pastel}
+                {...(pastel && {
+                  linkHref: tabHref(FAVOURITES),
+                  linkLabel: `Our top ${favourites.length}`,
+                  shortLinkLabel: `Top ${favourites.length}`,
+                })}
               >
                 {favourites.map((item) =>
                   card(item, { inRow: true, showRank: true }),

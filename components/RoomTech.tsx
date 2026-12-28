@@ -1,14 +1,11 @@
 import {
   Car,
   CheckCircle2,
-  ConciergeBell,
-  Laptop,
   Mail,
   MonitorPlay,
   Tv,
   UtensilsCrossed,
   Video,
-  Wifi,
   XCircle,
 } from 'lucide-react'
 import React from 'react'
@@ -29,36 +26,36 @@ const speedTiers = [
 ]
 
 const techConfig = [
-  { key: 'USB', label: 'Key Card for Elevator' },
-  { key: 'HDMI', label: 'Guest In-Room Tablet' },
-  { key: 'TV', label: 'Mobile Key Access' },
+  { key: 'USB', label: 'Key card for elevator' },
+  { key: 'HDMI', label: 'In-room tablet' },
+  { key: 'TV', label: 'Mobile key' },
   { key: 'Chromecast', label: 'Smart TV' },
-  { key: 'Wired', label: 'Wired Internet' },
-  { key: 'Bluetooth', label: 'Hospitality App/Texting' },
+  { key: 'Wired', label: 'Wired internet' },
+  { key: 'Bluetooth', label: 'Hotel app or texting' },
 ]
 
 const amenityConfig = [
-  { key: 'Coffee', label: 'Coffee Machine', showValue: true },
+  { key: 'Coffee', label: 'Coffee machine', showValue: true },
   { key: 'Toothpaste', label: 'Toothpaste' },
-  { key: 'Fridge', label: 'Useable Fridge' },
-  { key: 'Slippers', label: 'Slippers/Robes' },
-  { key: 'Soap', label: 'Soap Provided', showValue: true },
-  { key: 'Other', label: 'Additional Amenities' },
+  { key: 'Fridge', label: 'Usable fridge' },
+  { key: 'Slippers', label: 'Slippers or robes' },
+  { key: 'Soap', label: 'Soap provided', showValue: true },
+  { key: 'Other', label: 'Additional amenities' },
 ]
 
 const wifiCapabilities = [
   {
-    label: 'Check Email & Browse',
+    label: 'Check email and browse',
     minSpeed: 2,
     icon: <Mail className="h-4 w-4 mr-2 shrink-0" />,
   },
   {
-    label: 'Video Call (Zoom, FaceTime)',
+    label: 'Video call (Zoom, FaceTime)',
     minSpeed: 5,
     icon: <Video className="h-4 w-4 mr-2 shrink-0" />,
   },
   {
-    label: 'Watch Netflix / HD Streaming',
+    label: 'Stream Netflix in HD',
     minSpeed: 8,
     icon: <Tv className="h-4 w-4 mr-2 shrink-0" />,
   },
@@ -77,7 +74,7 @@ const FeatureItem = ({ label, isAvailable, details }) => (
     {isAvailable ? (
       <CheckCircle2 className="h-4 w-4 mr-2 mt-0.5 shrink-0 text-success" />
     ) : (
-      <XCircle className="h-4 w-4 mr-2 mt-0.5 shrink-0  text-destructive" />
+      <XCircle className="h-4 w-4 mr-2 mt-0.5 shrink-0 text-muted-foreground" />
     )}
     <div className="flex flex-col">
       <span>{label}</span>
@@ -93,38 +90,24 @@ const FeatureItem = ({ label, isAvailable, details }) => (
 // A reusable card for Tech and Amenities sections
 const InfoCard = ({
   title,
-  icon,
-  color,
   config,
   data,
   className = undefined,
 }: {
   title: string
-  icon: React.ReactElement
-  color: 'primary' | 'secondary' | 'third'
   config: any[]
   data: any
   className?: string
 }) => {
   if (!data || Object.keys(data).length === 0) return null
 
-  const themeClasses = {
-    primary: { border: 'border-primary', text: 'text-primary' },
-    secondary: { border: 'border-secondary', text: 'text-secondary' },
-    third: { border: 'border-success', text: 'text-success' },
-  }
-  const theme = themeClasses[color]
-
   return (
     <div
-      className={`@container flex h-full flex-col rounded-2xl border-2 bg-card p-5 shadow-lg ${theme.border} ${className ?? ''}`}
+      className={`@container flex h-full flex-col rounded-2xl bg-background p-5 md:p-6 ${className ?? ''}`}
     >
-      <div
-        className={`mb-3 flex items-center border-b border-border pb-3  font-bold uppercase tracking-wider ${theme.text}`}
-      >
-        {React.cloneElement(icon, { className: 'h-5 w-5 mr-3 ' })}
+      <h3 className="mb-3 flex items-center text-lg font-bold tracking-tight text-foreground">
         {title}
-      </div>
+      </h3>
       {/* Columns follow the card's own width, not the screen's */}
       <div className="grid grid-cols-1 gap-3 text-base @sm:grid-cols-2 @2xl:grid-cols-3">
         {config.map((item) => {
@@ -156,13 +139,13 @@ const PARKING_LABELS: Record<string, string> = {
   valet: 'Valet',
   self_park: 'Self-park',
   street: 'Street',
-  none: 'No Parking',
+  none: 'No parking',
 }
 
 const BREAKFAST_LABELS: Record<string, string> = {
-  included: 'Breakfast Included',
-  paid: 'Breakfast (Paid)',
-  none: 'No On-site Breakfast',
+  included: 'Included',
+  paid: 'Available for a fee',
+  none: 'Not on site',
 }
 
 // --- Main Exported Component ---
@@ -188,10 +171,10 @@ const RoomTech = ({
     speedTiers[speedTiers.length - 1]
 
   const themeClasses = {
-    success: 'bg-success text-success-foreground',
-    accent: 'bg-accent text-accent-foreground',
-    destructive: 'bg-destructive text-destructive-foreground',
-    muted: 'bg-muted text-muted-foreground',
+    success: 'bg-pastel-green text-pastel-ink',
+    accent: 'bg-pastel-butter text-pastel-ink',
+    destructive: 'bg-pastel-peach text-pastel-ink',
+    muted: 'bg-white text-muted-foreground',
   }
   const badgeClass = themeClasses[speedTier.theme]
 
@@ -200,23 +183,22 @@ const RoomTech = ({
     // (narrow next to the hotel review's side panel), not the screen width
     <section className="@container my-12">
       <SectionTitle
-        header={'Technology & Amenities'}
+        header={'Technology & amenities'}
         flush
         badge={visitMonth && <VisitDateChip label={`${visitMonth} stay`} />}
       />
       <div>
         <div className="grid grid-cols-1 gap-6 @2xl:grid-cols-2 @5xl:grid-cols-3">
           {/* --- Internet Speed Card --- */}
-          <div className="flex h-full flex-col rounded-2xl border-2 border-success bg-card p-5 shadow-lg">
-            <div className="mb-3 flex items-center border-b border-border pb-3 font-bold uppercase tracking-wider text-success">
-              <Wifi className="h-6 w-6 mr-3 text-success" />
-              Internet Speed
+          <div className="flex h-full flex-col rounded-2xl bg-background p-5 md:p-6">
+            <h3 className="mb-3 flex items-center text-lg font-bold tracking-tight text-foreground">
+              Internet speed
               <span
-                className={`ml-auto rounded-full px-3 py-1 text-xs font-semibold ${badgeClass}`}
+                className={`ml-auto rounded-lg px-2.5 py-1 text-sm font-bold ${badgeClass}`}
               >
                 {speedTier.text}
               </span>
-            </div>
+            </h3>
             <div className="flex items-end text-foreground">
               <span className="text-display font-bold leading-none">
                 {speed || '0'}
@@ -226,25 +208,25 @@ const RoomTech = ({
               </span>
             </div>
             {visitMonth && (
-              <p className="mt-2 text-xs font-semibold text-muted-foreground">
+              <p className="mt-2 text-sm text-muted-foreground">
                 Tested {visitMonth}
               </p>
             )}
-            <p className="mt-4 mb-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-              Can you...
+            <p className="mb-2 mt-4 text-base text-muted-foreground">
+              Fast enough to
             </p>
-            <div className="flex flex-col gap-2 text-sm">
+            <div className="flex flex-col gap-2 text-base">
               {wifiCapabilities.map(({ label, minSpeed, icon }) => {
                 const capable = speed >= minSpeed
                 return (
                   <div
                     key={label}
-                    className={`flex items-center ${capable ? 'text-foreground' : 'text-muted-foreground opacity-50'}`}
+                    className={`flex items-center ${capable ? 'text-foreground' : 'text-muted-foreground'}`}
                   >
                     {capable ? (
                       <CheckCircle2 className="h-4 w-4 mr-2 shrink-0 text-success" />
                     ) : (
-                      <XCircle className="h-4 w-4 mr-2 shrink-0 text-destructive" />
+                      <XCircle className="h-4 w-4 mr-2 shrink-0 text-muted-foreground" />
                     )}
                     {label}
                   </div>
@@ -255,19 +237,15 @@ const RoomTech = ({
 
           {/* --- Tech Available Card --- */}
           <InfoCard
-            title="Tech Available"
-            icon={<Laptop />}
-            color="third"
+            title="Tech available"
             config={techConfig}
             data={techAvailable}
           />
 
           {/* --- Room Amenities Card --- */}
           <InfoCard
-            title="Room Amenities"
+            title="Room amenities"
             className="@2xl:col-span-2 @5xl:col-span-1"
-            icon={<ConciergeBell />}
-            color="third"
             config={amenityConfig}
             data={roomAmenitiesAvailiable}
           />
@@ -277,13 +255,11 @@ const RoomTech = ({
         {(parking?.parkingType || breakfast) && (
           <div className="mt-6 grid grid-cols-1 gap-6 @xl:grid-cols-2">
             {parking?.parkingType && (
-              <div className="flex items-start gap-3 rounded-2xl border border-border bg-card p-4">
+              <div className="flex items-start gap-3 rounded-2xl bg-background p-5">
                 <Car className="h-5 w-5 shrink-0 text-muted-foreground mt-0.5" />
                 <div>
-                  <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                    Parking
-                  </p>
-                  <p className="font-medium text-foreground">
+                  <p className="text-base text-muted-foreground">Parking</p>
+                  <p className="font-bold text-foreground">
                     {PARKING_LABELS[parking.parkingType] ?? parking.parkingType}
                     {parking.dailyCost != null && parking.dailyCost > 0 && (
                       <span className="ml-1 text-muted-foreground font-normal">
@@ -301,13 +277,11 @@ const RoomTech = ({
             )}
 
             {breakfast && (
-              <div className="flex items-start gap-3 rounded-2xl border border-border bg-card p-4">
+              <div className="flex items-start gap-3 rounded-2xl bg-background p-5">
                 <UtensilsCrossed className="h-5 w-5 shrink-0 text-muted-foreground mt-0.5" />
                 <div>
-                  <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                    Breakfast
-                  </p>
-                  <p className="font-medium text-foreground">
+                  <p className="text-base text-muted-foreground">Breakfast</p>
+                  <p className="font-bold text-foreground">
                     {BREAKFAST_LABELS[breakfast] ?? breakfast}
                   </p>
                 </div>

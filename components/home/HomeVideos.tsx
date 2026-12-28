@@ -41,7 +41,7 @@ function VideoCard({
       }`}
     >
       <div
-        className={`relative overflow-hidden rounded-2xl border-[3px] border-border-bold bg-black ${
+        className={`relative overflow-hidden rounded-2xl bg-black ${
           vertical ? 'aspect-[9/16]' : 'aspect-video'
         }`}
       >

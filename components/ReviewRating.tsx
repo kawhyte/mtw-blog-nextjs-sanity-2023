@@ -148,10 +148,10 @@ function RatingsGlance({
       type="button"
       aria-pressed={active}
       onClick={() => setShowFirst(first)}
-      className={`min-h-9 rounded-full px-3 text-sm font-bold transition-colors ${
+      className={`min-h-9 rounded-full px-3 text-sm font-bold transition-colors pastel:min-h-11 pastel:rounded-[10px] pastel:text-base ${
         active
-          ? 'bg-card text-foreground shadow-sm ring-1 ring-black/5'
-          : 'text-muted-foreground hover:text-foreground'
+          ? 'bg-card text-foreground shadow-sm ring-1 ring-black/5 pastel:bg-foreground pastel:text-white pastel:shadow-none pastel:ring-0'
+          : 'text-muted-foreground hover:text-foreground pastel:bg-white pastel:text-foreground pastel:hover:bg-pastel-butter'
       }`}
     >
       {label}
@@ -169,7 +169,7 @@ function RatingsGlance({
             <div
               role="group"
               aria-label="Which visit"
-              className="inline-flex gap-0.5 rounded-full bg-muted p-[3px]"
+              className="inline-flex gap-0.5 rounded-full bg-muted p-[3px] pastel:gap-2 pastel:p-0"
             >
               {switchButton('Now', !showFirst, false)}
               {switchButton(firstVisitLabel, showFirst, true)}

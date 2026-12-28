@@ -65,26 +65,26 @@ const SampleImageComponent = ({ value }) => {
 const CALLOUT_CONFIG = {
   tip: {
     icon: Lightbulb,
-    label: 'INSIDER TIP',
+    label: 'Insider tip',
     labelClass: 'text-primary',
     iconClass: 'border-primary/30 bg-primary-soft-background text-primary',
   },
   warning: {
     icon: AlertTriangle,
-    label: 'HEADS UP',
+    label: 'Heads up',
     labelClass: 'text-warning',
     iconClass: 'border-warning/30 bg-primary-soft-background text-warning',
   },
   info: {
     icon: Info,
-    label: 'GOOD TO KNOW',
+    label: 'Good to know',
     labelClass: 'text-secondary',
     iconClass:
       'border-secondary/30 bg-secondary-soft-background text-secondary',
   },
   highlight: {
     icon: Sparkles,
-    label: 'DON’T MISS',
+    label: 'Don’t miss',
     labelClass: 'text-primary',
     iconClass: 'border-primary/30 bg-primary-soft-background text-primary',
   },
@@ -212,15 +212,15 @@ function PostBody({
           CALLOUT_CONFIG.tip
         const Icon = config.icon
         return (
-          <aside className="not-prose my-8 flex items-start gap-4 rounded-3xl border-[3px] border-border-bold bg-card p-5 sm:gap-5 sm:px-7 sm:py-6">
+          <aside className="not-prose my-8 flex items-start gap-4 rounded-3xl border-[3px] border-border-bold bg-card p-5 pastel:rounded-2xl pastel:border-0 pastel:bg-pastel-cream sm:gap-5 sm:px-7 sm:py-6">
             <span
-              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 ${config.iconClass}`}
+              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 pastel:hidden ${config.iconClass}`}
             >
               <Icon className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="flex min-w-0 flex-col gap-2 pt-0.5">
               <span
-                className={`text-xs font-bold tracking-[0.14em] ${config.labelClass}`}
+                className={`text-xs font-bold uppercase tracking-[0.14em] pastel:text-lg pastel:normal-case pastel:tracking-tight pastel:text-foreground ${config.labelClass}`}
               >
                 {config.label}
               </span>

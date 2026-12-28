@@ -121,7 +121,7 @@ export default function ReviewSummaryPanel({
       {revisit && (
         <a
           href={revisit.href}
-          className="-mt-2 inline-flex items-center gap-2 self-start rounded-full bg-muted py-1 pl-3 pr-1 text-sm font-semibold text-foreground transition-colors hover:bg-border"
+          className="-mt-2 inline-flex items-center gap-2 self-start rounded-full bg-muted py-1 pl-3 pr-1 text-sm font-semibold text-foreground transition-colors hover:bg-border pastel:rounded-lg pastel:hover:bg-pastel-butter pastel:xl:bg-white pastel:xl:hover:bg-pastel-butter"
         >
           <span
             aria-hidden="true"
@@ -143,7 +143,7 @@ export default function ReviewSummaryPanel({
             )}
           </span>
           {!!scoreDiff && <DeltaPill diff={scoreDiff} />}
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-card">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-card pastel:bg-transparent">
             <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
         </a>
@@ -173,9 +173,9 @@ export default function ReviewSummaryPanel({
       </div>
 
       {arenasInCity.length > 0 && (
-        <div className="flex flex-col gap-1.5 rounded-2xl border-2 border-secondary/30 bg-secondary-soft-background px-4 py-3">
-          <span className="text-xs font-bold tracking-[0.1em] text-secondary">
-            GOING TO A GAME?
+        <div className="flex flex-col gap-1.5 rounded-2xl border-2 border-secondary/30 bg-secondary-soft-background px-4 py-3 pastel:border-0 pastel:bg-pastel-cream pastel:p-4">
+          <span className="text-xs font-bold uppercase tracking-[0.1em] text-secondary pastel:text-lg pastel:normal-case pastel:tracking-tight pastel:text-foreground">
+            Going to a game?
           </span>
           <span className="text-sm leading-relaxed text-foreground">
             {arenasInCity.length === 1
@@ -189,9 +189,10 @@ export default function ReviewSummaryPanel({
           {cityGuideHref && (
             <Link
               href={cityGuideHref}
-              className="flex min-h-11 items-center text-sm font-bold text-primary hover:underline xl:min-h-0"
+              className="flex min-h-11 items-center text-sm font-bold text-primary hover:underline pastel:text-base pastel:text-foreground pastel:underline pastel:decoration-primary pastel:decoration-2 pastel:underline-offset-[5px] pastel:hover:text-primary xl:min-h-0"
             >
-              {location?.split(',')[0]} game-day guide →
+              {location?.split(',')[0]} game-day guide{' '}
+              <span className="pastel:hidden">→</span>
             </Link>
           )}
         </div>

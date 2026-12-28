@@ -125,7 +125,7 @@ function VisitPhotos({
         <button
           type="button"
           onClick={onOpen}
-          className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-muted px-4 text-sm font-bold text-foreground transition-colors hover:bg-border"
+          className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-muted px-4 text-sm font-bold text-foreground transition-colors hover:bg-border pastel:rounded-[10px] pastel:bg-white pastel:hover:bg-pastel-butter"
         >
           <Images className="h-4 w-4" aria-hidden="true" />
           See all {photos.length} {month} photos
@@ -175,7 +175,7 @@ export default function RevisitStories({
           <div className="my-6 grid grid-cols-1 gap-4 @xl:grid-cols-2">
             {!!extra.positives?.length && (
               <InfoBox
-                title="What We Loved"
+                title="What we loved"
                 icon={<ThumbsUp />}
                 color="success"
                 items={extra.positives}
@@ -183,7 +183,7 @@ export default function RevisitStories({
             )}
             {!!extra.negatives?.length && (
               <InfoBox
-                title="What We Didn't Like"
+                title="What we didn't like"
                 icon={<ThumbsDown />}
                 color="destructive"
                 items={extra.negatives}
@@ -205,10 +205,10 @@ export default function RevisitStories({
             key={entry.visitDate}
             id={revisitAnchor(entry.visitDate)}
             aria-labelledby={`${revisitAnchor(entry.visitDate)}-title`}
-            className="@container scroll-mt-24 rounded-2xl border border-border bg-card p-5 sm:p-7"
+            className="@container scroll-mt-24 rounded-2xl border border-border bg-card p-5 sm:p-7 pastel:border-0 pastel:bg-background"
           >
             <div className="flex flex-wrap items-center justify-between gap-x-3">
-              <span className="text-xs font-extrabold uppercase tracking-[0.12em] text-muted-foreground">
+              <span className="text-xs font-extrabold uppercase tracking-[0.12em] text-muted-foreground pastel:text-base pastel:font-normal pastel:normal-case pastel:tracking-normal">
                 Revisit
               </span>
               <a
@@ -221,7 +221,7 @@ export default function RevisitStories({
             </div>
             <h2
               id={`${revisitAnchor(entry.visitDate)}-title`}
-              className="mt-1 font-epilogue text-2xl font-extrabold sm:text-[26px] leading-tight tracking-tight text-foreground"
+              className="mt-1 font-epilogue pastel:font-heading-family text-2xl font-extrabold sm:text-[26px] leading-tight tracking-tight text-foreground"
             >
               Our {format(parseISO(entry.visitDate), 'MMM yyyy')} revisit
               {entry.headline ? `: ${entry.headline}` : ''}
@@ -232,7 +232,7 @@ export default function RevisitStories({
                 (fact) => (
                   <li
                     key={fact}
-                    className="inline-flex min-h-[32px] items-center rounded-full bg-muted px-3 text-sm font-semibold text-foreground"
+                    className="inline-flex min-h-[32px] items-center rounded-full bg-muted px-3 text-sm font-semibold text-foreground pastel:rounded-lg pastel:bg-white"
                   >
                     {fact}
                   </li>

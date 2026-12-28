@@ -59,7 +59,7 @@ const NBAArenaCard = React.memo(function NBAArenaCard({
   const card = (
     <>
       <div
-        className={`relative aspect-square w-26 shrink-0 overflow-hidden rounded-2xl border-[3px] border-border-bold bg-border-bold sm:aspect-[8/5] sm:w-full ${
+        className={`relative aspect-square w-26 shrink-0 overflow-hidden rounded-2xl bg-muted sm:aspect-[8/5] sm:w-full ${
           visited ? '' : 'grayscale'
         }`}
       >

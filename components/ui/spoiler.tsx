@@ -54,7 +54,7 @@ const Spoiler = React.forwardRef<HTMLDivElement, SpoilerProps>(
         {shouldShowButton && (
           <button
             onClick={() => setIsExpanded(!isExpanded)}
-            className="mt-2 flex items-center gap-1 text-sm text-primary hover:text-primary/80 transition-colors"
+            className="mt-2 flex items-center gap-1 text-sm text-primary hover:text-primary/80 transition-colors pastel:min-h-11 pastel:text-base pastel:font-bold pastel:text-foreground pastel:hover:text-primary"
           >
             {isExpanded ? hideLabel : showLabel}
             {isExpanded ? (

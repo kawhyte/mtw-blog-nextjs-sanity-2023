@@ -71,7 +71,7 @@ export default function ListingCard({
           : 'min-w-0'
       }`}
     >
-      <div className="relative aspect-square overflow-hidden rounded-2xl border-[3px] border-border-bold bg-border-bold">
+      <div className="relative aspect-square overflow-hidden rounded-2xl border-[3px] border-border-bold bg-border-bold pastel:border-0 pastel:bg-muted">
         {item.coverImage?.asset && (
           <SanityImage
             image={item.coverImage}
@@ -98,7 +98,7 @@ export default function ListingCard({
             #{rank}
           </span>
         ) : rank === 1 ? (
-          <span className="absolute left-2.5 top-2.5 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-foreground shadow">
+          <span className="absolute left-2.5 top-2.5 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-foreground shadow pastel:rounded-lg pastel:bg-pastel-butter pastel:shadow-none">
             Whytes’ Top Pick
           </span>
         ) : null}

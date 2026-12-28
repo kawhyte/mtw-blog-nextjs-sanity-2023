@@ -52,6 +52,10 @@ const PaginationLink = ({
         variant: isActive ? 'outline' : 'ghost',
         size,
       }),
+      'pastel:rounded-[10px] pastel:border-0 pastel:text-base pastel:font-bold pastel:shadow-none pastel:hover:bg-pastel-butter pastel:hover:text-foreground',
+      isActive
+        ? 'pastel:bg-foreground pastel:text-white'
+        : 'pastel:text-foreground',
       className,
     )}
     {...props}

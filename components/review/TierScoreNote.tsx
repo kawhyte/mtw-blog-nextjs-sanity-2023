@@ -1,4 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog'
+import { pastelLink } from 'components/ui/pastel-styles'
 import {
   guideLine,
   HOTEL_SCORING_GUIDE_PATH,
@@ -7,7 +8,7 @@ import {
   HOTEL_TIERS,
   type HotelTier,
 } from 'lib/hotelTierGuide'
-import { ChevronRight, Info, X } from 'lucide-react'
+import { Info, X } from 'lucide-react'
 import Link from 'next/link'
 
 interface TierScoreNoteProps {
@@ -32,17 +33,17 @@ export default function TierScoreNote({ tier, score }: TierScoreNoteProps) {
       <Dialog.Trigger asChild>
         <button
           type="button"
-          className="inline-flex min-h-[32px] items-center gap-1.5 self-start rounded-full bg-muted py-1 pl-3 pr-1 text-sm font-semibold text-foreground transition-colors hover:bg-border"
+          className="inline-flex min-h-[32px] items-center gap-1.5 self-start rounded-lg bg-muted py-1 pl-3 pr-1 text-sm font-semibold text-foreground transition-colors hover:bg-pastel-butter xl:bg-white"
         >
           Scored as a {label} hotel
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-card">
+          <span className="flex h-6 w-6 items-center justify-center rounded-md">
             <Info className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
         </button>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-gray-900/45 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
-        <Dialog.Content className="fixed inset-x-0 bottom-0 z-50 flex max-h-[88vh] flex-col gap-3 overflow-y-auto rounded-t-3xl bg-card p-5 shadow-2xl focus:outline-none sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:w-[min(640px,calc(100vw-2rem))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:p-6">
+        <Dialog.Content className="theme-pastel fixed inset-x-0 bottom-0 z-50 flex max-h-[88vh] flex-col gap-3 overflow-y-auto rounded-t-3xl bg-white p-5 text-foreground shadow-2xl focus:outline-none sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:w-[min(640px,calc(100vw-2rem))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:p-6">
           <div
             aria-hidden="true"
             className="mx-auto -mt-1 mb-1 h-1 w-10 shrink-0 rounded-full bg-border sm:hidden"
@@ -52,7 +53,7 @@ export default function TierScoreNote({ tier, score }: TierScoreNoteProps) {
               How we score {label} hotels
             </Dialog.Title>
             <Dialog.Close
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-muted text-foreground transition-colors hover:bg-border"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-muted text-foreground transition-colors hover:bg-pastel-butter"
               aria-label="Close"
             >
               <X className="h-4 w-4" aria-hidden="true" />
@@ -99,10 +100,9 @@ export default function TierScoreNote({ tier, score }: TierScoreNoteProps) {
           </ul>
           <Link
             href={HOTEL_SCORING_GUIDE_PATH}
-            className="inline-flex min-h-[44px] items-center gap-1 self-start text-sm font-bold text-primary hover:underline"
+            className={`inline-flex min-h-11 items-center self-start font-bold ${pastelLink}`}
           >
             See the full guide for all tiers
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </Dialog.Content>
       </Dialog.Portal>
