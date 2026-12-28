@@ -1,4 +1,4 @@
-import { HOVER_ZOOM } from 'components/FadeImage'
+import { HOVER_ZOOM } from 'components/PreviewImage'
 import SanityImage from 'components/SanityImage'
 import type { Essential } from 'lib/sanity.queries'
 

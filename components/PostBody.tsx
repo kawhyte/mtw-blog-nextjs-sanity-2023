@@ -10,7 +10,6 @@ import { youtubeEmbed } from 'lib/youtubeEmbed'
 import { AlertTriangle, Info, Lightbulb, Sparkles } from 'lucide-react'
 import { memo } from 'react'
 
-import FadeImage from './FadeImage'
 import {
   groupPhotos,
   PhotoCards,
@@ -25,6 +24,7 @@ import {
   ZoomablePhoto,
 } from './PhotoViewer'
 import styles from './PostBody.module.css'
+import PreviewImage from './PreviewImage'
 
 const SampleImageComponent = ({ value }) => {
   if (!value?.asset) return null
@@ -36,7 +36,7 @@ const SampleImageComponent = ({ value }) => {
   return (
     <figure className="image-container">
       <ZoomablePhoto image={value} className="w-full">
-        <FadeImage
+        <PreviewImage
           src={urlForImage(value)
             .width(targetWidth)
             .height(targetHeight)

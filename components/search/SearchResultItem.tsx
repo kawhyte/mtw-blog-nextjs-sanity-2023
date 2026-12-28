@@ -1,6 +1,6 @@
-import { HOVER_ZOOM } from 'components/FadeImage'
 import HighlightText from 'components/HighlightText'
 import { cardName, monthFormatter } from 'components/listing/ListingCard'
+import { HOVER_ZOOM } from 'components/PreviewImage'
 import SanityImage from 'components/SanityImage'
 import type { SearchItem } from 'lib/searchResults'
 import Link from 'next/link'

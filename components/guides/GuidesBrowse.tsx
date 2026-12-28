@@ -1,8 +1,8 @@
-import { HOVER_ZOOM } from 'components/FadeImage'
 import ListingHeader, {
   type ListingHeaderTab,
 } from 'components/listing/ListingHeader'
 import PaginationComponent from 'components/PaginationComponent'
+import { HOVER_ZOOM } from 'components/PreviewImage'
 import SanityImage from 'components/SanityImage'
 import { pastelLink } from 'components/ui/pastel-styles'
 import type { GuideListingItem } from 'lib/guideListing'

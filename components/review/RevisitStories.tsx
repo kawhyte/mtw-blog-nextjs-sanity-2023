@@ -1,4 +1,4 @@
-import { HOVER_ZOOM } from 'components/FadeImage'
+import { HOVER_ZOOM } from 'components/PreviewImage'
 import { format, parseISO } from 'date-fns'
 import { revisitAnchor } from 'lib/revisitSummary'
 import { revisitPhotoKey } from 'lib/visitPhotoGroups'

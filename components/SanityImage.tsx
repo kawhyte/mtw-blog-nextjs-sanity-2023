@@ -1,7 +1,7 @@
 import { urlForImage } from 'lib/sanity.image'
 import type { ImageProps } from 'next/image'
 
-import FadeImage from './FadeImage'
+import PreviewImage from './PreviewImage'
 
 interface SanityImageAsset {
   _ref?: string
@@ -62,7 +62,7 @@ export default function SanityImage({
     600
 
   return (
-    <FadeImage
+    <PreviewImage
       src={src}
       width={intrinsicW}
       height={intrinsicH}

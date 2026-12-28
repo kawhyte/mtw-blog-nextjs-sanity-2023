@@ -5,7 +5,7 @@ import { GalleryImageItem } from 'lib/sanity.queries'
 import dynamic from 'next/dynamic'
 import { useState } from 'react'
 
-import FadeImage from './FadeImage'
+import PreviewImage from './PreviewImage'
 import VideoPlayer from './Youtube'
 
 const ImageGallery = dynamic(() => import('./ImageGallery'), {
@@ -125,7 +125,7 @@ export default function ArenaViewFromSeat({
           aria-label={lead.caption || lead.alt || 'View from our seat'}
           className="group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl bg-muted focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary sm:aspect-[16/10]"
         >
-          <FadeImage
+          <PreviewImage
             lqip={lead.asset?.metadata?.lqip}
             src={
               urlForImage(lead)
@@ -180,7 +180,7 @@ export default function ArenaViewFromSeat({
                       : 'aspect-[4/3] rounded-xl'
                   }`}
                 >
-                  <FadeImage
+                  <PreviewImage
                     lqip={photo.asset?.metadata?.lqip}
                     src={
                       (fewThumbs

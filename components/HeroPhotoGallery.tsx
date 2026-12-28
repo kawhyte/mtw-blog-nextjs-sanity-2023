@@ -3,7 +3,7 @@
 import { urlForImage } from 'lib/sanity.image'
 import { Camera } from 'lucide-react'
 
-import FadeImage from './FadeImage'
+import PreviewImage from './PreviewImage'
 
 interface HeroPhotoGalleryProps {
   images: any[]
@@ -47,7 +47,7 @@ export default function HeroPhotoGallery({
     <div className={bare ? 'relative' : 'container mx-auto px-4 py-8 relative'}>
       {/* Mobile: Main image only */}
       <div className="relative h-96 md:hidden pastel:overflow-hidden pastel:rounded-2xl">
-        <FadeImage
+        <PreviewImage
           lqip={mainImage.asset?.metadata?.lqip}
           src={
             urlForImage(mainImage)
@@ -70,7 +70,7 @@ export default function HeroPhotoGallery({
         className={`hidden md:grid h-[550px] gap-2 overflow-hidden rounded-xl pastel:rounded-2xl ${otherImages.length > 0 ? 'grid-cols-2' : 'grid-cols-1'}`}
       >
         <div className="relative">
-          <FadeImage
+          <PreviewImage
             lqip={mainImage.asset?.metadata?.lqip}
             src={
               urlForImage(mainImage)
@@ -99,7 +99,7 @@ export default function HeroPhotoGallery({
                   key={image._key ?? index}
                   className={`relative ${tile.className}`}
                 >
-                  <FadeImage
+                  <PreviewImage
                     lqip={image.asset?.metadata?.lqip}
                     src={
                       urlForImage(image)

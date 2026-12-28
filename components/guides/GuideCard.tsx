@@ -1,4 +1,4 @@
-import { HOVER_ZOOM } from 'components/FadeImage'
+import { HOVER_ZOOM } from 'components/PreviewImage'
 import SanityImage from 'components/SanityImage'
 import { GUIDE_CATEGORY_LABELS, type GuideListingItem } from 'lib/guideListing'
 import Link from 'next/link'
