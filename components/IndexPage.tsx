@@ -99,17 +99,21 @@ export default function IndexPage({
           <div className="container mx-auto max-w-7xl px-4 md:px-6 py-7 md:py-10">
             <HomeQuickLinks counts={counts} />
           </div>
+        </div>
 
-          {hasFavourites && (
-            <div className="container mx-auto max-w-7xl px-4 pb-10 pt-5 md:px-6 md:pb-16 md:pt-6">
+        {/* Its own pink band, so the rankings don't read as part of the hero */}
+
+        {hasFavourites && (
+          <div className="theme-pastel bg-pastel-blush text-foreground">
+            <div className="container mx-auto max-w-7xl px-4 py-10 md:px-6 md:py-16">
               <HomeFavourites
                 arenas={favouriteArenas}
                 hotels={favouriteHotels}
                 food={favouriteFood}
               />
             </div>
-          )}
-        </div>
+          </div>
+        )}
 
         <div className="container mx-auto flex max-w-7xl flex-col gap-12 px-4 pt-12 md:gap-16 md:px-6 md:pt-16">
           {latestArenas.length > 0 && (
