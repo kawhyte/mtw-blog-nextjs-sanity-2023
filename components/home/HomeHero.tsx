@@ -1,3 +1,4 @@
+import QuestMeter from 'components/arena/QuestMeter'
 import { monthFormatter } from 'components/listing/ListingCard'
 import SanityImage from 'components/SanityImage'
 import { PhotoScore } from 'components/ui/score-circle'
@@ -28,9 +29,13 @@ function QuestProgress({ quest }: { quest: HomeQuest }) {
     <div className="flex flex-col gap-2 pt-2 lg:max-w-xl lg:pt-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <span className="flex items-baseline gap-1.5">
-          <b className="font-heading-family text-section font-extrabold leading-none">
-            {visited}
-          </b>
+          {/* The count-up digits are decorative; screen readers get the number */}
+          <b
+            aria-hidden="true"
+            className="quest-count font-heading-family text-section font-extrabold leading-none tabular-nums"
+            style={{ '--quest-target': visited } as React.CSSProperties}
+          />
+          <span className="sr-only">{visited}</span>
           <span className="text-sm font-semibold sm:text-base">
             of {total} arenas visited
           </span>
@@ -41,19 +46,7 @@ function QuestProgress({ quest }: { quest: HomeQuest }) {
           </span>
         )}
       </div>
-      <div
-        role="progressbar"
-        aria-label="Arenas visited"
-        aria-valuemin={0}
-        aria-valuemax={total}
-        aria-valuenow={visited}
-        className="h-2.5 overflow-hidden rounded-full bg-stone-300"
-      >
-        <div
-          className="h-full rounded-full bg-foreground"
-          style={{ width: `${(visited / total) * 100}%` }}
-        />
-      </div>
+      <QuestMeter visited={visited} total={total} />
     </div>
   )
 }
