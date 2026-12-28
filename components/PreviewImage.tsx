@@ -5,10 +5,10 @@ import Image, { ImageProps } from 'next/image'
  * keeps the photo on its own layer, so it isn't redrawn (a visible twitch)
  * when the zoom starts and ends. The 0.02deg tilt is invisible but needed:
  * Firefox rounds an untilted photo to whole pixels, so a slow zoom moves in
- * jerks.
+ * jerks. It's on hover only, because a tilted photo is a little softer.
  */
 export const HOVER_ZOOM =
-  'transition-[scale] duration-300 ease-out will-change-[scale] rotate-[0.02deg] group-hover:scale-[1.03]'
+  'transition-[scale,rotate] duration-300 ease-out will-change-[scale] group-hover:rotate-[0.02deg] group-hover:scale-[1.03]'
 
 interface PreviewImageProps extends Omit<
   ImageProps,
