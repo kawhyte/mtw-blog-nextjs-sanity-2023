@@ -7,6 +7,7 @@ import SearchResultItem from 'components/search/SearchResultItem'
 import SearchSuggestions, {
   type SectionCounts,
 } from 'components/search/SearchSuggestions'
+import { pastelLink } from 'components/ui/pastel-styles'
 import * as demo from 'lib/demo.data'
 import { getSearchSectionCounts, getSettings } from 'lib/sanity.client'
 import {
@@ -59,7 +60,7 @@ function SearchTop({
   children?: React.ReactNode
 }) {
   return (
-    <section className="bg-primary-soft-background">
+    <section className="bg-background">
       <div className="container mx-auto flex max-w-7xl flex-col gap-3.5 px-4 pb-5 pt-5 md:gap-4 md:px-6 md:pb-6 md:pt-8">
         {title}
         <SearchField query={query} autoFocus={autoFocus} />
@@ -70,7 +71,15 @@ function SearchTop({
 }
 
 /** "15 results for “las vegas”", the page heading once results are in */
-const CountLine = ({ count, noun, query }: { count: number; noun: string; query: string }) => (
+const CountLine = ({
+  count,
+  noun,
+  query,
+}: {
+  count: number
+  noun: string
+  query: string
+}) => (
   <h1 className="text-base font-semibold text-muted-foreground md:text-lg">
     <span className="font-bold text-foreground">
       {count} {noun}
@@ -91,9 +100,10 @@ function TypeChips({
 }) {
   const chips = [
     { type: 'all' as ResultType, label: 'All' },
-    ...SEARCH_GROUPS.filter((group) => counts[group.kind] > 0).map(
-      (group) => ({ type: group.kind as ResultType, label: group.label }),
-    ),
+    ...SEARCH_GROUPS.filter((group) => counts[group.kind] > 0).map((group) => ({
+      type: group.kind as ResultType,
+      label: group.label,
+    })),
   ]
   return (
     <div
@@ -110,14 +120,14 @@ function TypeChips({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(type)}
-            className={`min-h-10 shrink-0 whitespace-nowrap rounded-full border-2 px-4 text-sm font-bold transition-colors ${
+            className={`min-h-11 shrink-0 whitespace-nowrap rounded-[10px] px-4 text-base font-bold transition-colors ${
               active
-                ? 'border-border-bold bg-foreground text-background'
-                : 'border-border bg-card text-foreground hover:border-stone-300'
+                ? 'bg-foreground text-white'
+                : 'bg-white text-foreground hover:bg-pastel-butter'
             }`}
           >
             {label}{' '}
-            <span className="font-semibold opacity-60">{counts[type]}</span>
+            <span className="font-normal opacity-85">{counts[type]}</span>
           </button>
         )
       })}
@@ -129,7 +139,9 @@ function TypeChips({
 const resultGrid = 'flex flex-col md:grid md:grid-cols-4 md:gap-x-6 md:gap-y-8'
 
 const LoadingResults = () => (
-  <div className={`${resultGrid} container mx-auto max-w-7xl px-4 py-6 md:px-6 md:py-8`}>
+  <div
+    className={`${resultGrid} container mx-auto max-w-7xl px-4 py-6 md:px-6 md:py-8`}
+  >
     {Array.from({ length: 8 }, (_, i) => (
       <div
         key={i}
@@ -158,7 +170,7 @@ const SearchError = ({ onRetry }: { onRetry: () => void }) => (
     <button
       type="button"
       onClick={onRetry}
-      className="min-h-11 rounded-full border-[3px] border-border-bold bg-primary px-5 font-extrabold text-white transition-colors hover:bg-pink-700"
+      className="min-h-11 rounded-[10px] bg-primary px-5 font-bold text-white transition-colors hover:bg-[#A31D4D]"
     >
       Try again
     </button>
@@ -184,8 +196,7 @@ const SearchResults = ({ settings, counts }: SearchPageProps) => {
   // render), or the empty page would flash and grab focus
   const ready = mounted && router.isReady
   const urlQuery = ready ? router.query : {}
-  const searchQuery =
-    typeof urlQuery.q === 'string' ? urlQuery.q : undefined
+  const searchQuery = typeof urlQuery.q === 'string' ? urlQuery.q : undefined
   const activeType: ResultType = isResultType(urlQuery.type)
     ? urlQuery.type
     : 'all'
@@ -329,7 +340,7 @@ const SearchResults = ({ settings, counts }: SearchPageProps) => {
             autoFocus
             title={
               <div className="flex flex-col gap-1.5">
-                <h1 className="font-heading-family text-section font-extrabold tracking-tight text-foreground md:text-page">
+                <h1 className="text-section font-extrabold tracking-tight text-foreground md:text-page">
                   Search the site
                 </h1>
                 <p className="hidden text-base text-muted-foreground md:block">
@@ -375,10 +386,13 @@ const SearchResults = ({ settings, counts }: SearchPageProps) => {
           <SearchTop query={query} />
           <div className="container mx-auto flex max-w-7xl flex-col gap-7 px-4 py-7 md:gap-8 md:px-6 md:py-10">
             <div className="flex flex-col items-start gap-3">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-border bg-primary-soft-background md:h-16 md:w-16">
-                <SearchX className="h-6 w-6 text-foreground" aria-hidden="true" />
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-background md:h-16 md:w-16">
+                <SearchX
+                  className="h-6 w-6 text-foreground"
+                  aria-hidden="true"
+                />
               </span>
-              <h1 className="font-heading-family text-title font-extrabold text-foreground md:text-section">
+              <h1 className="text-title font-extrabold text-foreground md:text-section">
                 No results for &ldquo;{query}&rdquo;
               </h1>
               <p className="max-w-xl text-base leading-relaxed text-muted-foreground">
@@ -399,11 +413,7 @@ const SearchResults = ({ settings, counts }: SearchPageProps) => {
           <CountLine
             count={group ? countsByType[group.kind] : items.length}
             noun={
-              group
-                ? group.noun
-                : items.length === 1
-                  ? 'result'
-                  : 'results'
+              group ? group.noun : items.length === 1 ? 'result' : 'results'
             }
             query={query}
           />
@@ -428,7 +438,7 @@ const SearchResults = ({ settings, counts }: SearchPageProps) => {
                   <div className="mb-1 flex items-baseline justify-between gap-3 md:mb-4">
                     <h2
                       id={`results-${g.kind}`}
-                      className="font-heading-family text-lg font-extrabold text-foreground md:text-title"
+                      className="text-title font-extrabold tracking-tight"
                     >
                       {g.label}{' '}
                       <span className="text-muted-foreground">
@@ -439,11 +449,11 @@ const SearchResults = ({ settings, counts }: SearchPageProps) => {
                       <button
                         type="button"
                         onClick={() => updateUrl(g.kind, 1)}
-                        className={`-my-2 min-h-11 whitespace-nowrap text-sm font-extrabold text-pink-700 hover:underline ${
+                        className={`-my-2 min-h-11 whitespace-nowrap font-bold ${pastelLink} ${
                           groupItems.length <= GROUP_PREVIEW ? 'md:hidden' : ''
                         }`}
                       >
-                        See all {groupItems.length} {g.noun} &rarr;
+                        See all {groupItems.length} {g.noun}
                       </button>
                     )}
                   </div>
@@ -454,7 +464,9 @@ const SearchResults = ({ settings, counts }: SearchPageProps) => {
                         item={item}
                         words={highlightWords}
                         // Phones show 3 per type
-                        className={index === GROUP_PREVIEW - 1 ? 'max-md:hidden' : ''}
+                        className={
+                          index === GROUP_PREVIEW - 1 ? 'max-md:hidden' : ''
+                        }
                       />
                     ))}
                   </div>
@@ -502,7 +514,9 @@ const SearchResults = ({ settings, counts }: SearchPageProps) => {
         <meta name="robots" content="noindex, follow" />
       </Head>
       <BlogHeader title={title} description={description} level={1} />
-      <main className="min-h-[70vh] pb-10">{renderContent()}</main>
+      <main className="theme-pastel min-h-[70vh] bg-white pb-10 text-foreground">
+        {renderContent()}
+      </main>
       <Footer />
     </Layout>
   )

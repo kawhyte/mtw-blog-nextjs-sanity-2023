@@ -5,12 +5,12 @@ import type { GetStaticProps } from 'next'
 import Link from 'next/link'
 
 const button =
-  'inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full border-[3px] border-border-bold px-[22px] text-base font-extrabold transition-colors sm:flex-none'
+  'inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-[10px] px-6 text-base font-bold transition-colors sm:flex-none'
 
 export default function Custom500({ counts }: { counts: SectionCounts }) {
   return (
     <ErrorPage
-      label="500 · SOMETHING WENT WRONG"
+      label="500 · Something went wrong"
       title="Something Went Wrong"
       headline="Well, that was an airball."
       text="Something went wrong on our end. Try again in a minute; the rest of the site should still work."
@@ -22,11 +22,14 @@ export default function Custom500({ counts }: { counts: SectionCounts }) {
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className={`${button} bg-primary text-white hover:bg-pink-700`}
+          className={`${button} bg-primary text-white hover:bg-[#A31D4D]`}
         >
           Try again
         </button>
-        <Link href="/" className={`${button} bg-card text-foreground hover:bg-muted`}>
+        <Link
+          href="/"
+          className={`${button} bg-white text-foreground hover:bg-pastel-butter`}
+        >
           Homepage
         </Link>
       </div>
@@ -35,6 +38,8 @@ export default function Custom500({ counts }: { counts: SectionCounts }) {
 }
 
 // Counts come from build time, so this page never waits on Sanity
-export const getStaticProps: GetStaticProps<{ counts: SectionCounts }> = async () => ({
+export const getStaticProps: GetStaticProps<{
+  counts: SectionCounts
+}> = async () => ({
   props: { counts: await getSearchSectionCounts() },
 })

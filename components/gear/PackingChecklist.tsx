@@ -110,15 +110,13 @@ export default function PackingChecklist({
   }
 
   const buttonClass =
-    'inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border-2 border-border bg-card px-4 text-sm font-bold text-foreground transition-colors hover:border-foreground/40'
+    'inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-[10px] bg-white px-4 text-base font-bold text-foreground transition-colors hover:bg-pastel-butter'
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-8">
-      <aside className="flex flex-col gap-3.5 rounded-2xl border-[3px] border-border-bold bg-card p-5 print:hidden lg:sticky lg:top-24 lg:order-2">
-        <span className="text-xs font-extrabold uppercase tracking-wide text-muted-foreground">
-          {listName}
-        </span>
-        <span className="font-epilogue text-3xl font-extrabold">
+      <aside className="flex flex-col gap-3.5 rounded-2xl bg-background p-5 print:hidden lg:sticky lg:top-24 lg:order-2">
+        <span className="text-base text-muted-foreground">{listName}</span>
+        <span className="text-3xl font-bold tracking-tight">
           {packed} of {total} packed
         </span>
         <div
@@ -127,10 +125,10 @@ export default function PackingChecklist({
           aria-valuemin={0}
           aria-valuemax={total}
           aria-valuenow={packed}
-          className="h-2.5 overflow-hidden rounded-full bg-muted"
+          className="h-2.5 overflow-hidden rounded-full bg-white"
         >
           <div
-            className="h-full rounded-full bg-primary transition-[width]"
+            className="h-full rounded-full bg-foreground transition-[width]"
             style={{ width: `${total ? (packed / total) * 100 : 0}%` }}
           />
         </div>
@@ -168,15 +166,15 @@ export default function PackingChecklist({
       </aside>
 
       <div className="flex flex-col gap-6 lg:order-1">
-        <h2 className="hidden font-epilogue text-2xl font-extrabold print:block">
+        <h2 className="hidden text-2xl font-extrabold print:block">
           What We Pack: {listName}
         </h2>
         {sections.map((section) => (
           <section key={section.id} className="flex flex-col gap-2">
-            <h3 className="font-epilogue text-lg font-extrabold">
+            <h3 className="text-title font-extrabold tracking-tight">
               {section.title}
             </h3>
-            <ul className="overflow-hidden rounded-2xl border border-border bg-card print:rounded-none">
+            <ul className="overflow-hidden rounded-2xl border border-border print:rounded-none">
               {section.rows.map((row) => {
                 const on = ticks.has(row.id)
                 const store = storeName(row.item?.link)
@@ -214,7 +212,7 @@ export default function PackingChecklist({
                           {row.name}
                         </span>
                         {row.item?.featured && (
-                          <span className="rounded-full bg-pink-100 px-2 py-0.5 text-xs font-extrabold text-pink-800">
+                          <span className="rounded-lg bg-pastel-butter px-2 py-0.5 text-sm font-bold text-pastel-ink">
                             Must pack
                           </span>
                         )}
@@ -226,9 +224,9 @@ export default function PackingChecklist({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Get ${row.name} at ${store} (opens in a new tab)`}
-                        className="hidden shrink-0 text-sm font-bold text-muted-foreground hover:text-foreground sm:inline print:hidden"
+                        className="hidden shrink-0 text-sm font-bold underline decoration-primary decoration-2 underline-offset-[5px] hover:text-primary sm:inline print:hidden"
                       >
-                        {store} ↗
+                        {store}
                       </a>
                     )}
                   </li>

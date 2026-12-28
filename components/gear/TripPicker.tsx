@@ -71,10 +71,7 @@ export default function TripPicker({
 
   return (
     <div className="flex flex-col gap-2.5">
-      <span
-        id="trip-picker-label"
-        className="text-xs font-extrabold uppercase tracking-wide text-muted-foreground sm:text-sm"
-      >
+      <span id="trip-picker-label" className="text-base text-muted-foreground">
         What trip are you packing for?
       </span>
       <div
@@ -92,17 +89,17 @@ export default function TripPicker({
               type="button"
               aria-pressed={on}
               onClick={() => onPick(on ? null : value)}
-              className={`flex min-h-11 shrink-0 items-center gap-2 rounded-full border-2 px-4 text-sm font-bold transition-colors md:min-w-0 md:flex-col md:justify-center md:gap-1.5 md:rounded-2xl md:px-2 md:py-3.5 ${
+              className={`flex min-h-11 shrink-0 items-center gap-2 rounded-[10px] px-4 text-base font-bold transition-colors md:min-w-0 md:flex-col md:justify-center md:gap-1.5 md:px-2 md:py-3.5 ${
                 on
-                  ? 'border-foreground bg-foreground text-background'
-                  : 'border-border bg-card text-foreground hover:border-foreground/40'
+                  ? 'bg-foreground text-white'
+                  : 'bg-white text-foreground hover:bg-pastel-butter'
               }`}
             >
               <Icon size={20} className="shrink-0 md:size-6" />
               <span className="whitespace-nowrap">{title}</span>
               <span
-                className={`hidden text-xs font-semibold md:block ${
-                  on ? 'text-background/80' : 'text-muted-foreground'
+                className={`hidden text-sm font-normal md:block ${
+                  on ? 'text-white/85' : 'text-muted-foreground'
                 }`}
               >
                 {counts[value]} things
