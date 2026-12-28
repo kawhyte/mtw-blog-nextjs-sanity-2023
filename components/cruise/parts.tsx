@@ -12,15 +12,14 @@ import { type ReactNode, useId, useState } from 'react'
 /** A 0 to 10 score as the site's 5-point pastel chip */
 export function ScoreBadge({
   score,
-  size = 'md',
+  size = 'sm',
 }: {
   score: number
-  size?: 'sm' | 'md' | 'lg'
+  size?: 'sm' | 'lg'
 }) {
   const { displayRating, textRating } = calculateRating({ s: score }, { s: 1 })
   const box = {
     sm: 'h-9 min-w-11 text-lg',
-    md: 'h-10 min-w-13.5 text-[1.375rem]',
     lg: 'h-12 min-w-15 text-2xl',
   }[size]
   return (
@@ -34,22 +33,45 @@ export function ScoreBadge({
   )
 }
 
-/** Score chip plus its word, e.g. "4.1 Great · Cabin score" */
-export function ScoreWithLabel({
-  score,
-  label,
-}: {
-  score: number
-  label: string
-}) {
+/**
+ * The overall rating: a big chip plus its word. Only for the review's main
+ * score; anything narrower is a SubScore.
+ */
+function OverallScore({ score }: { score: number }) {
   const { textRating } = calculateRating({ s: score }, { s: 1 })
   return (
     <div className="flex items-center gap-3">
       <ScoreBadge score={score} size="lg" />
       <div>
         <div className="text-lg font-bold">{textRating}</div>
-        <div className="text-sm text-muted-foreground">{label}</div>
+        <div className="text-sm text-muted-foreground">Overall rating</div>
       </div>
+    </div>
+  )
+}
+
+/**
+ * A score for one part of the trip, e.g. "Cabin score" with a thin bar and
+ * "4.5". No chip and no "Excellent", so it can't pass for the overall rating.
+ */
+export function SubScore({ score, label }: { score: number; label: string }) {
+  const { displayRating } = calculateRating({ s: score }, { s: 1 })
+  return (
+    <div className="flex items-center gap-2.5 text-base">
+      <span className="text-muted-foreground">{label}</span>
+      <span
+        aria-hidden="true"
+        className="h-2 w-16 overflow-hidden rounded-full bg-border"
+      >
+        <span
+          className={`block h-full rounded-full ${chipColor(displayRating)}`}
+          style={{ width: `${(Number(displayRating) / 5) * 100}%` }}
+        />
+      </span>
+      <span className="font-bold">
+        {displayRating}
+        <span className="sr-only"> out of 5</span>
+      </span>
     </div>
   )
 }
@@ -60,12 +82,15 @@ export function CruiseSection({
   title,
   score,
   scoreLabel,
+  overall,
   children,
 }: {
   id: string
   title: string
   score?: number
   scoreLabel?: string
+  /** Only the verdict: the review's main score, shown as the big chip */
+  overall?: number
   children: ReactNode
 }) {
   return (
@@ -73,8 +98,9 @@ export function CruiseSection({
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-section font-extrabold">{title}</h2>
         {typeof score === 'number' && scoreLabel && (
-          <ScoreWithLabel score={score} label={scoreLabel} />
+          <SubScore score={score} label={scoreLabel} />
         )}
+        {typeof overall === 'number' && <OverallScore score={overall} />}
       </div>
       <div className="flex flex-col gap-8 md:gap-10">{children}</div>
     </section>

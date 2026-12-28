@@ -44,8 +44,8 @@ import {
   has,
   OurTake,
   Pill,
-  ScoreBadge,
   SectionVideos,
+  SubScore,
   toneIcon,
 } from './parts'
 
@@ -645,10 +645,7 @@ export function ActivitiesSection({ review, photos }: Props) {
                   For sports fans
                 </h3>
                 {typeof sportsScore === 'number' && (
-                  <div className="flex items-center gap-2 text-sm font-bold">
-                    <ScoreBadge score={sportsScore} size="sm" />
-                    Sports fan score
-                  </div>
+                  <SubScore score={sportsScore} label="Sports fan score" />
                 )}
               </div>
               <div className="grid gap-x-6 gap-y-4 sm:grid-cols-3">
@@ -673,10 +670,7 @@ export function ActivitiesSection({ review, photos }: Props) {
             .join(', ')}
           badge={
             typeof flow === 'number' && (
-              <div className="flex items-center gap-2 text-sm font-bold">
-                <ScoreBadge score={flow} size="sm" />
-                Ship flow score
-              </div>
+              <SubScore score={flow} label="Ship flow score" />
             )
           }
         >
@@ -1040,8 +1034,7 @@ export function VerdictSection({
     <CruiseSection
       id="verdict"
       title="Our verdict"
-      score={overall}
-      scoreLabel="Overall"
+      overall={overall}
     >
       {(has(review.positives) || has(review.negatives)) && (
         <div className="grid gap-4 md:grid-cols-2 md:gap-6">

@@ -150,7 +150,7 @@ export default function CruiseDining({ review }: { review: CruiseReview }) {
                   <>
                     <span className="font-heading-family flex-1">{v.name}</span>
                     {typeof v.rating === 'number' && (
-                      <ScoreBadge score={v.rating} size="sm" />
+                      <ScoreBadge score={v.rating} />
                     )}
                   </>
                 }
@@ -299,9 +299,7 @@ function VenueCard({
               )}
             </span>
           </span>
-          {typeof v.rating === 'number' && (
-            <ScoreBadge score={v.rating} size="sm" />
-          )}
+          {typeof v.rating === 'number' && <ScoreBadge score={v.rating} />}
           <ChevronDown
             className={`h-5 w-5 shrink-0 transition-transform ${expanded ? 'rotate-180' : ''}`}
             aria-hidden="true"
@@ -346,7 +344,7 @@ function VenueCard({
                 </div>
               </div>
               {typeof bestScore === 'number' && (
-                <ScoreBadge score={bestScore} size="sm" />
+                <ScoreBadge score={bestScore} />
               )}
             </div>
           </div>
@@ -438,7 +436,7 @@ function VenueCard({
                         />
                         {typeof d.rating === 'number' && (
                           <span className="absolute right-1.5 top-1.5">
-                            <ScoreBadge score={d.rating} size="sm" />
+                            <ScoreBadge score={d.rating} />
                           </span>
                         )}
                       </div>
@@ -470,7 +468,7 @@ function VenueCard({
                         )}
                       </div>
                       {typeof d.rating === 'number' && (
-                        <ScoreBadge score={d.rating} size="sm" />
+                        <ScoreBadge score={d.rating} />
                       )}
                     </li>
                   ))}
