@@ -19,6 +19,8 @@ interface SwipeRowProps {
   id?: string
   /** Homepage: bigger title on laptops and more space above the cards */
   roomy?: boolean
+  /** Pastel look for the link and arrows (use inside `.theme-pastel`) */
+  pastel?: boolean
   /** Shown between the header and the cards, e.g. filter chips */
   toolbar?: ReactNode
   children: ReactNode
@@ -40,6 +42,7 @@ export default function SwipeRow({
   linkExternal = false,
   id,
   roomy = false,
+  pastel = false,
   toolbar,
   children,
 }: SwipeRowProps) {
@@ -66,8 +69,9 @@ export default function SwipeRow({
     el.scrollBy({ left: direction * el.clientWidth * 0.9, behavior: 'smooth' })
   }
 
-  const arrowClass =
-    'flex h-10 w-10 items-center justify-center rounded-full border-2 bg-card transition-colors enabled:border-border-bold enabled:text-foreground enabled:hover:bg-muted disabled:cursor-default disabled:border-border disabled:text-muted-foreground/50'
+  const arrowClass = pastel
+    ? 'flex h-10.5 w-10.5 items-center justify-center rounded-[10px] bg-white text-foreground transition-colors enabled:hover:bg-pastel-butter disabled:cursor-default disabled:opacity-45'
+    : 'flex h-10 w-10 items-center justify-center rounded-full border-2 bg-card transition-colors enabled:border-border-bold enabled:text-foreground enabled:hover:bg-muted disabled:cursor-default disabled:border-border disabled:text-muted-foreground/50'
 
   return (
     <section
@@ -107,7 +111,11 @@ export default function SwipeRow({
               {...(linkExternal
                 ? { target: '_blank', rel: 'noopener noreferrer' }
                 : {})}
-              className="-my-3 whitespace-nowrap py-3 text-sm font-bold text-pink-700 hover:underline"
+              className={`-my-3 whitespace-nowrap py-3 font-bold ${
+                pastel
+                  ? 'text-base underline decoration-primary decoration-2 underline-offset-[5px] hover:text-primary'
+                  : 'text-sm text-pink-700 hover:underline'
+              }`}
             >
               {shortLinkLabel ? (
                 <>
@@ -116,8 +124,10 @@ export default function SwipeRow({
                 </>
               ) : (
                 linkLabel
-              )}{' '}
-              <span aria-hidden="true">{linkExternal ? '↗' : '→'}</span>
+              )}
+              {(!pastel || linkExternal) && (
+                <span aria-hidden="true"> {linkExternal ? '↗' : '→'}</span>
+              )}
             </Link>
           )}
           <div className="hidden gap-2 md:flex">

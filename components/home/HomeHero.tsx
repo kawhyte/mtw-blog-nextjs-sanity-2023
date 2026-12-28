@@ -1,20 +1,8 @@
 import { monthFormatter } from 'components/listing/ListingCard'
 import SanityImage from 'components/SanityImage'
-import { PhotoScore } from 'components/ui/score-circle'
+import ScoreChip from 'components/ui/score-chip'
 import type { HomeArena, HomeQuest } from 'lib/homeData'
 import Link from 'next/link'
-
-/** The small score circle, in the top-left corner of each photo */
-function ScoreChip({ arena }: { arena: HomeArena }) {
-  if (!arena.rating) return null
-  return (
-    <PhotoScore
-      score={arena.rating.value}
-      textRating={arena.rating.text}
-      className="left-2.5 top-2.5"
-    />
-  )
-}
 
 const city = (location: string | null) => location?.split(',')[0].trim()
 
@@ -36,8 +24,8 @@ function QuestProgress({ quest }: { quest: HomeQuest }) {
           </span>
         </span>
         {toGo.length > 0 && toGo.length <= 3 && (
-          <span className="text-sm text-foreground/80">
-            Still to go: <b className="text-foreground">{toGo.join(', ')}</b>
+          <span className="text-sm">
+            Still to go: <b>{toGo.join(', ')}</b>
           </span>
         )}
       </div>
@@ -47,7 +35,7 @@ function QuestProgress({ quest }: { quest: HomeQuest }) {
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={visited}
-        className="h-2.5 overflow-hidden rounded-full bg-stone-300"
+        className="h-2.5 overflow-hidden rounded-full bg-white"
       >
         <div
           className="h-full rounded-full bg-foreground"
@@ -76,18 +64,14 @@ export default function HomeHero({
     : null
 
   return (
-    <section className="border-b border-border bg-primary-soft-background">
-      <div className="container mx-auto flex max-w-7xl flex-col gap-7 px-4 py-8 md:px-6 md:py-12 lg:grid lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-14">
+    <section>
+      <div className="container mx-auto flex max-w-7xl flex-col gap-7 px-4 pt-7 md:px-6 md:pt-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-12">
         <div className="flex flex-col gap-6 lg:gap-7">
           <div className="flex flex-col gap-4 lg:gap-5">
-            <h1 className="text-page font-black uppercase leading-[1.02] tracking-tight text-foreground sm:text-page xl:text-display">
-              Our quest to visit every{' '}
-              <span className="font-heading-family text-primary">
-                NBA &amp; WNBA
-              </span>{' '}
-              arena
+            <h1 className="text-balance text-[2.875rem] font-bold leading-none tracking-[-0.035em] lg:text-[3.25rem] xl:text-[4.5rem]">
+              Our quest to visit every NBA &amp; WNBA arena
             </h1>
-            <p className="max-w-xl text-base leading-relaxed text-foreground/80 sm:text-lg">
+            <p className="max-w-xl text-pretty text-lg leading-normal xl:text-xl xl:leading-normal">
               We travel for basketball. Every arena gets a real review, plus the
               hotels we stay in and the food we find along the way.
             </p>
@@ -96,13 +80,13 @@ export default function HomeHero({
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link
               href="/arenas"
-              className="inline-flex h-12 items-center justify-center rounded-full border-[3px] border-border-bold bg-primary px-[22px] text-base font-extrabold text-white transition-colors hover:bg-pink-700"
+              className="inline-flex h-13 items-center justify-center whitespace-nowrap rounded-[10px] bg-primary px-6 text-base font-bold text-primary-foreground transition-colors hover:bg-primary-hover"
             >
               See the arena rankings
             </Link>
             <Link
               href="#fresh"
-              className="inline-flex h-12 items-center justify-center rounded-full border-[3px] border-border-bold bg-card px-[22px] text-base font-extrabold text-foreground transition-colors hover:bg-muted"
+              className="inline-flex h-13 items-center justify-center whitespace-nowrap rounded-[10px] bg-card px-6 text-base font-bold transition-colors hover:bg-pastel-butter"
             >
               Our latest trips
             </Link>
@@ -124,7 +108,12 @@ export default function HomeHero({
                 priority
                 className="h-full w-full object-cover"
               />
-              <ScoreChip arena={lead} />
+              {lead.rating && (
+                <ScoreChip
+                  score={lead.rating.value}
+                  textRating={lead.rating.text}
+                />
+              )}
               <span className="absolute inset-x-0 bottom-0 flex flex-col bg-linear-to-t from-black/75 to-transparent px-3.5 pb-3 pt-10 text-white lg:px-4.5 lg:pb-4">
                 {leadMonth && (
                   <span className="text-xs font-extrabold tracking-[0.12em] opacity-85 lg:text-xs">
@@ -151,7 +140,12 @@ export default function HomeHero({
                   sizes="220px"
                   className="h-full w-full object-cover"
                 />
-                <ScoreChip arena={arena} />
+                {arena.rating && (
+                  <ScoreChip
+                    score={arena.rating.value}
+                    textRating={arena.rating.text}
+                  />
+                )}
                 <span className="absolute inset-x-0 bottom-0 truncate bg-linear-to-t from-black/75 to-transparent px-3.5 pb-2.5 pt-8 text-sm font-bold text-white">
                   {arena.title}
                 </span>

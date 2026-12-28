@@ -12,7 +12,7 @@ export default function Document() {
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700;800&family=Plus+Jakarta+Sans:wght@400;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700;800&family=Familjen+Grotesk:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;700&display=swap"
           rel="stylesheet"
         />
         <link rel="shortcut icon" href="/favicon/favicon.ico" />

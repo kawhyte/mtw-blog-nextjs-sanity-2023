@@ -31,6 +31,8 @@ interface ListingCardProps {
   inRow?: boolean
   /** Homepage rows: more space between the photo and the name */
   roomy?: boolean
+  /** Pastel look: the rank is a corner tab (use inside `.theme-pastel`) */
+  pastel?: boolean
   priority?: boolean
   /** Replaces the "location · kind" line (homepage rows) */
   meta?: string
@@ -48,6 +50,7 @@ export default function ListingCard({
   showRank = false,
   inRow = false,
   roomy = false,
+  pastel = false,
   priority = false,
   meta: metaOverride,
   detail,
@@ -86,7 +89,11 @@ export default function ListingCard({
         )}
         {rank && showRank ? (
           <span
-            className={`absolute left-2.5 top-2.5 flex h-8 min-w-8 items-center justify-center rounded-full px-2 text-xs font-black shadow ${getRankBadgeStyle(rank)}`}
+            className={
+              pastel
+                ? `absolute left-0 top-0 flex h-10.5 min-w-12.5 items-center justify-center rounded-br-xl px-3 text-xl font-bold leading-none tracking-tight text-foreground ${rank === 1 ? 'bg-pastel-butter' : 'bg-white'}`
+                : `absolute left-2.5 top-2.5 flex h-8 min-w-8 items-center justify-center rounded-full px-2 text-xs font-black shadow ${getRankBadgeStyle(rank)}`
+            }
           >
             #{rank}
           </span>
