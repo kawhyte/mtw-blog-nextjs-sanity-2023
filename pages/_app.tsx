@@ -2,6 +2,7 @@ import '../styles/globals.css'
 import '../styles/nprogress.css'
 
 import { SpeedInsights } from '@vercel/speed-insights/next'
+import { useGlideLinks } from 'hooks/useGlideLinks'
 import { CMS_DESCRIPTION, CMS_NAME } from 'lib/constants'
 import { AppProps } from 'next/app'
 import Head from 'next/head'
@@ -12,6 +13,8 @@ import NProgressBar from '../components/NProgressBar'
 const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID
 
 export default function App({ Component, pageProps }: AppProps) {
+  useGlideLinks()
+
   return (
     <>
       {/* Site defaults, rendered before the page so any page's own title
