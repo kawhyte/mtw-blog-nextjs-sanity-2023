@@ -3,6 +3,7 @@ import ListingHeader, {
 } from 'components/listing/ListingHeader'
 import PaginationComponent from 'components/PaginationComponent'
 import SanityImage from 'components/SanityImage'
+import { pastelLink } from 'components/ui/pastel-styles'
 import type { GuideListingItem } from 'lib/guideListing'
 import {
   Building2,
@@ -126,9 +127,9 @@ export default function GuidesBrowse({
         {featured && page === 1 && (
           <Link
             href={`/guide/${featured.slug}`}
-            className="group grid overflow-hidden rounded-3xl border-[3px] border-border-bold bg-border-bold md:grid-cols-[7fr_5fr]"
+            className="group grid overflow-hidden rounded-2xl bg-background md:grid-cols-[7fr_5fr]"
           >
-            <div className="relative aspect-[16/10] overflow-hidden bg-border-bold md:aspect-auto md:min-h-[400px]">
+            <div className="relative aspect-[16/10] overflow-hidden bg-muted md:aspect-auto md:min-h-[400px]">
               {featured.coverImage?.asset && (
                 <SanityImage
                   image={featured.coverImage}
@@ -141,11 +142,11 @@ export default function GuidesBrowse({
                 />
               )}
             </div>
-            <div className="flex flex-col justify-center gap-3 bg-card p-5 sm:p-7 md:gap-4 md:p-9">
-              <span className="text-xs font-bold tracking-[0.14em] text-primary">
-                LATEST GUIDE
+            <div className="flex flex-col justify-center gap-3 p-5 sm:p-7 md:gap-4 md:p-9">
+              <span className="text-base text-muted-foreground">
+                Latest guide
               </span>
-              <span className="font-heading-family text-title font-extrabold leading-tight group-hover:text-primary md:text-section">
+              <span className="text-title font-extrabold leading-tight tracking-tight group-hover:text-primary md:text-section">
                 {featured.title}
               </span>
               {featured.summary && (
@@ -162,8 +163,10 @@ export default function GuidesBrowse({
                   .filter(Boolean)
                   .join(' · ')}
               </span>
-              <span className="hidden text-base font-bold text-primary md:block">
-                Read the guide →
+              <span
+                className={`hidden self-start font-bold md:block ${pastelLink}`}
+              >
+                Read the guide
               </span>
             </div>
           </Link>
@@ -175,7 +178,7 @@ export default function GuidesBrowse({
           className="flex scroll-mt-28 flex-col gap-5"
           aria-live="polite"
         >
-          <h2 className="text-title font-extrabold tracking-tight sm:text-title">
+          <h2 className="text-title font-extrabold tracking-tight">
             {isAll ? 'All guides' : activeLabel}{' '}
             <span className="text-base font-semibold text-muted-foreground">
               ({filtered.length})
