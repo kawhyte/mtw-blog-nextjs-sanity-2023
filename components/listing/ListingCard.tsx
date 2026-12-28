@@ -103,7 +103,9 @@ export default function ListingCard({
           </span>
         ) : null}
         {!!item.revisitCount && (
-          <span className="absolute bottom-2.5 left-2.5 flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-foreground shadow">
+          <span
+            className={`absolute bottom-2.5 left-2.5 flex items-center gap-1 bg-white px-2.5 py-1 text-xs font-bold text-foreground ${pastel ? 'rounded-lg' : 'rounded-full shadow'}`}
+          >
             <RefreshCw className="h-3 w-3" aria-hidden="true" />
             {item.revisitCount === 1
               ? 'Revisited'

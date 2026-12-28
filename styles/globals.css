@@ -220,6 +220,7 @@
   --color-pastel-butter: #ffe88f;
   --color-pastel-peach: #ffc9a3;
   --color-pastel-ink: #171d45;
+  --color-pastel-cream: #fff5d6;
   --color-primary-hover: #a31d4d;
 
   --color-card: hsl(var(--card));
@@ -312,7 +313,7 @@
   }
 }
 
-/* Pastel look (Dec 2026), used by the homepage hero first. Put this class on a
+/* Pastel look (Dec 2026), used by the whole homepage first. Put this class on a
    section to switch its fonts and colours. It sets the --color-* names because
    Tailwind resolves those once, at :root. */
 @layer components {
@@ -323,6 +324,8 @@
     --color-foreground: #34407a;
     --color-muted-foreground: #56618f;
     --color-border-bold: #34407a;
+    --color-border: #d3e1f1;
+    --color-muted: #edf6fd;
     --color-primary: #c2255c;
     --color-ring: #c2255c;
     font-family: var(--font-body);

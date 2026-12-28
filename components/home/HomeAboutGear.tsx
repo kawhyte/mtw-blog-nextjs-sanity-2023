@@ -1,6 +1,7 @@
 import SanityImage from 'components/SanityImage'
+import { pastelLink } from 'components/ui/pastel-styles'
 import type { HomeGear } from 'lib/homeData'
-import { Backpack, Globe } from 'lucide-react'
+import { Globe } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -8,13 +9,11 @@ const DUO = [
   {
     name: 'Mr. Whyte',
     image: '/avatar_mr.png',
-    ring: 'bg-stone-100',
     text: 'text-foreground',
   },
   {
     name: 'Mrs. Whyte',
     image: '/avatar_mrs.png',
-    ring: 'bg-pink-50',
     text: 'text-primary',
   },
 ]
@@ -50,16 +49,14 @@ export default function HomeAboutGear({
 }) {
   return (
     <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-      <section className="flex flex-col gap-5 rounded-3xl border-2 border-border bg-primary-soft-background p-6 md:gap-6 md:p-10">
+      <section className="flex flex-col gap-5 rounded-3xl bg-background p-6 md:gap-6 md:p-10">
         <div className="flex items-center gap-4 max-[359px]:flex-wrap">
           {DUO.map((person) => (
             <div
               key={person.name}
               className="flex flex-col items-center gap-1.5"
             >
-              <span
-                className={`flex h-[72px] w-[72px] items-center justify-center rounded-full md:h-[88px] md:w-[88px] ${person.ring}`}
-              >
+              <span className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-white md:h-[88px] md:w-[88px]">
                 <Image
                   src={person.image}
                   alt={person.name}
@@ -80,13 +77,13 @@ export default function HomeAboutGear({
             Meet the Whytes
           </h2>
         </div>
-        <p className="text-base leading-relaxed text-foreground/85 md:text-base">
+        <p className="text-base leading-relaxed md:text-base">
           We&apos;re René and Kenny, and we travel for basketball. Tip-off is
           only half the trip, so this is our playbook for everything around it:
           the hotels we crash in, the local food we hunt down and the gear we
           pack.
         </p>
-        <p className="flex items-center gap-2 text-sm text-foreground/85">
+        <p className="flex items-center gap-2 text-sm">
           <Globe
             className="h-[18px] w-[18px] text-foreground"
             aria-hidden="true"
@@ -110,7 +107,7 @@ export default function HomeAboutGear({
             </li>
           ))}
           {COUNTRIES_VISITED > FLAGS.length && (
-            <li className="rounded-full bg-card px-2 py-0.5 text-xs font-bold text-foreground/75 ring-1 ring-border">
+            <li className="rounded-md bg-white px-2 py-0.5 text-xs font-bold">
               +{COUNTRIES_VISITED - FLAGS.length} more
             </li>
           )}
@@ -118,25 +115,19 @@ export default function HomeAboutGear({
       </section>
 
       {gear.length > 0 && (
-        <section className="flex flex-col gap-5 rounded-3xl border-2 border-border bg-card p-6 md:gap-6 md:p-10">
+        <section className="flex flex-col gap-5 rounded-3xl bg-pastel-cream p-6 md:gap-6 md:p-10">
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <Backpack
-                className="h-6 w-6 text-foreground"
-                aria-hidden="true"
-              />
-              <h2 className="text-title font-extrabold tracking-tight md:text-section">
-                What we pack
-              </h2>
-            </div>
+            <h2 className="text-title font-extrabold tracking-tight md:text-section">
+              What we pack
+            </h2>
             <Link
               href="/essentials"
-              className="-my-3 whitespace-nowrap py-3 text-sm font-bold text-pink-700 hover:underline"
+              className={`-my-3 whitespace-nowrap py-3 font-bold ${pastelLink}`}
             >
-              All {gearCount} items <span aria-hidden="true">→</span>
+              All {gearCount} items
             </Link>
           </div>
-          <p className="text-base text-foreground/75">
+          <p className="text-base">
             Tried-and-tested gear for game days, cruises and day trips.
           </p>
           <ul className="grid grid-cols-4 gap-3">
@@ -146,7 +137,7 @@ export default function HomeAboutGear({
                   href="/essentials"
                   className="flex min-w-0 flex-col gap-1.5 hover:text-primary"
                 >
-                  <span className="flex aspect-square items-center lg:aspect-[3/4] justify-center overflow-hidden rounded-2xl border-2 border-border bg-white">
+                  <span className="flex aspect-square items-center lg:aspect-[3/4] justify-center overflow-hidden rounded-2xl bg-white">
                     {item.image && (
                       <SanityImage
                         image={item.image}
