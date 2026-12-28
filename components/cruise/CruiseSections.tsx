@@ -258,6 +258,7 @@ export function CabinSection({ review, photos }: Props) {
       <VideoPlayer
         url={review.youtube}
         videoName={`${cabinName || 'Cabin'} tour`}
+        documentDate={review.youtubeUploadDate}
         videoDescription={review.seoExcerpt}
       />
     </div>

@@ -1728,6 +1728,8 @@ export interface CruiseReview {
   heroPhotos?: any[]
   gallery?: any[]
   youtube?: string
+  /** YYYY-MM-DD, when the video went up on YouTube */
+  youtubeUploadDate?: string
   videos?: { _key: string; url: string; title?: string; section?: string }[]
   verdictHeadline?: string
   seoExcerpt?: string

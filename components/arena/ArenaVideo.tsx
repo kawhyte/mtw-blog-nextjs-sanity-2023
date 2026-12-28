@@ -48,7 +48,7 @@ export default function ArenaVideo({
                 name: `Our visit to ${arenaName}`,
                 description,
                 thumbnailUrl: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
-                uploadDate: date || new Date().toISOString(),
+                uploadDate: date || undefined,
                 contentUrl: url,
                 embedUrl: `https://www.youtube.com/embed/${id}`,
                 publisher: {
