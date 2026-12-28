@@ -47,6 +47,7 @@ import {
   SectionVideos,
   SubScore,
   toneIcon,
+  TOPIC_COLUMNS,
 } from './parts'
 
 type Props = { review: CruiseReview; photos?: ReactNode }
@@ -93,7 +94,7 @@ export function ShipSection({ review, photos }: Props) {
     <CruiseSection id="ship" title="Ship & vibe">
       {photos}
       <div
-        className={`grid gap-8 ${facts.length && hasVibe ? 'lg:grid-cols-[3fr_2fr] lg:gap-12' : ''}`}
+        className={`grid gap-8 ${facts.length && hasVibe ? TOPIC_COLUMNS : ''}`}
       >
         {facts.length > 0 && (
           <Card tone="plain">
@@ -280,7 +281,7 @@ export function CabinSection({ review, photos }: Props) {
           {facts.length > 0 && (
             <div className="grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-4">
               {facts.map(([label, value, sub]) => (
-                <Fact key={label} label={label} value={value} sub={sub} />
+                <Fact key={label} label={label} value={value} sub={sub} ruled />
               ))}
             </div>
           )}
@@ -597,6 +598,7 @@ export function ActivitiesSection({ review, photos }: Props) {
               title={s.name}
               foldable={!!(s.note || s.arriveEarly)}
               aside={s.venue}
+              subtitle={s.venue}
               badge={
                 s.arriveEarly && (
                   <Pill className="bg-pastel-butter text-pastel-ink">
@@ -605,14 +607,7 @@ export function ActivitiesSection({ review, photos }: Props) {
                 )
               }
             >
-              {s.venue && (
-                <div className="-mt-2 hidden text-sm text-muted-foreground md:block">
-                  {s.venue}
-                </div>
-              )}
-              {s.note && (
-                <p className="mt-2 text-base leading-relaxed">{s.note}</p>
-              )}
+              {s.note && <p className="text-base leading-relaxed">{s.note}</p>}
             </FoldCard>
           ))}
           {attractions.map((a) => (
@@ -635,7 +630,7 @@ export function ActivitiesSection({ review, photos }: Props) {
       )}
       {(sportsFacts.length > 0 || showWifi) && (
         <div
-          className={`grid items-start gap-8 ${sportsFacts.length && showWifi ? 'lg:grid-cols-[3fr_2fr] lg:gap-12' : ''}`}
+          className={`grid items-start gap-8 ${sportsFacts.length && showWifi ? TOPIC_COLUMNS : ''}`}
         >
           {sportsFacts.length > 0 && (
             <Card tone="plain">
@@ -829,7 +824,7 @@ export function PortsSection({ review, photos }: Props) {
       <OurTake text={review.portsTake} />
       {photos}
       <div
-        className={`grid items-start gap-8 ${days.length && hasLogistics ? 'lg:grid-cols-[3fr_2fr] lg:gap-12' : ''}`}
+        className={`grid items-start gap-8 ${days.length && hasLogistics ? TOPIC_COLUMNS : ''}`}
       >
         {days.length > 0 && (
           <Card tone="plain">
@@ -1031,11 +1026,7 @@ export function VerdictSection({
   }
   const ship = review.shipName || 'This ship'
   return (
-    <CruiseSection
-      id="verdict"
-      title="Our verdict"
-      overall={overall}
-    >
+    <CruiseSection id="verdict" title="Our verdict" overall={overall}>
       {(has(review.positives) || has(review.negatives)) && (
         <div className="grid gap-4 md:grid-cols-2 md:gap-6">
           {has(review.positives) && (
