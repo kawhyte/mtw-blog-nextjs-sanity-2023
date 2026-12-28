@@ -17,10 +17,10 @@ const COUNTRIES_VISITED = 18
 // A sample of the countries above; SVGs live in public/flags/<code>.svg
 // (from the MIT-licensed country-flag-icons package). Each flag opens our
 // reviews there: a site search for the country name, which matches review
-// locations like "Tokyo, Japan". US reviews are stored by state ("Chicago,
-// IL"), so the US flag opens the arena rankings instead.
-const FLAGS: { code: string; name: string; href?: string }[] = [
-  { code: 'us', name: 'United States', href: '/arenas' },
+// locations like "Tokyo, Japan". US and Canadian ones are stored by state or
+// province ("Chicago, IL"); lib/countrySearch.ts finds those.
+const FLAGS: { code: string; name: string }[] = [
+  { code: 'us', name: 'United States' },
   { code: 'jm', name: 'Jamaica' },
   { code: 'jp', name: 'Japan' },
   { code: 'sg', name: 'Singapore' },
@@ -34,10 +34,6 @@ const FLAGS: { code: string; name: string; href?: string }[] = [
   { code: 'se', name: 'Sweden' },
   { code: 'fi', name: 'Finland' },
 ]
-
-/** "Meet the Whytes" and "What we pack", side by side on laptops */
-const flagHref = (flag: (typeof FLAGS)[number]) =>
-  flag.href ?? `/search?q=${encodeURIComponent(flag.name)}`
 
 export interface AboutStats {
   arenasVisited: number
@@ -84,6 +80,7 @@ function StatLine({ stats }: { stats: AboutStats }) {
   )
 }
 
+/** "Meet the Whytes" and "What we pack", side by side on laptops */
 export default function HomeAboutGear({
   gear,
   gearCount,
@@ -148,13 +145,9 @@ export default function HomeAboutGear({
             {FLAGS.map((flag) => (
               <li key={flag.code}>
                 <Link
-                  href={flagHref(flag)}
+                  href={`/search?q=${encodeURIComponent(flag.name)}`}
                   title={flag.name}
-                  aria-label={
-                    flag.href
-                      ? `${flag.name}: see the arena rankings`
-                      : `${flag.name}: see our reviews`
-                  }
+                  aria-label={`${flag.name}: see our reviews`}
                   className="group flex h-11 w-11 items-center justify-center rounded-lg md:h-9 md:w-9"
                 >
                   <Image

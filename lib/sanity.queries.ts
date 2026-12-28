@@ -900,61 +900,61 @@ export const latestIndependentContentQuery = groq`
 // $terms is one prefix pattern per word (e.g. ["las*", "vegas*"]); `match`
 // requires every term, and matching against an array of fields lets the words
 // be spread across them ("conrad luxury" = title + category). score() ranks
-// title hits highest; each type is capped at SEARCH_RESULT_LIMIT.
-const SEARCH_RESULT_LIMIT = 50
-
-export const globalSearchQuery = groq`
+// title hits highest; each type is capped at `limit`.
+// $ids adds documents that match in a way text can't, e.g. every review in the
+// US for "United States" (lib/countrySearch.ts); pass [] for a plain search.
+const buildGlobalSearchQuery = (limit: number) => groq`
 {
   "hotels": *[_type == "hotelReview" && (!defined(publishedAt) || publishedAt <= now()) &&
-    [title, location, pt::text(excerpt2), category, array::join(tags, " ")] match $terms
+    ([title, location, pt::text(excerpt2), category, array::join(tags, " ")] match $terms || _id in $ids)
   ] | score(
     boost(title match $terms, 3),
     boost(location match $terms, 2),
     pt::text(excerpt2) match $terms,
     tags[] match $terms
-  ) | order(_score desc, date desc)[0...${SEARCH_RESULT_LIMIT}] {
+  ) | order(_score desc, date desc)[0...${limit}] {
     ${hotelCardFields},
     _score,
     "_contentType": "hotel"
   },
   "food": *[_type == "foodReview" && (!defined(publishedAt) || publishedAt <= now()) &&
-    [title, location, pt::text(excerpt2), diningType, array::join(tags, " ")] match $terms
+    ([title, location, pt::text(excerpt2), diningType, array::join(tags, " ")] match $terms || _id in $ids)
   ] | score(
     boost(title match $terms, 3),
     boost(location match $terms, 2),
     pt::text(excerpt2) match $terms,
     tags[] match $terms
-  ) | order(_score desc, date desc)[0...${SEARCH_RESULT_LIMIT}] {
+  ) | order(_score desc, date desc)[0...${limit}] {
     ${foodCardFields},
     _score,
     "_contentType": "food"
   },
   "guides": *[_type == "guide" && (!defined(publishedAt) || publishedAt <= now()) &&
-    [title, location, summary, category, array::join(tags, " ")] match $terms
+    ([title, location, summary, category, array::join(tags, " ")] match $terms || _id in $ids)
   ] | score(
     boost(title match $terms, 3),
     boost(location match $terms, 2),
     summary match $terms,
     tags[] match $terms
-  ) | order(_score desc, date desc)[0...${SEARCH_RESULT_LIMIT}] {
+  ) | order(_score desc, date desc)[0...${limit}] {
     ${guideCardFields},
     _score,
     "_contentType": "guide"
   },
   "arenas": *[_type == "arenas" && visited == true &&
-    [name, location, array::join(gallery[].name, " ")] match $terms
+    ([name, location, array::join(gallery[].name, " ")] match $terms || _id in $ids)
   ] | score(
     boost(name match $terms, 3),
     boost(location match $terms, 2),
     gallery[].name match $terms
-  ) | order(_score desc, date desc)[0...${SEARCH_RESULT_LIMIT}] {
+  ) | order(_score desc, date desc)[0...${limit}] {
     ${arenaFields},
     _score,
     "title": name,
     "_contentType": "arena"
   },
   "cruises": *[_type == "cruiseReview" && (!defined(publishedAt) || publishedAt <= now()) &&
-    [title, shipName, cruiseLine, itineraryName, region, departurePort] match $terms
+    ([title, shipName, cruiseLine, itineraryName, region, departurePort] match $terms || _id in $ids)
   ] | score(
     boost(shipName match $terms, 3),
     boost(title match $terms, 2),
@@ -962,7 +962,7 @@ export const globalSearchQuery = groq`
     itineraryName match $terms,
     region match $terms,
     departurePort match $terms
-  ) | order(_score desc, sailingDate desc)[0...${SEARCH_RESULT_LIMIT}] {
+  ) | order(_score desc, sailingDate desc)[0...${limit}] {
     _id,
     title,
     "slug": slug.current,
@@ -976,6 +976,23 @@ export const globalSearchQuery = groq`
     "_contentType": "cruise"
   }
 }`
+
+export const globalSearchQuery = buildGlobalSearchQuery(50)
+// A whole country can hold far more than 50 of one type
+export const countrySearchQuery = buildGlobalSearchQuery(500)
+
+// Where each published review is, for lib/countrySearch.ts (a cruise counts
+// where it departs from)
+export const searchPlacesQuery = groq`
+  *[(
+    (_type in ["hotelReview", "foodReview", "guide", "cruiseReview"] && (!defined(publishedAt) || publishedAt <= now())) ||
+    (_type == "arenas" && visited == true)
+  ) && defined(coalesce(location, departurePort))] {
+    _id,
+    location,
+    departurePort
+  }
+`
 
 // Splits free text into lowercase search words (max 8), dropping punctuation.
 export const toSearchWords = (query: string): string[] =>

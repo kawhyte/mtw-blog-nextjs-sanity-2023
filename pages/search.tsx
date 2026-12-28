@@ -8,9 +8,15 @@ import SearchSuggestions, {
   type SectionCounts,
 } from 'components/search/SearchSuggestions'
 import { pastelLink } from 'components/ui/pastel-styles'
+import {
+  countryForQuery,
+  idsInCountry,
+  type SearchPlace,
+} from 'lib/countrySearch'
 import * as demo from 'lib/demo.data'
 import { getSearchSectionCounts, getSettings } from 'lib/sanity.client'
 import {
+  COUNTRY_SEARCH_GROUPS,
   type RawSearchResult,
   SEARCH_GROUPS,
   type SearchKind,
@@ -27,7 +33,9 @@ import { Skeleton } from '@/components/ui/skeleton'
 
 import { useDebounce } from '../hooks/useDebounce'
 import {
+  countrySearchQuery,
   globalSearchQuery,
+  searchPlacesQuery,
   Settings,
   toSearchTerms,
   toSearchWords,
@@ -90,20 +98,24 @@ const CountLine = ({
 
 /** All / Arenas / Hotels / Food / Cruises / Guides, with counts; types with no results are left out */
 function TypeChips({
+  groups,
   activeType,
   counts,
   onChange,
 }: {
+  groups: typeof SEARCH_GROUPS
   activeType: ResultType
   counts: Record<ResultType, number>
   onChange: (type: ResultType) => void
 }) {
   const chips = [
     { type: 'all' as ResultType, label: 'All' },
-    ...SEARCH_GROUPS.filter((group) => counts[group.kind] > 0).map((group) => ({
-      type: group.kind as ResultType,
-      label: group.label,
-    })),
+    ...groups
+      .filter((group) => counts[group.kind] > 0)
+      .map((group) => ({
+        type: group.kind as ResultType,
+        label: group.label,
+      })),
   ]
   return (
     <div
@@ -209,10 +221,15 @@ const SearchResults = ({ settings, counts }: SearchPageProps) => {
 
   const { title = demo.title, description = demo.description } = settings || {}
 
-  // Words to highlight in card titles
+  // "United States" or "Canada" finds everything there, not just the text
+  const country = searchQuery ? countryForQuery(searchQuery) : null
+  const groups = country ? COUNTRY_SEARCH_GROUPS : SEARCH_GROUPS
+
+  // Words to highlight in card titles (none for a country, or "United States"
+  // would light up United Center)
   const highlightWords = useMemo(
-    () => (searchQuery ? toSearchWords(searchQuery) : []),
-    [searchQuery],
+    () => (searchQuery && !country ? toSearchWords(searchQuery) : []),
+    [searchQuery, country],
   )
 
   // Debounce the query so rapid URL changes (browser back/forward) don't fire
@@ -237,8 +254,16 @@ const SearchResults = ({ settings, counts }: SearchPageProps) => {
         setLoading(false)
         return
       }
-      sanityClient
-        .fetch(globalSearchQuery, { terms })
+      const searchCountry = countryForQuery(currentSearchQuery)
+      const search = searchCountry
+        ? sanityClient.fetch<SearchPlace[]>(searchPlacesQuery).then((places) =>
+            sanityClient.fetch(countrySearchQuery, {
+              terms,
+              ids: idsInCountry(places, searchCountry),
+            }),
+          )
+        : sanityClient.fetch(globalSearchQuery, { terms, ids: [] })
+      search
         .then((data) => {
           // Flatten the results from all content types into a single array
           const flattenedResults: RawSearchResult[] = [
@@ -418,6 +443,7 @@ const SearchResults = ({ settings, counts }: SearchPageProps) => {
             query={query}
           />
           <TypeChips
+            groups={groups}
             activeType={activeType}
             counts={countsByType}
             onChange={(type) => updateUrl(type, 1)}
@@ -427,52 +453,56 @@ const SearchResults = ({ settings, counts }: SearchPageProps) => {
         <div className="container mx-auto max-w-7xl px-4 md:px-6">
           {activeType === 'all' ? (
             // Grouped by type: the top few of each, with "See all"
-            SEARCH_GROUPS.filter((g) => countsByType[g.kind] > 0).map((g) => {
-              const groupItems = items.filter((i) => i.kind === g.kind)
-              return (
-                <section
-                  key={g.kind}
-                  aria-labelledby={`results-${g.kind}`}
-                  className="border-t border-border py-4 first:border-t-0 md:py-7"
-                >
-                  <div className="mb-1 flex items-baseline justify-between gap-3 md:mb-4">
-                    <h2
-                      id={`results-${g.kind}`}
-                      className="text-title font-extrabold tracking-tight"
-                    >
-                      {g.label}{' '}
-                      <span className="text-muted-foreground">
-                        {groupItems.length}
-                      </span>
-                    </h2>
-                    {groupItems.length > GROUP_PREVIEW - 1 && (
-                      <button
-                        type="button"
-                        onClick={() => updateUrl(g.kind, 1)}
-                        className={`-my-2 min-h-11 whitespace-nowrap font-bold ${pastelLink} ${
-                          groupItems.length <= GROUP_PREVIEW ? 'md:hidden' : ''
-                        }`}
+            groups
+              .filter((g) => countsByType[g.kind] > 0)
+              .map((g) => {
+                const groupItems = items.filter((i) => i.kind === g.kind)
+                return (
+                  <section
+                    key={g.kind}
+                    aria-labelledby={`results-${g.kind}`}
+                    className="border-t border-border py-4 first:border-t-0 md:py-7"
+                  >
+                    <div className="mb-1 flex items-baseline justify-between gap-3 md:mb-4">
+                      <h2
+                        id={`results-${g.kind}`}
+                        className="text-title font-extrabold tracking-tight"
                       >
-                        See all {groupItems.length} {g.noun}
-                      </button>
-                    )}
-                  </div>
-                  <div className={resultGrid}>
-                    {groupItems.slice(0, GROUP_PREVIEW).map((item, index) => (
-                      <SearchResultItem
-                        key={item.id}
-                        item={item}
-                        words={highlightWords}
-                        // Phones show 3 per type
-                        className={
-                          index === GROUP_PREVIEW - 1 ? 'max-md:hidden' : ''
-                        }
-                      />
-                    ))}
-                  </div>
-                </section>
-              )
-            })
+                        {g.label}{' '}
+                        <span className="text-muted-foreground">
+                          {groupItems.length}
+                        </span>
+                      </h2>
+                      {groupItems.length > GROUP_PREVIEW - 1 && (
+                        <button
+                          type="button"
+                          onClick={() => updateUrl(g.kind, 1)}
+                          className={`-my-2 min-h-11 whitespace-nowrap font-bold ${pastelLink} ${
+                            groupItems.length <= GROUP_PREVIEW
+                              ? 'md:hidden'
+                              : ''
+                          }`}
+                        >
+                          See all {groupItems.length} {g.noun}
+                        </button>
+                      )}
+                    </div>
+                    <div className={resultGrid}>
+                      {groupItems.slice(0, GROUP_PREVIEW).map((item, index) => (
+                        <SearchResultItem
+                          key={item.id}
+                          item={item}
+                          words={highlightWords}
+                          // Phones show 3 per type
+                          className={
+                            index === GROUP_PREVIEW - 1 ? 'max-md:hidden' : ''
+                          }
+                        />
+                      ))}
+                    </div>
+                  </section>
+                )
+              })
           ) : (
             <div className="py-4 md:py-8">
               <div className={resultGrid}>
