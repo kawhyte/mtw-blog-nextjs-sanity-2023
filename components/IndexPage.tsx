@@ -29,7 +29,6 @@ export interface IndexPageProps {
   preview?: boolean
   loading?: boolean
   settings: Settings
-  heroArenas?: HomeArena[]
   heroSeats?: SeatArena[]
   /** Left out when the arenas still to go couldn't be loaded */
   quest?: HomeQuest | null
@@ -69,7 +68,6 @@ export default function IndexPage({
   preview,
   loading,
   settings,
-  heroArenas = [],
   heroSeats = [],
   quest,
   latestArenas = [],
@@ -98,7 +96,7 @@ export default function IndexPage({
         <BlogHeader level={1} />
         {/* First section with the pastel look; the rest of the site follows */}
         <div className="theme-pastel bg-background text-foreground">
-          <HomeHero arenas={heroArenas} seats={heroSeats} quest={quest} />
+          <HomeHero seats={heroSeats} quest={quest} />
           <div className="container mx-auto max-w-7xl px-4 md:px-6 py-7 md:py-10">
             <HomeQuickLinks counts={counts} />
           </div>

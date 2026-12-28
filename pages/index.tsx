@@ -2,7 +2,6 @@ import IndexPage, { type IndexPageProps } from 'components/IndexPage'
 import PreviewIndexPage from 'components/PreviewIndexPage'
 import {
   freshFromTheRoad,
-  pickHeroArenas,
   questProgress,
   rankArenas,
   toHomeArena,
@@ -95,7 +94,6 @@ export const getStaticProps: GetStaticProps<
   return {
     props: {
       settings,
-      heroArenas: pickHeroArenas(arenas),
       heroSeats: toSeats(rankedArenas),
       quest: questProgress(arenas.length, arenasToGo),
       latestArenas: arenas.slice(0, 8),
@@ -118,7 +116,7 @@ export const getStaticProps: GetStaticProps<
       preview,
       token: previewData.token ?? null,
     },
-    // Also re-picks the random hero arenas and picks up new YouTube uploads
+    // Also picks up new YouTube uploads
     // about once a minute
     revalidate: 60,
   }
