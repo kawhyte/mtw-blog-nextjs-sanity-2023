@@ -4,6 +4,8 @@ import {
   PortableTextMarkComponent,
 } from '@portabletext/react'
 import { getImageDimensions } from '@sanity/asset-utils'
+import { FaqAccordion } from 'components/ui/faq-section'
+import { groupFaqs } from 'lib/faq'
 import { blockText, headingId } from 'lib/headings'
 import { urlForImage } from 'lib/sanity.image'
 import { parseYoutubeUrl } from 'lib/youtubeEmbed'
@@ -103,6 +105,8 @@ function viewerPhotos(blocks: any[]): ViewerPhoto[] {
         return block.items.map(({ line, image }) =>
           photo(image, blockText(line)),
         )
+      if (block?._type === 'autoFaq')
+        return block.items.flatMap((item) => viewerPhotos(item.blocks))
       if (block?._type === 'imageGroup')
         return (block.images ?? []).filter((image) => image?.asset).map(photo)
       return []
@@ -141,6 +145,25 @@ function PostBody({
       autoPhotoRow: ({ value }) => <PhotoRow images={value.images} />,
       autoPhotoCards: ({ value }) => (
         <PhotoCards items={value.items} marks={portableTextComponents.marks} />
+      ),
+
+      // Built by groupFaqs(): an FAQ section written into the article
+      autoFaq: ({ value }) => (
+        <div className={styles.faq}>
+          <FaqAccordion
+            items={value.items.map(({ question, blocks }, i) => ({
+              key: `${i}`,
+              id: headingId(question),
+              question,
+              answer: (
+                <PortableText
+                  value={blocks}
+                  components={portableTextComponents}
+                />
+              ),
+            }))}
+          />
+        </div>
       ),
 
       imageGroup: ({ value }) => {
@@ -274,7 +297,17 @@ function PostBody({
     },
   }
 
-  const blocks = groupPhotos(content || [])
+  const blocks = groupPhotos(groupFaqs(content || [])).map((block) =>
+    block?._type === 'autoFaq'
+      ? {
+          ...block,
+          items: block.items.map((item) => ({
+            ...item,
+            blocks: groupPhotos(item.blocks),
+          })),
+        }
+      : block,
+  )
 
   // Shared components for nested PortableText (callout/mediaWithText)
   const inlineComponents = {

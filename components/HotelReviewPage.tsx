@@ -8,10 +8,12 @@ import PostPageHead from 'components/PostPageHead'
 import PostTitle from 'components/PostTitle'
 import ProConList from 'components/ProConList'
 import RoomTech from 'components/RoomTech'
+import { FAQSection } from 'components/ui/faq-section'
 import VideoPlayer from 'components/Youtube'
 import { format, parseISO } from 'date-fns'
 import { calculateRating } from 'lib/calculateRating'
 import * as demo from 'lib/demo.data'
+import { completeFaqs, faqsFromContent } from 'lib/faq'
 import { isHotelTier } from 'lib/hotelTierGuide'
 import { withInternetRating } from 'lib/mbpsToRating'
 import { computeTimelineEntries, getEffectiveRating } from 'lib/mergeRatings'
@@ -36,6 +38,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 
 import BreadcrumbStructuredData from './BreadcrumbStructuredData'
+import FAQStructuredData from './FAQStructuredData'
 import HelpfulTip from './HelpfulTip'
 import HeroPhotoGallery from './HeroPhotoGallery'
 import NearestArenaLink from './NearestArenaLink'
@@ -290,6 +293,13 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
         }
       />
 
+      <FAQStructuredData
+        faqs={[
+          ...completeFaqs(hotelReview.faqs),
+          ...faqsFromContent(hotelReview.content),
+        ]}
+      />
+
       <BreadcrumbStructuredData
         items={[
           { name: 'Home', url: '/' },
@@ -500,6 +510,8 @@ function HotelReviewPageContent(props: HotelReviewPageProps) {
                     <PostBody content={hotelReview.content} flush />
                   </div>
                 )}
+
+                <FAQSection items={hotelReview.faqs} />
 
                 {/* Full revisit write-ups; Visit History links down here */}
                 {timelineEntries.length > 0 && originalRatingResult && (

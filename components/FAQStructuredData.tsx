@@ -1,9 +1,11 @@
+import type { Faq } from 'lib/faq'
+
 interface FAQStructuredDataProps {
-  faqs: { question: string; answer: string }[]
+  faqs: Faq[]
 }
 
 export default function FAQStructuredData({ faqs }: FAQStructuredDataProps) {
-  if (!faqs || faqs.length === 0) return null
+  if (faqs.length === 0) return null
 
   return (
     <script

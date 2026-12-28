@@ -6,7 +6,7 @@ import { AltTextGeneratorInput } from '../plugins/AltTextGeneratorInput'
 import { CaptionGeneratorInput } from '../plugins/CaptionGeneratorInput'
 import { GuideSummaryGeneratorInput } from '../plugins/GuideSummaryGeneratorInput'
 import { PublishDateInput } from '../plugins/PublishDateInput'
-import { archivedField } from './sharedReviewFields'
+import { archivedField, faqsField } from './sharedReviewFields'
 
 /**
  * This is the schema definition for a travel guide.
@@ -320,6 +320,11 @@ export default defineType({
         },
       ],
       validation: (rule) => rule.required(),
+    }),
+
+    defineField({
+      ...faqsField('How many days do you need in Sapporo?'),
+      group: 'content',
     }),
 
     defineField({

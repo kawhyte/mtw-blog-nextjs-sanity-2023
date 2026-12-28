@@ -1,4 +1,5 @@
 import type { GalleryImage } from 'components/ImageGallery'
+import type { Faq } from 'lib/faq'
 import type { ListingRating } from 'lib/reviewListing'
 import { groq } from 'next-sanity'
 
@@ -328,6 +329,7 @@ export const independentGuideFields = groq`
     asset->{ _id, metadata { lqip, dimensions { width, height } } }
   },
   category,
+  faqs[] { _key, question, answer },
   content[] {
     ...,
     _type == "image" => {
@@ -487,6 +489,7 @@ export const independentHotelReviewFields = groq`
   positives,
   negatives,
   verdict,
+  faqs[] { _key, question, answer },
   content,
   tags,
   wouldReturn,
@@ -594,6 +597,7 @@ export const independentFoodReviewFields = groq`
   positives,
   negatives,
   verdict,
+  faqs[] { _key, question, answer },
   content,
   tags,
   priceTier,
@@ -670,6 +674,7 @@ export interface Guide {
   location?: string
   category?: string
   content?: any[]
+  faqs?: Faq[]
   gallery?: any[]
   tags?: string[]
 }
@@ -713,6 +718,7 @@ export interface HotelReview {
   negatives?: string[]
   verdict?: any[]
   content?: any[]
+  faqs?: Faq[]
   tags?: string[]
   wouldReturn?: 'yes' | 'if_prices_drop' | 'maybe' | 'no'
   priceTier?: 'under_100' | '100_200' | '200_350' | '350_500' | '500_plus'
@@ -788,6 +794,7 @@ export interface FoodReview {
   negatives?: string[]
   verdict?: any[]
   content?: any[]
+  faqs?: Faq[]
   tags?: string[]
   priceTier?: string | null
   revisitCount?: number

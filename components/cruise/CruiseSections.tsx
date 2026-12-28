@@ -1,9 +1,4 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from 'components/ui/accordion'
+import { FaqAccordion, faqItems } from 'components/ui/faq-section'
 import { pastelLink } from 'components/ui/pastel-styles'
 import VideoPlayer from 'components/Youtube'
 import {
@@ -26,6 +21,7 @@ import {
   WIFI_SHARING,
   WIFI_VERDICT,
 } from 'lib/cruiseFormat'
+import { FAQ_TITLE } from 'lib/faq'
 import type { CruiseReview } from 'lib/sanity.queries'
 import { parseYoutubeUrl } from 'lib/youtubeEmbed'
 import { Check, ChevronDown, Plane, Tv, Wifi, X } from 'lucide-react'
@@ -1113,29 +1109,11 @@ export function VerdictSection({
 }
 
 export function FaqSection({ review }: Props) {
-  const faqs = review.faqs ?? []
+  const faqs = faqItems(review.faqs)
   if (!faqs.length && !review.disclosure) return null
   return (
-    <CruiseSection id="faq" title="Questions people ask">
-      {faqs.length > 0 && (
-        <Accordion
-          type="single"
-          collapsible
-          defaultValue={faqs[0]._key}
-          className="w-full"
-        >
-          {faqs.map((f) => (
-            <AccordionItem key={f._key} value={f._key}>
-              <AccordionTrigger className="min-h-14 text-left text-base font-extrabold">
-                {f.question}
-              </AccordionTrigger>
-              <AccordionContent className="text-base leading-relaxed text-muted-foreground">
-                {f.answer}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      )}
+    <CruiseSection id="faq" title={FAQ_TITLE}>
+      <FaqAccordion items={faqs} />
       {review.disclosure && (
         <p className="text-sm leading-relaxed text-muted-foreground">
           {review.disclosure}

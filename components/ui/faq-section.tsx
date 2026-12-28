@@ -1,13 +1,14 @@
 'use client'
 
+import * as AccordionPrimitive from '@radix-ui/react-accordion'
 import * as React from 'react'
 
 import {
   Accordion,
-  AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion'
+import { completeFaqs, type Faq, FAQ_ID, FAQ_TITLE } from '@/lib/faq'
 
 interface FAQItem {
   question: string
@@ -15,40 +16,73 @@ interface FAQItem {
   id?: string
 }
 
-interface FAQSectionProps {
-  title?: string
-  items: FAQItem[]
-  className?: string
+export interface FaqAccordionItem {
+  key: string
+  question: string
+  answer: React.ReactNode
+  /** Anchor on the question */
+  id?: string
 }
 
+/**
+ * The site's one FAQ style: questions as dropdowns, one open at a time,
+ * starting with the first. Closed answers stay in the page's HTML (only
+ * hidden), so search engines can still read them.
+ */
+export function FaqAccordion({ items }: { items: FaqAccordionItem[] }) {
+  if (items.length === 0) return null
+  return (
+    <Accordion
+      type="single"
+      collapsible
+      defaultValue={items[0].key}
+      className="w-full"
+    >
+      {items.map(({ key, id, question, answer }) => (
+        <AccordionItem key={key} value={key} id={id} className="scroll-mt-28">
+          <AccordionTrigger className="min-h-14 gap-4 text-left text-base font-extrabold">
+            {question}
+          </AccordionTrigger>
+          <AccordionPrimitive.Content forceMount className="group/faq">
+            <div className="invisible grid grid-rows-[0fr] transition-[grid-template-rows,visibility] duration-200 ease-out group-data-[state=open]/faq:visible group-data-[state=open]/faq:grid-rows-[1fr] motion-reduce:transition-none">
+              <div className="min-h-0 overflow-hidden">
+                <div className="pb-4 text-base leading-relaxed text-muted-foreground">
+                  {answer}
+                </div>
+              </div>
+            </div>
+          </AccordionPrimitive.Content>
+        </AccordionItem>
+      ))}
+    </Accordion>
+  )
+}
+
+/** Studio FAQs as accordion items */
+export const faqItems = (faqs?: Partial<Faq>[] | null): FaqAccordionItem[] =>
+  completeFaqs(faqs).map(({ _key, question, answer }, i) => ({
+    key: _key ?? `faq-${i}`,
+    question,
+    answer,
+  }))
+
+/** Title plus dropdowns; nothing at all when the review or guide has no FAQs */
 export function FAQSection({
-  title = 'Frequently Asked Questions',
+  title = FAQ_TITLE,
   items,
   className,
-}: FAQSectionProps) {
-  if (!items || items.length === 0) {
-    return null
-  }
+}: {
+  title?: string
+  items?: Partial<Faq>[] | null
+  className?: string
+}) {
+  const faqs = faqItems(items)
+  if (faqs.length === 0) return null
 
   return (
-    <section className={className}>
+    <section id={FAQ_ID} className={`scroll-mt-28 ${className ?? ''}`}>
       <h2 className="mb-3 text-title font-bold tracking-tight">{title}</h2>
-      <Accordion type="single" collapsible className="w-full">
-        {items.map((item, index) => (
-          <AccordionItem
-            key={item.id || `faq-${index}`}
-            value={`item-${index}`}
-            className="border-border"
-          >
-            <AccordionTrigger className="text-left text-base font-bold hover:text-primary">
-              {item.question}
-            </AccordionTrigger>
-            <AccordionContent className="max-w-3xl text-base leading-relaxed">
-              {item.answer}
-            </AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
+      <FaqAccordion items={faqs} />
     </section>
   )
 }
