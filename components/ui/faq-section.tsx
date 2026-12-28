@@ -32,17 +32,18 @@ export function FAQSection({
 
   return (
     <section className={className}>
-      <h2 className="text-title font-bold mb-6 text-center">{title}</h2>
-      <Accordion type="single" collapsible className="w-full max-w-3xl mx-auto">
+      <h2 className="mb-3 text-title font-bold tracking-tight">{title}</h2>
+      <Accordion type="single" collapsible className="w-full">
         {items.map((item, index) => (
           <AccordionItem
             key={item.id || `faq-${index}`}
             value={`item-${index}`}
+            className="border-border"
           >
-            <AccordionTrigger className="text-left hover:text-brand-primary">
+            <AccordionTrigger className="text-left text-base font-bold hover:text-primary">
               {item.question}
             </AccordionTrigger>
-            <AccordionContent className="text-muted-foreground leading-relaxed">
+            <AccordionContent className="max-w-3xl text-base leading-relaxed">
               {item.answer}
             </AccordionContent>
           </AccordionItem>

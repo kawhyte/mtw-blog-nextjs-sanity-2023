@@ -80,7 +80,11 @@ interface ReviewRatingProps {
 
 // Bar colour for one category, on the displayed 0 to 5 scale
 const glanceBarClass = (score: number) =>
-  score >= 4 ? 'bg-success' : score >= 3 ? 'bg-warning' : 'bg-destructive'
+  score >= 4
+    ? 'bg-success pastel:bg-pastel-green'
+    : score >= 3
+      ? 'bg-warning pastel:bg-pastel-butter'
+      : 'bg-destructive pastel:bg-pastel-peach'
 
 const OPTIONAL_AMENITIES = ['Pool', 'Gym', 'Internet_Speed']
 
@@ -155,7 +159,7 @@ function RatingsGlance({
   )
 
   return (
-    <section className="rounded-3xl border-[3px] border-border-bold bg-card p-6 sm:p-7">
+    <section className="rounded-3xl border-[3px] border-border-bold bg-card p-6 pastel:rounded-2xl pastel:border-0 pastel:bg-background sm:p-7">
       {hasChanges ? (
         <div className="mb-6 flex flex-col gap-2">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -231,7 +235,7 @@ function RatingsGlance({
                   {getUnavailableText(name)}
                 </span>
               ) : (
-                <div className="mt-2.5 flex h-2 overflow-hidden rounded-full bg-muted">
+                <div className="mt-2.5 flex h-2 overflow-hidden rounded-full bg-muted pastel:bg-white">
                   <div
                     className={`h-full ${glanceBarClass(score)}`}
                     style={{ width: `${Math.min(100, (low / 5) * 100)}%` }}

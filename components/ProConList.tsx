@@ -72,35 +72,40 @@ export const InfoBox = ({
       text: 'text-success',
       shadow: 'shadow-success/10',
       iconBg: 'bg-success/10',
+      pastel: 'pastel:bg-pastel-green/25',
     },
     destructive: {
       border: 'border-destructive',
       text: 'text-destructive',
       shadow: 'shadow-destructive/10',
       iconBg: 'bg-destructive/10',
+      pastel: 'pastel:bg-pastel-peach/25',
     },
     primary: {
       border: 'border-success',
       text: 'text-secondary',
       shadow: 'shadow-secondary/10',
       iconBg: 'bg-secondary/10',
+      pastel: 'pastel:bg-background',
     },
   }
   const theme = themeClasses[color]
 
   return (
     <div
-      className={`flex h-full flex-col rounded-2xl border-2 bg-card p-5 shadow-lg md:p-6 ${theme.border} ${theme.shadow}`}
+      className={`flex h-full flex-col rounded-2xl border-2 bg-card p-5 shadow-lg md:p-6 pastel:border-0 pastel:shadow-none ${theme.border} ${theme.shadow} ${theme.pastel}`}
     >
       {/* Box Header */}
-      <div className="flex items-center border-b border-border pb-3 mb-3">
+      <div className="flex items-center border-b border-border pb-3 mb-3 pastel:mb-1 pastel:border-0 pastel:pb-0">
         <div
-          className={`mr-3 flex h-8 w-8 items-center justify-center rounded-full ${theme.iconBg}`}
+          className={`mr-3 flex h-8 w-8 items-center justify-center rounded-full pastel:hidden ${theme.iconBg}`}
         >
-          {React.cloneElement(icon, { className: `h-5 w-5 ${theme.text}` })}
+          {React.cloneElement(icon, {
+            className: `h-5 w-5 ${theme.text}`,
+          })}
         </div>
         <h2
-          className={`text-lg font-bold uppercase tracking-wider ${theme.text}`}
+          className={`text-lg font-bold uppercase tracking-wider pastel:normal-case pastel:tracking-tight pastel:text-foreground ${theme.text}`}
         >
           {title}
         </h2>
@@ -170,14 +175,14 @@ export default function ProConList({
     return (
       <section className="@container my-12">
         <SectionTitle
-          header={'The Bottom Line'}
+          header={'The bottom line'}
           flush
           badge={visitLabel && <VisitDateChip label={visitLabel} />}
         />
         <div className="flex flex-col gap-6">
           {showVerdict && (
             <InfoBox
-              title="The Verdict"
+              title="The verdict"
               icon={<Scale />}
               color="primary"
               content={verdict2}
@@ -187,7 +192,7 @@ export default function ProConList({
             <div className="grid grid-cols-1 gap-6 @xl:grid-cols-2">
               {showPositives && (
                 <InfoBox
-                  title="What We Loved"
+                  title="What we loved"
                   icon={<ThumbsUp />}
                   color="success"
                   items={positives}
@@ -195,7 +200,7 @@ export default function ProConList({
               )}
               {showNegatives && (
                 <InfoBox
-                  title="What We Didn't Like"
+                  title="What we didn't like"
                   icon={<ThumbsDown />}
                   color="destructive"
                   items={negatives}
@@ -211,14 +216,14 @@ export default function ProConList({
   return (
     <section className="my-12">
       <SectionTitle
-        header={'The Bottom Line'}
+        header={'The bottom line'}
         badge={visitLabel && <VisitDateChip label={visitLabel} />}
       />
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {showPositives && (
             <InfoBox
-              title="What We Loved"
+              title="What we loved"
               icon={<ThumbsUp />}
               color="success"
               items={positives}
@@ -227,7 +232,7 @@ export default function ProConList({
 
           {showNegatives && (
             <InfoBox
-              title="What We Didn't Like"
+              title="What we didn't like"
               icon={<ThumbsDown />}
               color="destructive"
               items={negatives}
@@ -236,7 +241,7 @@ export default function ProConList({
 
           {showVerdict && (
             <InfoBox
-              title="The Verdict"
+              title="The verdict"
               icon={<Scale />}
               color="primary"
               content={verdict2}

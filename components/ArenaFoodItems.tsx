@@ -11,6 +11,7 @@ const ArenaFoodItems = ({ food }: ArenaFoodItemsProps) => {
 
   return (
     <SwipeRow
+      pastel
       title="What we ate"
       subtitle="Food and drinks we tried at the arena."
     >

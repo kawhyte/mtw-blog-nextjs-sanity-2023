@@ -27,14 +27,13 @@ import { arenaSharePhoto } from 'utils/arena/arenaUtils'
 import { locationToSlug } from 'utils/locationSlug'
 
 const ImageGallery = dynamic(() => import('./ImageGallery'), {
-  loading: () => (
-    <div className="animate-pulse bg-muted h-96 rounded-lg"></div>
-  ),
+  loading: () => <div className="animate-pulse bg-muted h-96 rounded-lg"></div>,
 })
 
 import Footer from 'components/Footer'
 
 import { FAQSection } from '@/components/ui/faq-section'
+import { pastelLink } from '@/components/ui/pastel-styles'
 
 import ArenaFoodItems from './ArenaFoodItems'
 import ArenaFoodReviews from './ArenaFoodReviews'
@@ -232,7 +231,7 @@ export default function ArenaPage({
     rank != null &&
       totalVisited != null &&
       totalVisited > 0 && {
-        label: `🏆 Ranked #${rank} of ${totalVisited}${isTied ? ' (tied)' : ''}`,
+        label: `Ranked #${rank} of ${totalVisited}${isTied ? ' (tied)' : ''}`,
         tone: 'amber' as const,
       },
     arena.buildDate && { label: `Built ${arena.buildDate.slice(0, 4)}` },
@@ -292,178 +291,190 @@ export default function ArenaPage({
       <Layout preview={preview} loading={loading}>
         <BlogHeader title={title} level={2} />
 
-        <article className="container mx-auto max-w-7xl px-4 pb-28 pt-6 md:px-6 md:pt-10 xl:pb-12">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-sm text-muted-foreground mb-6 flex-wrap"
-          >
-            <Link href="/" className="hover:text-foreground transition-colors">
-              Home
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 shrink-0" />
-            <Link
-              href="/arenas"
-              className="hover:text-foreground transition-colors"
+        <div className="theme-pastel bg-white text-foreground">
+          <article className="container mx-auto max-w-7xl px-4 pb-28 pt-6 md:px-6 md:pt-10 xl:pb-20">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-1.5 text-sm text-muted-foreground mb-6 flex-wrap"
             >
-              Arenas
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 shrink-0" />
-            <span className="text-foreground line-clamp-1">{arena.name}</span>
-          </nav>
+              <Link
+                href="/"
+                className="hover:text-foreground transition-colors"
+              >
+                Home
+              </Link>
+              <ChevronRight className="h-3.5 w-3.5 shrink-0" />
+              <Link
+                href="/arenas"
+                className="hover:text-foreground transition-colors"
+              >
+                Arenas
+              </Link>
+              <ChevronRight className="h-3.5 w-3.5 shrink-0" />
+              <span className="text-foreground line-clamp-1">{arena.name}</span>
+            </nav>
 
-          {/* Same layout as the hotel review page: photos and the review on
+            {/* Same layout as the hotel review page: photos and the review on
               the right, the summary panel sticky on the left on large
               screens. Phones: photos → panel → review. */}
-          <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[340px_minmax(0,1fr)] xl:gap-10">
-            {galleryImages.length > 0 && (
-              <div className="min-w-0 xl:col-start-2 xl:row-start-1">
-                <HeroPhotoGallery
-                  images={heroImages}
-                  onShowAllPhotos={openModal}
-                  bare
-                />
-              </div>
-            )}
+            <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[340px_minmax(0,1fr)] xl:gap-10">
+              {galleryImages.length > 0 && (
+                <div className="min-w-0 xl:col-start-2 xl:row-start-1">
+                  <HeroPhotoGallery
+                    images={heroImages}
+                    onShowAllPhotos={openModal}
+                    bare
+                  />
+                </div>
+              )}
 
-            <aside className="self-start xl:sticky xl:top-24 xl:col-start-1 xl:row-span-2 xl:row-start-1">
-              <ReviewSummaryPanel
-                title={arena.name ?? 'Arena'}
-                placeName={arena.name ?? 'Arena'}
-                location={arena.location}
-                score={
-                  overall
-                    ? {
-                        displayRating: overall.average,
-                        textRating: overall.textRating,
-                      }
-                    : undefined
-                }
-                chips={chips}
-                subtitle={
-                  arena.currentName ? (
-                    <span className="inline-flex rounded-xl bg-muted px-3 py-1.5 text-sm text-muted-foreground">
-                      Now called&nbsp;
-                      <b className="font-bold text-foreground">
-                        {arena.currentName}
-                      </b>
+              <aside className="self-start xl:sticky xl:top-24 xl:col-start-1 xl:row-span-2 xl:row-start-1">
+                <ReviewSummaryPanel
+                  title={arena.name ?? 'Arena'}
+                  placeName={arena.name ?? 'Arena'}
+                  location={arena.location}
+                  score={
+                    overall
+                      ? {
+                          displayRating: overall.average,
+                          textRating: overall.textRating,
+                        }
+                      : undefined
+                  }
+                  chips={chips}
+                  subtitle={
+                    arena.currentName ? (
+                      <span className="inline-flex rounded-lg bg-muted px-3 py-1.5 text-sm xl:bg-white text-muted-foreground">
+                        Now called&nbsp;
+                        <b className="font-bold text-foreground">
+                          {arena.currentName}
+                        </b>
+                      </span>
+                    ) : undefined
+                  }
+                  footnote={
+                    arena.venueNote ? (
+                      <span className="italic">{arena.venueNote}</span>
+                    ) : undefined
+                  }
+                  arenasInCity={[]}
+                >
+                  {gameDay ? (
+                    <GameDayBox gameDay={gameDay} />
+                  ) : (
+                    cityHref && (
+                      <Link
+                        href={cityHref}
+                        className={`flex min-h-11 items-center font-bold ${pastelLink}`}
+                      >
+                        {cityName} game-day guide
+                      </Link>
+                    )
+                  )}
+                </ReviewSummaryPanel>
+              </aside>
+
+              <div className="flex min-w-0 flex-col gap-12 xl:col-start-2 xl:row-start-2 md:gap-16 [&_.container]:px-0 [&>section]:my-0">
+                {arena.verdictHeadline && (
+                  <section className="flex flex-col gap-3">
+                    <span className="text-base text-muted-foreground">
+                      Our take
                     </span>
-                  ) : undefined
-                }
-                footnote={
-                  arena.venueNote ? (
-                    <span className="italic">{arena.venueNote}</span>
-                  ) : undefined
-                }
-                arenasInCity={[]}
-              >
-                {gameDay ? (
-                  <GameDayBox gameDay={gameDay} />
-                ) : (
-                  cityHref && (
-                    <Link
-                      href={cityHref}
-                      className="flex min-h-11 items-center rounded-2xl border-2 border-secondary/30 bg-secondary-soft-background px-4 text-sm font-bold text-primary hover:underline"
-                    >
-                      {cityName} game-day guide →
-                    </Link>
-                  )
+                    <p className="font-heading-family text-title font-extrabold leading-tight text-foreground md:text-section">
+                      {arena.verdictHeadline}
+                    </p>
+                  </section>
                 )}
-              </ReviewSummaryPanel>
-            </aside>
 
-            <div className="flex min-w-0 flex-col gap-10 xl:col-start-2 xl:row-start-2 md:gap-12 [&_.container]:px-0 [&>section]:my-0">
-              {arena.verdictHeadline && (
-                <section className="flex flex-col gap-3">
-                  <span className="text-xs font-bold tracking-[0.14em] text-primary">
-                    OUR TAKE
-                  </span>
-                  <p className="font-heading-family text-title font-extrabold leading-tight text-foreground md:text-section">
-                    {arena.verdictHeadline}
-                  </p>
-                </section>
-              )}
-
-              {overall && glanceRatings && (
-                <ReviewRating
-                  ratings={glanceRatings}
-                  ratingIcons={ratingIcons}
-                  labels={ARENA_RATING_LABELS}
-                  title="Ratings at a glance"
-                  variant="glance"
-                />
-              )}
-
-              <ArenaGames teams={teamsGallery} />
-
-              {timelineEntries.length > 0 &&
-                originalRatingResult &&
-                arena.date && (
-                  <RevisitTimeline
-                    originalDate={arena.date}
-                    originalDisplayRating={originalRatingResult.average}
-                    originalTextRating={originalRatingResult.textRating}
-                    originalColor={originalRatingResult.color}
-                    entries={timelineEntries}
+                {/* The review first: scores, verdict, seats and food */}
+                {overall && glanceRatings && (
+                  <ReviewRating
+                    ratings={glanceRatings}
+                    ratingIcons={ratingIcons}
+                    labels={ARENA_RATING_LABELS}
+                    title="Ratings at a glance"
+                    variant="glance"
                   />
                 )}
 
-              {(arena.hotelStays?.length ?? 0) > 0 && (
-                <ArenaHotelStay
-                  hotelStays={arena.hotelStays!}
-                  arenaDate={arena.date}
-                />
-              )}
+                {hasBottomLine && (
+                  <ProConList
+                    positives={arena.prosConsVerdict!.positives}
+                    negatives={arena.prosConsVerdict!.negatives}
+                    verdict2={arena.prosConsVerdict!.verdict}
+                    layout="verdictFirst"
+                  />
+                )}
 
-              {(arena.arenaFoodItems?.length ?? 0) > 0 && (
-                <ArenaFoodItems food={arena.arenaFoodItems!} />
-              )}
+                {(arena.viewFromSeat?.length ?? 0) > 0 && (
+                  <ArenaViewFromSeat
+                    viewFromSeat={arena.viewFromSeat!}
+                    viewScore={effectiveArenaReview?.view as number | undefined}
+                  />
+                )}
 
-              {hasBottomLine && (
-                <ProConList
-                  positives={arena.prosConsVerdict!.positives}
-                  negatives={arena.prosConsVerdict!.negatives}
-                  verdict2={arena.prosConsVerdict!.verdict}
-                  layout="verdictFirst"
-                />
-              )}
+                {(arena.arenaFoodItems?.length ?? 0) > 0 && (
+                  <ArenaFoodItems food={arena.arenaFoodItems!} />
+                )}
 
-              {(arena.viewFromSeat?.length ?? 0) > 0 && (
-                <ArenaViewFromSeat
-                  viewFromSeat={arena.viewFromSeat!}
-                  viewScore={effectiveArenaReview?.view as number | undefined}
-                />
-              )}
+                {/* Then our visits: games, history and video */}
+                <ArenaGames teams={teamsGallery} />
 
-              {(arena.faqs?.length ?? 0) > 0 && (
-                <FAQSection
-                  title={`${arena.name}: your questions`}
-                  items={arena.faqs!}
-                />
-              )}
+                {timelineEntries.length > 0 &&
+                  originalRatingResult &&
+                  arena.date && (
+                    <RevisitTimeline
+                      originalDate={arena.date}
+                      originalDisplayRating={originalRatingResult.average}
+                      originalTextRating={originalRatingResult.textRating}
+                      originalColor={originalRatingResult.color}
+                      entries={timelineEntries}
+                    />
+                  )}
 
-              {arena.videoUrl && (
-                <ArenaVideo
-                  url={arena.videoUrl}
-                  poster={arena.heroPhotos?.[0] ?? arena.arenaImage}
-                  arenaName={arena.name ?? 'the arena'}
-                  description={
-                    arena.excerpt ||
-                    `Our experience visiting ${arena.name}: tips, food, seating and atmosphere.`
-                  }
-                  date={arena.date}
-                />
-              )}
+                {arena.videoUrl && (
+                  <ArenaVideo
+                    url={arena.videoUrl}
+                    poster={arena.heroPhotos?.[0] ?? arena.arenaImage}
+                    arenaName={arena.name ?? 'the arena'}
+                    description={
+                      arena.excerpt ||
+                      `Our experience visiting ${arena.name}: tips, food, seating and atmosphere.`
+                    }
+                    date={arena.date}
+                  />
+                )}
 
-              {gameDay ? (
-                <GameDayRow gameDay={gameDay} />
-              ) : (
-                foodReviews.length > 0 && (
-                  <ArenaFoodReviews foodReviews={foodReviews} />
-                )
-              )}
+                {/* Then planning your own trip */}
+                {(arena.hotelStays?.length ?? 0) > 0 && (
+                  <ArenaHotelStay
+                    hotelStays={arena.hotelStays!}
+                    arenaDate={arena.date}
+                  />
+                )}
+
+                {gameDay ? (
+                  <GameDayRow gameDay={gameDay} />
+                ) : (
+                  foodReviews.length > 0 && (
+                    <ArenaFoodReviews foodReviews={foodReviews} />
+                  )
+                )}
+
+                {(arena.faqs?.length ?? 0) > 0 && (
+                  <FAQSection
+                    title={`${arena.name}: your questions`}
+                    items={arena.faqs!}
+                  />
+                )}
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+          <ReviewActionBar
+            placeName={arena.name ?? 'Arena'}
+            location={arena.location}
+          />
+        </div>
 
         {galleryImages.length > 0 && (
           <ImageGallery
@@ -474,10 +485,6 @@ export default function ArenaPage({
             showInlineGrid={false}
           />
         )}
-        <ReviewActionBar
-          placeName={arena.name ?? 'Arena'}
-          location={arena.location}
-        />
         <Footer />
       </Layout>
     </div>

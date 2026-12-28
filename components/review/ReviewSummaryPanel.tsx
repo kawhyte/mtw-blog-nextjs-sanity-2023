@@ -1,3 +1,4 @@
+import { pastelScoreClass } from 'components/ui/score-chip'
 import { scoreCircleClass, scoreTextClass } from 'components/ui/score-circle'
 import { ChevronRight } from 'lucide-react'
 import Link from 'next/link'
@@ -34,12 +35,16 @@ interface ReviewSummaryPanelProps {
 }
 
 const CHIP_TONES: Record<NonNullable<ReviewChip['tone']>, string> = {
-  dark: 'bg-foreground text-background',
-  indigo: 'border border-border bg-stone-100 text-foreground',
-  muted: 'border border-border bg-card text-foreground',
-  success: 'border border-green-200 bg-green-50 text-success',
-  amber: 'border border-amber-200 bg-amber-50 text-amber-900',
-  pink: 'border border-pink-200 bg-pink-50 text-pink-700',
+  dark: 'bg-foreground text-background pastel:text-white',
+  indigo:
+    'border border-border bg-stone-100 text-foreground pastel:bg-background pastel:xl:bg-white',
+  muted:
+    'border border-border bg-card text-foreground pastel:bg-background pastel:xl:bg-white',
+  success:
+    'border border-green-200 bg-green-50 text-success pastel:bg-pastel-green pastel:text-pastel-ink',
+  amber:
+    'border border-amber-200 bg-amber-50 text-amber-900 pastel:bg-pastel-butter pastel:text-pastel-ink',
+  pink: 'border border-pink-200 bg-pink-50 text-pink-700 pastel:bg-pastel-peach pastel:text-pastel-ink',
 }
 
 /**
@@ -62,7 +67,7 @@ export default function ReviewSummaryPanel({
 }: ReviewSummaryPanelProps) {
   const scoreDiff = revisit && Math.round(revisit.diff * 10) / 10
   return (
-    <div className="flex flex-col gap-6 xl:rounded-3xl xl:border-[3px] xl:border-border-bold xl:bg-card xl:p-6 xl:shadow-brutalist">
+    <div className="flex flex-col gap-6 xl:rounded-3xl xl:border-[3px] xl:border-border-bold xl:bg-card xl:p-6 xl:shadow-brutalist pastel:xl:rounded-2xl pastel:xl:border-0 pastel:xl:bg-background pastel:xl:shadow-none">
       {/* One title, placed by the grid: beside the score on phones, below
           it (full width) on large screens */}
       <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-1 xl:gap-y-4">
@@ -71,7 +76,7 @@ export default function ReviewSummaryPanel({
             <div
               // pt-[0.2em]: Epilogue's digits sit ~0.1em above the line box's
               // centre, so nudge them down to look optically centred
-              className={`font-heading-family flex h-16 w-16 items-center justify-center rounded-full pt-[0.2em] text-section font-extrabold tracking-tight xl:h-[5.5rem] xl:w-[5.5rem] xl:text-page ${scoreCircleClass(score.textRating)}`}
+              className={`font-heading-family flex h-16 w-16 items-center justify-center rounded-full pt-[0.2em] text-section font-extrabold tracking-tight xl:h-[5.5rem] xl:w-[5.5rem] xl:text-page pastel:rounded-2xl pastel:pt-0 pastel:font-bold ${scoreCircleClass(score.textRating)} ${pastelScoreClass(score.displayRating)}`}
               role="img"
               aria-label={`Rated ${score.displayRating} out of 5, ${score.textRating}${
                 scoreDiff
@@ -99,7 +104,7 @@ export default function ReviewSummaryPanel({
         <div className="col-start-2 text-sm text-muted-foreground xl:row-start-1 xl:text-base">
           {score && (
             <span
-              className={`font-heading-family font-extrabold ${scoreTextClass(score.textRating)} xl:block xl:text-title`}
+              className={`font-heading-family font-extrabold ${scoreTextClass(score.textRating)} pastel:text-foreground xl:block xl:text-title`}
             >
               {score.textRating}
             </span>
@@ -151,7 +156,7 @@ export default function ReviewSummaryPanel({
           {chips.map((chip) => (
             <li
               key={chip.label}
-              className={`rounded-full px-3 py-1 text-xs font-semibold ${CHIP_TONES[chip.tone ?? 'muted']}`}
+              className={`rounded-full px-3 py-1 text-xs font-semibold pastel:rounded-lg pastel:border-0 pastel:px-2.5 pastel:text-sm ${CHIP_TONES[chip.tone ?? 'muted']}`}
             >
               {chip.label}
             </li>

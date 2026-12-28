@@ -1,13 +1,10 @@
 import { PortableText } from '@portabletext/react'
 import { format, parseISO } from 'date-fns'
 import { revisitAnchor } from 'lib/revisitSummary'
-import {
-  ArrowDown,
-  CalendarCheck,
-  ChevronDown,
-  History,
-} from 'lucide-react'
+import { ArrowDown, CalendarCheck, ChevronDown, History } from 'lucide-react'
 import { useId, useState } from 'react'
+
+import { pastelScoreClass } from '@/components/ui/score-chip'
 
 import DeltaPill, { roundScore } from './review/DeltaPill'
 
@@ -91,7 +88,7 @@ function RatingPill({
   return (
     <div className="flex items-center gap-2">
       <span
-        className="rounded-full px-2.5 py-0.5 text-xs font-bold"
+        className={`rounded-full px-2.5 py-0.5 text-xs font-bold pastel:rounded-md pastel:text-sm ${pastelScoreClass(displayRating)}`}
         style={{
           backgroundColor: color,
           // Only the red "Horrible" colour is dark enough for white text
@@ -130,7 +127,7 @@ function RevisitEntry({
             <CalendarCheck className="h-4 w-4 text-muted-foreground" />
             {formatVisitDate(entry.visitDate)}
           </div>
-          <span className="rounded bg-stone-200/70 px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-stone-600">
+          <span className="rounded bg-stone-200/70 px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-stone-600 pastel:bg-background pastel:text-xs pastel:normal-case pastel:tracking-normal pastel:text-foreground">
             {latest ? 'Latest revisit' : 'Revisit'}
           </span>
         </div>
@@ -152,7 +149,7 @@ function RevisitEntry({
 
         {/* Changed scores, a few per row */}
         {visibleDeltas.length > 0 && (
-          <div className="grid grid-cols-1 gap-x-6 gap-y-3.5 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3.5 min-[360px]:grid-cols-2 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-3.5 rounded-xl border border-stone-200 bg-stone-50 pastel:border-0 pastel:bg-background px-4 py-3.5 min-[360px]:grid-cols-2 sm:grid-cols-3">
             {visibleDeltas.map((delta, j) => (
               <DeltaCell key={j} delta={delta} />
             ))}
@@ -204,13 +201,13 @@ export default function RevisitTimeline({
   return (
     <section
       id="visit-history"
-      aria-label="Visit History"
+      aria-label="Visit history"
       className="scroll-mt-24 space-y-6"
     >
       <div>
         <div className="flex items-center gap-2">
           <History className="h-5 w-5 text-muted-foreground" />
-          <h2 className="text-title font-bold tracking-tight">Visit History</h2>
+          <h2 className="text-title font-bold tracking-tight">Visit history</h2>
         </div>
         {earlier.length > 0 && (
           <p className="mt-1 text-sm text-muted-foreground">
@@ -253,7 +250,7 @@ export default function RevisitTimeline({
                 aria-expanded={showEarlier}
                 aria-controls={earlierId}
                 onClick={() => setShowEarlier((v) => !v)}
-                className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-2.5 rounded-full bg-stone-100 pl-4 pr-2 text-sm font-bold text-foreground transition-colors hover:bg-stone-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-2.5 rounded-full bg-stone-100 pastel:rounded-[10px] pastel:bg-background pastel:hover:bg-pastel-butter pl-4 pr-2 text-sm font-bold text-foreground transition-colors hover:bg-stone-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="truncate">
                   {showEarlier
@@ -279,7 +276,10 @@ export default function RevisitTimeline({
             </li>
           )}
 
-          <li aria-hidden="true" className="ml-[30px] h-px bg-stone-200" />
+          <li
+            aria-hidden="true"
+            className="ml-[30px] h-px bg-stone-200 pastel:bg-border"
+          />
 
           {/* Original visit, always at bottom */}
           <li className="relative flex gap-4">
@@ -291,7 +291,7 @@ export default function RevisitTimeline({
                   <CalendarCheck className="h-4 w-4 text-muted-foreground" />
                   {formatVisitDate(originalDate)}
                 </div>
-                <span className="rounded bg-pink-100 px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-pink-800">
+                <span className="rounded bg-pink-100 px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-pink-800 pastel:bg-pastel-butter pastel:text-xs pastel:normal-case pastel:tracking-normal pastel:text-pastel-ink">
                   Original visit
                 </span>
               </div>

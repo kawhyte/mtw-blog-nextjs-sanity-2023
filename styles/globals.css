@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+/* pastel:… applies only inside `.theme-pastel`. For components shared by
+   pages with the new look and pages that still have the old one. */
+@custom-variant pastel (&:is(.theme-pastel *));
+
 /* Critical Performance Optimizations */
 @media (max-width: 768px) {
   /* Reduce motion for mobile performance */
