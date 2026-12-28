@@ -36,7 +36,7 @@ export function useGlideLinks() {
           // Keyboard users carry on from the section, as with a normal jump
           if (section.tabIndex < 0 && !section.hasAttribute('tabindex')) {
             section.setAttribute('tabindex', '-1')
-            section.style.outline = 'none'
+            section.dataset.jumpTarget = ''
           }
           section.focus({ preventScroll: true })
         },

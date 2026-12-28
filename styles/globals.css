@@ -276,8 +276,14 @@
   }
 
   /* Focus Styles */
-  :focus-visible {
+  :focus-visible:not([data-jump-target]) {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* A section that a "#" link scrolled to (hooks/useGlideLinks.ts): it takes
+     the focus so Tab continues there, but it isn't a control */
+  [data-jump-target]:focus {
+    outline: none;
   }
 
   /* Selection */
