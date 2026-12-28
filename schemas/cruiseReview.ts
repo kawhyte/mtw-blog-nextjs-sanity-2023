@@ -346,6 +346,15 @@ export default defineType({
       group: 'overview',
       description: 'e.g. the cabin tour.',
     }),
+    defineField({
+      name: 'youtubeUploadDate',
+      title: 'Video Upload Date',
+      type: 'date',
+      group: 'overview',
+      description:
+        'The day the video went up on YouTube (shown under the video there). Only Google sees it; leave empty if unsure.',
+      hidden: ({ document }) => !document?.youtube,
+    }),
 
     defineField({
       name: 'videos',

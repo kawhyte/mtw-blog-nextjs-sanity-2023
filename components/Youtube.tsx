@@ -14,7 +14,7 @@ interface VideoPlayerProps {
   title?: string
   /** Name for search engines when no title is shown, e.g. "Hyatt Centric Mountain View video" */
   videoName?: string
-  /** ISO date string of the parent document, used as VideoObject uploadDate */
+  /** ISO date used as VideoObject uploadDate; left out of the page when missing */
   documentDate?: string
   /** Short description of the video content */
   videoDescription?: string
@@ -111,7 +111,8 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ url, title, videoName, docume
                 videoDescription ||
                 `${title ? title + '. ' : ''}Video from Meet the Whytes NBA & WNBA arena travel blog.`,
               thumbnailUrl: `https://img.youtube.com/vi/${youtubeId}/maxresdefault.jpg`,
-              uploadDate: documentDate || new Date().toISOString(),
+              // JSON.stringify drops it when undefined: no date beats a made-up one
+              uploadDate: documentDate || undefined,
               contentUrl: url,
               embedUrl: `https://www.youtube.com/embed/${youtubeId}`,
               publisher: {
