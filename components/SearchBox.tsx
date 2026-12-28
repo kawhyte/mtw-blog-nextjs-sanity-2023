@@ -10,13 +10,7 @@ import { searchSuggestionsQuery, toSearchTerms } from 'lib/sanity.queries'
 import { sanityClient } from 'lib/sanity.server'
 import { Search, X } from 'lucide-react'
 import { useRouter } from 'next/router'
-import {
-  type RefObject,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from 'react'
+import { type RefObject, useEffect, useId, useRef, useState } from 'react'
 
 import HighlightText from './HighlightText'
 
@@ -256,7 +250,7 @@ function SuggestionList({ search }: { search: SiteSearch }) {
           onClick={() => goToSuggestion(suggestion)}
           onMouseEnter={() => setActiveIndex(index)}
           className={`flex min-h-[54px] cursor-pointer items-center justify-between gap-3 px-4 py-1.5 lg:px-[18px] ${
-            index === activeIndex ? 'bg-primary-soft-background' : ''
+            index === activeIndex ? 'bg-background' : ''
           }`}
         >
           <span className="flex min-w-0 flex-col">
@@ -269,7 +263,7 @@ function SuggestionList({ search }: { search: SiteSearch }) {
               </span>
             )}
           </span>
-          <span className="shrink-0 rounded-full border border-border bg-stone-100 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-stone-700">
+          <span className="shrink-0 rounded-md bg-pastel-butter px-2 py-0.5 text-xs font-bold text-foreground">
             {SUGGESTION_LABELS[suggestion._type]}
           </span>
         </li>
@@ -281,13 +275,11 @@ function SuggestionList({ search }: { search: SiteSearch }) {
         onMouseDown={(event) => event.preventDefault()}
         onClick={goToResults}
         onMouseEnter={() => setActiveIndex(suggestions.length)}
-        className={`mt-1 flex min-h-12 cursor-pointer items-center justify-between gap-2 border-t border-border px-4 py-2 text-base font-extrabold text-pink-700 lg:px-[18px] ${
-          activeIndex === suggestions.length
-            ? 'bg-primary-soft-background'
-            : ''
+        className={`mt-1 flex min-h-12 cursor-pointer items-center justify-between gap-2 border-t border-border px-4 py-2 text-base font-bold text-primary lg:px-[18px] ${
+          activeIndex === suggestions.length ? 'bg-background' : ''
         }`}
       >
-        <span>See all results for &ldquo;{value.trim()}&rdquo; →</span>
+        <span>See all results for &ldquo;{value.trim()}&rdquo;</span>
         <span className="hidden text-xs font-medium text-muted-foreground lg:inline">
           ↑ ↓ · Enter
         </span>
@@ -340,8 +332,10 @@ export function NavSearch({
       className="relative w-52 shrink-0 xl:w-[300px]"
     >
       <div
-        className={`flex h-11 items-center gap-2.5 rounded-full border-[3px] bg-card pl-3.5 pr-2.5 transition-colors ${
-          open ? 'border-border-bold' : 'border-border hover:border-stone-300'
+        className={`flex h-11 items-center gap-2.5 rounded-[10px] border-2 pl-3.5 pr-2.5 transition-colors ${
+          open
+            ? 'border-border-bold bg-white'
+            : 'border-transparent bg-background hover:border-border'
         }`}
       >
         <Search
@@ -379,19 +373,19 @@ export function NavSearch({
               search.setValue('')
               inputRef.current?.focus()
             }}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         ) : (
-          <kbd className="rounded-md border border-border px-1.5 font-sans text-xs font-semibold text-muted-foreground">
+          <kbd className="rounded-md bg-white px-1.5 font-sans text-xs font-semibold text-muted-foreground">
             ⌘K
           </kbd>
         )}
       </div>
 
       {open && (
-        <div className="absolute right-0 top-[calc(100%+10px)] z-50 w-[460px] overflow-hidden rounded-[20px] border-[3px] border-border-bold bg-card shadow-[0_16px_40px_rgb(28_25_23/0.16)]">
+        <div className="absolute right-0 top-[calc(100%+10px)] z-50 w-[460px] overflow-hidden rounded-2xl border-2 border-border-bold bg-white shadow-[0_16px_40px_rgb(23_29_69/0.16)]">
           <SuggestionList search={search} />
         </div>
       )}
@@ -410,7 +404,7 @@ function SearchSheet({ onDone }: { onDone: () => void }) {
     >
       {/* The bar itself becomes the search field */}
       <div className="flex h-[68px] shrink-0 items-center gap-3 border-b border-border px-4">
-        <div className="flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full border-[3px] border-border-bold bg-card px-3.5">
+        <div className="flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-[10px] border-2 border-border-bold bg-white px-3.5">
           <Search
             className="h-[18px] w-[18px] shrink-0 text-primary"
             aria-hidden="true"
@@ -426,7 +420,7 @@ function SearchSheet({ onDone }: { onDone: () => void }) {
             {...search.comboboxProps}
           />
         </div>
-        <DialogPrimitive.Close className="-mr-1 min-h-11 shrink-0 px-1 text-base font-bold text-pink-700">
+        <DialogPrimitive.Close className="-mr-1 min-h-11 shrink-0 px-1 text-base font-bold text-primary">
           Cancel
         </DialogPrimitive.Close>
       </div>
@@ -460,7 +454,7 @@ export default function SearchDialog({
               target.focus()
             }
           }}
-          className="fixed inset-0 z-[60] bg-card outline-none"
+          className="theme-pastel fixed inset-0 z-[60] bg-white text-foreground outline-none"
         >
           <DialogPrimitive.Title className="sr-only">
             Search the site

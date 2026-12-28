@@ -38,7 +38,7 @@ export default function Footer() {
     // above the footer, and mt-auto pushes it to the bottom of short pages
     <>
       <div aria-hidden="true" className="h-20 shrink-0" />
-      <footer className="mt-auto border-t border-border bg-primary-soft-background text-foreground">
+      <footer className="theme-pastel mt-auto bg-background text-foreground">
         <div className="container mx-auto max-w-7xl px-4 pb-6 pt-7 md:px-6 md:pb-7 md:pt-10">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
             <div className="flex max-w-[420px] flex-col gap-3">
@@ -55,7 +55,7 @@ export default function Footer() {
                   width={40}
                   height={40}
                 />
-                <span className="font-heading-family text-lg font-extrabold tracking-tight">
+                <span className="font-heading-family text-xl font-bold tracking-tight">
                   meet the whytes
                 </span>
               </Link>
@@ -88,7 +88,7 @@ export default function Footer() {
                       target="_blank"
                       rel="noopener noreferrer nofollow"
                       aria-label={`Meet the Whytes on ${label}`}
-                      className="inline-flex h-10 items-center gap-2 rounded-full border-2 border-border bg-card px-3.5 text-sm font-bold transition-colors hover:border-stone-300"
+                      className="inline-flex h-10 items-center gap-2 rounded-[10px] bg-white px-3.5 text-sm font-bold transition-colors hover:bg-pastel-butter"
                     >
                       <Icon className="h-5 w-5" aria-hidden="true" />
                       {label}
@@ -106,7 +106,7 @@ export default function Footer() {
                 href="https://www.kennywhyte.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-foreground underline underline-offset-[3px] hover:text-primary"
+                className="font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-[3px] hover:text-primary"
               >
                 Kenny
               </a>
