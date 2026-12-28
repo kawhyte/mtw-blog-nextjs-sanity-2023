@@ -1,3 +1,4 @@
+import { HOVER_ZOOM } from 'components/PreviewImage'
 import SanityImage from 'components/SanityImage'
 import { GUIDE_CATEGORY_LABELS, type GuideListingItem } from 'lib/guideListing'
 import Link from 'next/link'
@@ -49,7 +50,7 @@ export default function GuideCard({ guide, inRow = false }: GuideCardProps) {
                 ? '(min-width: 1024px) 248px, (min-width: 640px) 240px, 68vw'
                 : '(min-width: 1280px) 300px, (min-width: 768px) 33vw, 50vw'
             }
-            className="h-full w-full object-cover group-hover:scale-[1.03]"
+            className={`h-full w-full object-cover ${HOVER_ZOOM}`}
           />
         )}
       </div>

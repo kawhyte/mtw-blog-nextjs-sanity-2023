@@ -188,7 +188,7 @@ const DynamicPostCard = ({
     <>
       {/* ── MOBILE CARD (< 640px) ──────────────────────────────────────── */}
       <div
-        className={`sm:hidden group relative flex w-full flex-row overflow-hidden rounded-2xl border-[3px] border-border-bold bg-border-bold text-foreground shadow-brutalist-sm transition-all duration-200 active:scale-95 active:shadow-none ${
+        className={`sm:hidden group relative flex w-full flex-row overflow-hidden rounded-2xl border-[3px] border-border-bold bg-border-bold text-foreground shadow-brutalist-sm transition-[scale] duration-200 active:scale-95 active:shadow-none ${
           visited === false ? 'opacity-40 grayscale' : ''
         }`}
       >
@@ -274,7 +274,7 @@ const DynamicPostCard = ({
 
       {/* ── DESKTOP / TABLET CARD (≥ 640px), unchanged ────────────────── */}
       <div
-        className={`hidden sm:block group relative w-full overflow-hidden rounded-3xl border-[3px] border-border-bold bg-border-bold text-foreground shadow-brutalist transition-all duration-300 ease-in-out hover:scale-105 hover:-translate-y-2 hover:shadow-brutalist ${
+        className={`hidden sm:block group relative w-full overflow-hidden rounded-3xl border-[3px] border-border-bold bg-border-bold text-foreground shadow-brutalist transition-[scale,translate] duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] ${
           visited === false ? 'opacity-40 grayscale' : 'grayscale-0'
         }`}
       >

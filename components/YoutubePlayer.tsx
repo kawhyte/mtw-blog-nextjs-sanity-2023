@@ -1,3 +1,4 @@
+import { HOVER_ZOOM } from 'components/PreviewImage'
 import { Play } from 'lucide-react'
 import Image from 'next/image'
 import { useState } from 'react'
@@ -76,7 +77,7 @@ export default function YoutubePlayer({
             }}
             onError={() => setLarge(false)}
             // p-0!: guide text adds padding to every image inside it
-            className="object-cover p-0! transition-transform duration-300 group-hover:scale-105"
+            className={`object-cover p-0! ${HOVER_ZOOM}`}
           />
           <PlayBadge />
         </button>

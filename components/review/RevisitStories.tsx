@@ -1,3 +1,4 @@
+import { HOVER_ZOOM } from 'components/PreviewImage'
 import { format, parseISO } from 'date-fns'
 import { revisitAnchor } from 'lib/revisitSummary'
 import { revisitPhotoKey } from 'lib/visitPhotoGroups'
@@ -77,7 +78,7 @@ function VisitPhotos({
         image={photo}
         width={900}
         sizes={sizes}
-        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+        className={`h-full w-full object-cover ${HOVER_ZOOM}`}
         alt=""
         loading="lazy"
       />
