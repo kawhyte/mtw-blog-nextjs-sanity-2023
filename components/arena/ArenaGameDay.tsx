@@ -19,7 +19,7 @@ export function GameDayBox({ gameDay }: { gameDay: ArenaGameDay }) {
     .join(' and ')
 
   return (
-    <div className="flex flex-col gap-1.5 rounded-2xl bg-pastel-cream px-4 py-3">
+    <div className="flex flex-col gap-1.5 rounded-2xl bg-pastel-mint px-4 py-3">
       <span className="text-lg font-bold leading-tight">
         Game day in {gameDay.city}
       </span>
