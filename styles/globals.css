@@ -399,6 +399,42 @@
     transform: scaleX(0);
   }
 }
+/* Quest bar segments (components/arena/QuestMeter.tsx): each visited arena
+   fills in turn, left to right, about a second for the whole quest. Then the
+   empty slot(s) at the end breathe twice and rest, so the eye lands on what's
+   still to go. Plays once per page load; no loop. */
+.quest-seg {
+  transform-origin: left center;
+  animation: quest-seg 380ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 18ms + 80ms);
+}
+@keyframes quest-seg {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+}
+.quest-gap {
+  animation: quest-gap 1.3s ease-in-out 2;
+  animation-delay: calc(var(--n, 0) * 18ms + 520ms);
+}
+/* Track and empty slots are tints of the bar's own colour (currentColor) */
+.quest-track {
+  background-color: color-mix(in srgb, currentColor 18%, transparent);
+}
+.quest-slot {
+  border-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+/* Pastel hero (#120): the slot to go is white, like the white track it replaces */
+.theme-pastel .quest-slot {
+  background-color: #fff;
+}
+@keyframes quest-gap {
+  50% {
+    border-color: currentColor;
+    background-color: color-mix(in srgb, currentColor 28%, transparent);
+  }
+}
 /* Quest complete: confetti falls once on load, then disappears */
 .quest-confetti {
   opacity: 0;
@@ -419,7 +455,9 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .quest-count,
-  .quest-bar {
+  .quest-bar,
+  .quest-seg,
+  .quest-gap {
     animation: none;
   }
   .quest-confetti {

@@ -8,6 +8,7 @@ import type { ArenaWithRating } from 'utils/arena/arenaConstants'
 import { getRankBadgeStyle } from 'utils/arena/rankBadgeStyles'
 
 import ArenaQuestMap, { MapLegend } from './ArenaQuestMap'
+import QuestMeter from './QuestMeter'
 
 interface ArenaQuestHeroProps {
   arenas: ArenaWithRating[]
@@ -165,7 +166,7 @@ function QuestProgress({
   )
 }
 
-/** The thin progress line from the wall-art look (animates in on load) */
+/** The quest bar (one segment per arena), thinner here than on the homepage */
 function ProgressLine({
   visitedCount,
   total,
@@ -176,19 +177,12 @@ function ProgressLine({
   className?: string
 }) {
   return (
-    <div
-      className={`h-1.5 overflow-hidden rounded-full bg-stone-200 ${className}`}
-      role="progressbar"
-      aria-label="Arenas visited"
-      aria-valuemin={0}
-      aria-valuemax={total}
-      aria-valuenow={visitedCount}
-    >
-      <div
-        className="quest-bar h-full w-full bg-primary"
-        style={{ transform: `scaleX(${total > 0 ? visitedCount / total : 0})` }}
-      />
-    </div>
+    <QuestMeter
+      visited={visitedCount}
+      total={total}
+      size="sm"
+      className={className}
+    />
   )
 }
 
