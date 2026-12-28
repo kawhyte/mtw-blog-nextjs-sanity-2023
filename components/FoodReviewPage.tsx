@@ -9,10 +9,12 @@ import { formatDate } from 'components/PostDate'
 import PostPageHead from 'components/PostPageHead'
 import PostTitle from 'components/PostTitle'
 import ProConList from 'components/ProConList'
+import { FAQSection } from 'components/ui/faq-section'
 import VideoPlayer from 'components/Youtube'
 import { usePhotoGallery } from 'hooks/usePhotoGallery'
 import { calculateRating } from 'lib/calculateRating'
 import * as demo from 'lib/demo.data'
+import { completeFaqs, faqsFromContent } from 'lib/faq'
 import {
   baseFoodRating,
   diningTypeLabel,
@@ -44,6 +46,7 @@ import { useState } from 'react'
 import { locationToSlug } from 'utils/locationSlug'
 
 import BreadcrumbStructuredData from './BreadcrumbStructuredData'
+import FAQStructuredData from './FAQStructuredData'
 import HelpfulTip from './HelpfulTip'
 import NearestArenaLink from './NearestArenaLink'
 import DishCard, { dishPrice, type FoodReviewDish } from './review/DishCard'
@@ -267,6 +270,13 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
         }
       />
 
+      <FAQStructuredData
+        faqs={[
+          ...completeFaqs(foodReview.faqs),
+          ...faqsFromContent(foodReview.content),
+        ]}
+      />
+
       <BreadcrumbStructuredData
         items={[
           { name: 'Home', url: '/' },
@@ -443,6 +453,8 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
                     <PostBody content={foodReview.content} flush />
                   </div>
                 )}
+
+                <FAQSection items={foodReview.faqs} />
 
                 {/* Full revisit write-ups; Visit History links down here */}
                 {timelineEntries.length > 0 && originalRatingResult && (

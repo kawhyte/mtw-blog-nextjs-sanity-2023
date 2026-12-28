@@ -461,12 +461,10 @@ export default function ArenaPage({
                   )
                 )}
 
-                {(arena.faqs?.length ?? 0) > 0 && (
-                  <FAQSection
-                    title={`${arena.name}: your questions`}
-                    items={arena.faqs!}
-                  />
-                )}
+                <FAQSection
+                  title={`${arena.name}: your questions`}
+                  items={arena.faqs}
+                />
               </div>
             </div>
           </article>

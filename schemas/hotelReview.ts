@@ -8,6 +8,7 @@ import { SeoExcerptGeneratorInput } from '../plugins/SeoExcerptGeneratorInput'
 import { VerdictHeadlineGeneratorInput } from '../plugins/VerdictHeadlineGeneratorInput'
 import {
   archivedField,
+  faqsField,
   galleryField,
   heroPhotosField,
   negativesField,
@@ -342,6 +343,11 @@ export default defineType({
         },
       ],
       // validation: (rule) => rule.required(),
+    }),
+
+    defineField({
+      ...faqsField('Is breakfast included at Cross Hotel Sapporo?'),
+      group: 'verdict',
     }),
 
     defineField({

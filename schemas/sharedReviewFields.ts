@@ -1,4 +1,4 @@
-import { defineField } from 'sanity'
+import { defineArrayMember, defineField } from 'sanity'
 
 import { AltTextGeneratorInput } from '../plugins/AltTextGeneratorInput'
 import { CaptionGeneratorInput } from '../plugins/CaptionGeneratorInput'
@@ -203,3 +203,35 @@ export const archivedField = defineField({
   type: 'boolean',
   initialValue: false,
 })
+
+/** Optional FAQ list. Shows as dropdowns; left empty, the page has no FAQ */
+export const faqsField = (example: string) =>
+  defineField({
+    name: 'faqs',
+    title: 'FAQ (optional)',
+    type: 'array',
+    description: `Shows as click-to-open questions. Leave empty for no FAQ on this page. Write questions the way people search, e.g. "${example}"`,
+    of: [
+      defineArrayMember({
+        type: 'object',
+        name: 'faq',
+        title: 'Question',
+        fields: [
+          defineField({
+            name: 'question',
+            title: 'Question',
+            type: 'string',
+            validation: (rule) => rule.required(),
+          }),
+          defineField({
+            name: 'answer',
+            title: 'Answer',
+            type: 'text',
+            rows: 3,
+            validation: (rule) => rule.required(),
+          }),
+        ],
+        preview: { select: { title: 'question', subtitle: 'answer' } },
+      }),
+    ],
+  })

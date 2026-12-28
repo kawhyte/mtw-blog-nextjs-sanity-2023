@@ -10,8 +10,10 @@ import { formatDate } from 'components/PostDate'
 import PostPageHead from 'components/PostPageHead'
 import SanityImage from 'components/SanityImage'
 import SectionTitle from 'components/SectionTitle'
+import { FAQSection } from 'components/ui/faq-section'
 import { pastelLink } from 'components/ui/pastel-styles'
 import { usePhotoGallery } from 'hooks/usePhotoGallery'
+import { completeFaqs, FAQ_ID, FAQ_TITLE, faqsFromContent } from 'lib/faq'
 import { GUIDE_CATEGORY_LABELS, type GuideListingItem } from 'lib/guideListing'
 import { sectionHeadings } from 'lib/headings'
 import { calculateReadingTime } from 'lib/readingTime'
@@ -22,6 +24,7 @@ import { useEffect, useMemo, useState } from 'react'
 
 import BlogHeader from './BlogHeader'
 import BreadcrumbStructuredData from './BreadcrumbStructuredData'
+import FAQStructuredData from './FAQStructuredData'
 import { useShare } from './review/ReviewActions'
 
 interface GuidePageProps {
@@ -102,7 +105,11 @@ export default function GuidePage({
     ? (GUIDE_CATEGORY_LABELS[guide.category] ?? guide.category)
     : null
   // "On this page" only helps when there's more than one section
-  const sections = sectionHeadings(guide.content)
+  const faqs = completeFaqs(guide.faqs)
+  const sections = [
+    ...sectionHeadings(guide.content),
+    ...(faqs.length > 0 ? [{ id: FAQ_ID, text: FAQ_TITLE }] : []),
+  ]
   const showSections = sections.length > 1
   const active = useActiveSection(showSections ? sections.map((s) => s.id) : [])
   const { share, copied } = useShare(guide.title || 'Travel Guide')
@@ -128,6 +135,10 @@ export default function GuidePage({
   return (
     <div>
       <PostPageHead settings={settings} post={guide} contentType="guide" />
+
+      <FAQStructuredData
+        faqs={[...faqs, ...faqsFromContent(guide.content)]}
+      />
 
       <BreadcrumbStructuredData
         items={[
@@ -274,6 +285,11 @@ export default function GuidePage({
                   )}
 
                   <PostBody content={guide.content} flush />
+
+                  <FAQSection
+                    items={faqs}
+                    className="mt-12 [&>h2]:text-2xl [&>h2]:font-extrabold md:[&>h2]:text-[28px]"
+                  />
 
                   {guide.tags && guide.tags.length > 0 && (
                     <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-border pt-5">
