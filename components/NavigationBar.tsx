@@ -185,7 +185,7 @@ export default function Navbar() {
         >
           <Image
             className="rounded-xl"
-            src="/icon/icon.jpg"
+            src="/icon/mtw-logo.svg"
             unoptimized
             alt=""
             width={40}
@@ -307,7 +307,7 @@ export default function Navbar() {
             <div className="mt-2 flex items-center gap-3 rounded-2xl bg-muted/60 p-4">
               <Image
                 className="rounded-[10px]"
-                src="/icon/icon.jpg"
+                src="/icon/mtw-logo.svg"
                 unoptimized
                 alt=""
                 width={36}

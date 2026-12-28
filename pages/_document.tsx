@@ -33,6 +33,7 @@ export default function Document() {
           sizes="180x180"
           href="/favicon/apple-touch-icon.png"
         />
+        <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
         <link rel="manifest" href="/favicon/site.webmanifest" />
       </Head>
       <body>

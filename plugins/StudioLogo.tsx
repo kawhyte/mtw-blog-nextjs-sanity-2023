@@ -3,7 +3,7 @@ export function StudioLogo() {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src="/icon/icon.jpg"
+      src="/icon/mtw-logo.svg"
       alt="Meet the Whytes"
       style={{ width: '100%', height: '100%', borderRadius: 6, objectFit: 'cover' }}
     />

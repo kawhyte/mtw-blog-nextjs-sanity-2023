@@ -49,7 +49,7 @@ export default function Footer() {
               >
                 <Image
                   className="rounded-xl"
-                  src="/icon/icon.jpg"
+                  src="/icon/mtw-logo.svg"
                   unoptimized
                   alt=""
                   width={40}
