@@ -78,12 +78,14 @@ function JumpNav() {
     // Empty sections aren't rendered, so drop their links
     const present = JUMP_LINKS.filter(([id]) => document.getElementById(id))
     setLinks(present)
+    // A thin line 40% down the screen: the section crossing it is the one being
+    // read. A taller band can hold two sections at once and mark the wrong one
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting)
-        if (visible.length) setActive(visible[0].target.id)
+        const current = entries.filter((e) => e.isIntersecting).pop()
+        if (current) setActive(current.target.id)
       },
-      { rootMargin: '-140px 0px -60% 0px' },
+      { rootMargin: '-39.9% 0px -60% 0px' },
     )
     present.forEach(([id]) => observer.observe(document.getElementById(id)!))
     return () => observer.disconnect()
