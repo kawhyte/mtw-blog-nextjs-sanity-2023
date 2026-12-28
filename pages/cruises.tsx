@@ -73,20 +73,23 @@ export default function Page(props: PageProps) {
       />
       <Layout preview={false} loading={false}>
         <BlogHeader level={1} />
-        <ListingBrowse
-          items={cruises}
-          basePath="/cruises"
-          itemPath="/cruise"
-          title="Cruise Reviews"
-          intro={(count) =>
-            `${count} ${count === 1 ? 'sailing' : 'sailings'}, honestly rated, from the cabin to the real cost.`
-          }
-          kindTabs={KIND_TABS}
-          allTitle="All cruise reviews"
-          noun="sailings"
-          hideEmptyKindTabs
-          rowsFrom={ROWS_FROM}
-        />
+        <div className="theme-pastel bg-white text-foreground">
+          <ListingBrowse
+            pastel
+            items={cruises}
+            basePath="/cruises"
+            itemPath="/cruise"
+            title="Cruise Reviews"
+            intro={(count) =>
+              `${count} ${count === 1 ? 'sailing' : 'sailings'}, honestly rated, from the cabin to the real cost.`
+            }
+            kindTabs={KIND_TABS}
+            allTitle="All cruise reviews"
+            noun="sailings"
+            hideEmptyKindTabs
+            rowsFrom={ROWS_FROM}
+          />
+        </div>
         <Footer />
       </Layout>
     </>

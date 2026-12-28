@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from 'components/ui/accordion'
+import { pastelLink } from 'components/ui/pastel-styles'
 import VideoPlayer from 'components/Youtube'
 import {
   BED,
@@ -42,7 +43,7 @@ import {
   has,
   OurTake,
   Pill,
-  ScoreCircle,
+  ScoreBadge,
   SectionVideos,
   toneIcon,
 } from './parts'
@@ -123,10 +124,7 @@ export function ShipSection({ review, photos }: Props) {
                   <Eyebrow>Who was on board</Eyebrow>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {crowd.map((c) => (
-                      <Pill
-                        key={c}
-                        className="bg-primary-soft-background text-foreground"
-                      >
+                      <Pill key={c} className="bg-background text-foreground">
                         {c}
                       </Pill>
                     ))}
@@ -324,7 +322,7 @@ export function CabinSection({ review, photos }: Props) {
               <div className="grid gap-4 sm:grid-cols-2">
                 {has(perks?.included) && (
                   <div>
-                    <Eyebrow className="text-success">Included</Eyebrow>
+                    <Eyebrow>Included</Eyebrow>
                     <div className="mt-1">
                       <Bullets items={perks!.included} />
                     </div>
@@ -332,7 +330,7 @@ export function CabinSection({ review, photos }: Props) {
                 )}
                 {has(perks?.notIncluded) && (
                   <div>
-                    <Eyebrow className="text-destructive">Not included</Eyebrow>
+                    <Eyebrow>Not included</Eyebrow>
                     <div className="mt-1">
                       <Bullets items={perks!.notIncluded} />
                     </div>
@@ -354,7 +352,7 @@ function ShortPlayer({ url, title }: { url: string; title: string }) {
   const id = url.match(/shorts\/([a-zA-Z0-9_-]{11})/)?.[1]
   if (!id) return null
   return (
-    <div className="mx-auto aspect-[9/16] w-full max-w-[270px] overflow-hidden rounded-2xl border-[3px] border-border-bold bg-border-bold">
+    <div className="mx-auto aspect-[9/16] w-full max-w-[270px] overflow-hidden rounded-2xl bg-muted">
       <iframe
         src={`https://www.youtube-nocookie.com/embed/${id}`}
         title={title}
@@ -401,14 +399,14 @@ export function CostSection({ review }: Props) {
                 <Eyebrow>
                   All in{review.guests ? `, for ${review.guests}` : ''}
                 </Eyebrow>
-                <div className="font-heading-family text-[2.25rem] font-black leading-tight md:text-[2.75rem]">
+                <div className="font-heading-family text-[2.25rem] font-bold leading-tight md:text-[2.75rem]">
                   {money(total)}
                 </div>
               </div>
               {perNight && (
                 <div>
                   <Eyebrow>Per person, per night</Eyebrow>
-                  <div className="font-heading-family text-section font-black leading-tight md:text-[2rem]">
+                  <div className="font-heading-family text-section font-bold leading-tight md:text-[2rem]">
                     ${perNight}
                   </div>
                 </div>
@@ -417,10 +415,8 @@ export function CostSection({ review }: Props) {
             <details className="group mt-3">
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-base font-extrabold">
                 Where it went ({items.length} items)
-                <span className="text-sm font-bold text-primary group-open:hidden">
-                  Show
-                </span>
-                <span className="hidden text-sm font-bold text-primary group-open:inline">
+                <span className={`${pastelLink} group-open:hidden`}>Show</span>
+                <span className={`hidden ${pastelLink} group-open:inline`}>
                   Hide
                 </span>
               </summary>
@@ -511,14 +507,11 @@ function PackageCard({ pkg }: { pkg: Pkg }) {
             0,
           )
           return (
-            <div
-              key={key}
-              className={`min-w-0 rounded-xl bg-card p-4 ${win ? 'border-[3px] border-success' : 'border-2 border-border'}`}
-            >
+            <div key={key} className="min-w-0 rounded-xl bg-white p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <b className="text-base">{option.label}</b>
                 {win && (
-                  <Pill className="border border-green-200 bg-green-50 text-success">
+                  <Pill className="bg-pastel-green text-pastel-ink">
                     Cheaper, our pick
                   </Pill>
                 )}
@@ -536,7 +529,7 @@ function PackageCard({ pkg }: { pkg: Pkg }) {
                   </li>
                 ))}
               </ul>
-              <div className="font-heading-family mt-2 flex justify-between border-t-2 border-border-bold pt-2 text-lg font-extrabold">
+              <div className="font-heading-family mt-2 flex justify-between border-t border-border pt-2 text-lg font-extrabold">
                 <span>Total</span>
                 <span>{money(sum)}</span>
               </div>
@@ -549,9 +542,7 @@ function PackageCard({ pkg }: { pkg: Pkg }) {
           <b className="text-foreground">Break-even:</b> {pkg.breakEven}
         </p>
       )}
-      {pkg.verdict && (
-        <p className="mt-3 text-base font-bold text-success">{pkg.verdict}</p>
-      )}
+      {pkg.verdict && <p className="mt-3 text-base font-bold">{pkg.verdict}</p>}
     </Card>
   )
 }
@@ -632,7 +623,7 @@ export function ActivitiesSection({ review, photos }: Props) {
               aside={s.venue}
               badge={
                 s.arriveEarly && (
-                  <Pill className="border border-amber-200 bg-amber-50 text-amber-900">
+                  <Pill className="bg-pastel-butter text-pastel-ink">
                     Arrive {s.arriveEarly} early
                   </Pill>
                 )
@@ -656,7 +647,7 @@ export function ActivitiesSection({ review, photos }: Props) {
               foldable={!!a.note}
               aside={attractionCost(a)}
               badge={
-                <Pill className="hidden bg-primary-soft-background text-foreground md:inline-flex">
+                <Pill className="hidden bg-background text-foreground md:inline-flex">
                   {attractionCost(a)}
                 </Pill>
               }
@@ -679,7 +670,7 @@ export function ActivitiesSection({ review, photos }: Props) {
                 </h3>
                 {typeof sportsScore === 'number' && (
                   <div className="flex items-center gap-2 text-sm font-bold">
-                    <ScoreCircle score={sportsScore} size="sm" />
+                    <ScoreBadge score={sportsScore} size="sm" />
                     Sports fan score
                   </div>
                 )}
@@ -707,7 +698,7 @@ export function ActivitiesSection({ review, photos }: Props) {
           badge={
             typeof flow === 'number' && (
               <div className="flex items-center gap-2 text-sm font-bold">
-                <ScoreCircle score={flow} size="sm" />
+                <ScoreBadge score={flow} size="sm" />
                 Ship flow score
               </div>
             )
@@ -720,7 +711,7 @@ export function ActivitiesSection({ review, photos }: Props) {
           )}
           {hot.length > 0 && (
             <div>
-              <div className="hidden grid-cols-[160px_220px_1fr] gap-4 pb-2 text-xs font-extrabold uppercase tracking-[0.08em] text-muted-foreground md:grid">
+              <div className="hidden grid-cols-[160px_220px_1fr] gap-4 pb-2 text-sm text-muted-foreground md:grid">
                 <span>Where</span>
                 <span>Busiest</span>
                 <span>What to do</span>
@@ -731,7 +722,7 @@ export function ActivitiesSection({ review, photos }: Props) {
                   className="grid gap-1 border-t border-border py-3 text-base md:grid-cols-[160px_220px_1fr] md:gap-4"
                 >
                   <b>{h.place}</b>
-                  <span className="text-sm font-bold text-destructive md:text-base">
+                  <span className="text-sm font-bold md:text-base">
                     {h.peakTimes}
                   </span>
                   <span className="text-sm text-muted-foreground md:text-base">
@@ -767,7 +758,7 @@ function WifiCard({ wifi }: { wifi: NonNullable<CruiseReview['wifi']> }) {
     <Card tone="plain">
       <div className="mb-3 flex items-center gap-3">
         <span
-          className={`flex h-10 w-10 items-center justify-center rounded-xl border ${verdict?.className ?? 'border-border bg-muted'}`}
+          className={`flex h-10 w-10 items-center justify-center rounded-xl ${verdict?.className ?? 'bg-muted'}`}
         >
           <Wifi className="h-5 w-5" aria-hidden="true" />
         </span>
@@ -796,7 +787,7 @@ function WifiCard({ wifi }: { wifi: NonNullable<CruiseReview['wifi']> }) {
       {wifi.testPostUrl && (
         <Link
           href={wifi.testPostUrl}
-          className="mt-3 inline-block font-bold text-primary hover:underline"
+          className={`mt-3 inline-block font-bold ${pastelLink}`}
         >
           See our full speed tests
         </Link>
@@ -824,7 +815,7 @@ function DayNotes({
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="-mb-2 flex min-h-11 items-center gap-1 text-sm font-bold text-primary md:hidden"
+        className="-mb-2 flex min-h-11 items-center gap-1 text-base font-bold md:hidden"
       >
         {open ? 'Hide' : label}
         {port && <span className="sr-only"> in {port}</span>}
@@ -839,9 +830,9 @@ function DayNotes({
 }
 
 const STOP_TONE: Record<string, string> = {
-  overnight: 'text-orange-900',
-  docked: 'text-success',
-  tendered: 'text-blue-800',
+  overnight: 'bg-pastel-butter text-pastel-ink',
+  docked: 'bg-background text-foreground',
+  tendered: 'bg-pastel-peach text-pastel-ink',
 }
 
 export function PortsSection({ review, photos }: Props) {
@@ -890,7 +881,7 @@ export function PortsSection({ review, photos }: Props) {
                     className={`grid grid-cols-[44px_minmax(0,1fr)] gap-3 border-t border-border md:grid-cols-[56px_minmax(0,1fr)] ${sea ? 'py-2.5' : 'py-3.5'}`}
                   >
                     <div className="font-heading-family pt-0.5 text-sm font-extrabold text-muted-foreground">
-                      DAY {d.day}
+                      Day {d.day}
                     </div>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
@@ -898,9 +889,7 @@ export function PortsSection({ review, photos }: Props) {
                           {d.port}
                         </b>
                         {!sea && d.stopType && (
-                          <Pill
-                            className={`border border-border bg-card ${STOP_TONE[d.stopType] ?? 'text-foreground'}`}
-                          >
+                          <Pill className={STOP_TONE[d.stopType]}>
                             {STOP_TYPE[d.stopType]}
                           </Pill>
                         )}
@@ -928,7 +917,7 @@ export function PortsSection({ review, photos }: Props) {
                             </p>
                           )}
                           {d.tip && (
-                            <p className="mt-1.5 rounded-lg bg-amber-50 px-3 py-2 text-sm leading-relaxed">
+                            <p className="mt-1.5 rounded-xl bg-pastel-cream px-4 py-3 text-base leading-relaxed">
                               <b>Tip:</b> {d.tip}
                             </p>
                           )}
@@ -936,7 +925,7 @@ export function PortsSection({ review, photos }: Props) {
                       )}
                       {d.tenderWait && (
                         <div className="mt-1.5">
-                          <Pill className="border border-red-200 bg-red-50 text-destructive">
+                          <Pill className="bg-pastel-peach text-pastel-ink">
                             Tender wait {d.tenderWait}
                           </Pill>
                         </div>
@@ -1079,9 +1068,9 @@ export function VerdictSection({
       scoreLabel="Overall"
     >
       {(has(review.positives) || has(review.negatives)) && (
-        <div className="grid items-start gap-3 md:grid-cols-2 md:gap-x-12 md:gap-y-8">
+        <div className="grid gap-4 md:grid-cols-2 md:gap-6">
           {has(review.positives) && (
-            <Card tone="plain">
+            <Card tint="green">
               <CardTitle>
                 <Check className="h-5 w-5 text-success" aria-hidden="true" />
                 Pros
@@ -1090,7 +1079,7 @@ export function VerdictSection({
             </Card>
           )}
           {has(review.negatives) && (
-            <Card tone="plain">
+            <Card tint="peach">
               <CardTitle>
                 <X className="h-5 w-5 text-destructive" aria-hidden="true" />
                 Cons
@@ -1132,7 +1121,7 @@ export function VerdictSection({
                 {c.otherReviewSlug ? (
                   <Link
                     href={`/cruise/${c.otherReviewSlug}`}
-                    className="text-primary hover:underline"
+                    className="underline decoration-primary decoration-2 underline-offset-[5px] hover:text-primary"
                   >
                     {c.otherShip}
                   </Link>
@@ -1141,7 +1130,7 @@ export function VerdictSection({
                 )}
               </span>
             </CardTitle>
-            <div className="hidden grid-cols-[170px_1fr_1fr_240px] gap-4 pb-2 text-xs font-extrabold uppercase tracking-[0.08em] text-muted-foreground lg:grid">
+            <div className="hidden grid-cols-[170px_1fr_1fr_240px] gap-4 pb-2 text-sm text-muted-foreground lg:grid">
               <span />
               <span>{ship}</span>
               <span>{other}</span>
@@ -1152,9 +1141,7 @@ export function VerdictSection({
                 key={r._key}
                 className="grid gap-1 border-t border-border py-3 text-base lg:grid-cols-[170px_1fr_1fr_240px] lg:gap-4"
               >
-                <b className="text-xs font-extrabold uppercase tracking-[0.08em] text-muted-foreground lg:text-base lg:normal-case lg:tracking-normal lg:text-foreground">
-                  {r.metric}
-                </b>
+                <b className="text-base">{r.metric}</b>
                 <span className="text-sm lg:text-base">
                   <b className="lg:hidden">{ship}: </b>
                   {r.thisShip}
@@ -1163,9 +1150,7 @@ export function VerdictSection({
                   <b className="lg:hidden">{other}: </b>
                   {r.otherShip}
                 </span>
-                <span className="text-sm font-extrabold text-primary lg:text-base">
-                  {r.edge}
-                </span>
+                <span className="text-sm font-bold lg:text-base">{r.edge}</span>
               </div>
             ))}
           </Card>

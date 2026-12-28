@@ -14,7 +14,7 @@ import {
   FoldCard,
   OurTake,
   Pill,
-  ScoreCircle,
+  ScoreBadge,
   SectionVideos,
   toneIcon,
 } from './parts'
@@ -93,10 +93,10 @@ export default function CruiseDining({ review }: { review: CruiseReview }) {
               type="button"
               aria-pressed={filter === key}
               onClick={() => setFilter(key)}
-              className={`min-h-10 rounded-full border-2 px-4 text-sm font-bold transition-colors ${
+              className={`min-h-11 rounded-[10px] px-4 text-base font-bold transition-colors ${
                 filter === key
-                  ? 'border-border-bold bg-foreground text-background'
-                  : 'border-border bg-card text-foreground hover:border-border-bold'
+                  ? 'bg-foreground text-white'
+                  : 'bg-background text-foreground hover:bg-pastel-butter'
               }`}
             >
               {label} {n}
@@ -150,7 +150,7 @@ export default function CruiseDining({ review }: { review: CruiseReview }) {
                   <>
                     <span className="font-heading-family flex-1">{v.name}</span>
                     {typeof v.rating === 'number' && (
-                      <ScoreCircle score={v.rating} size="sm" />
+                      <ScoreBadge score={v.rating} size="sm" />
                     )}
                   </>
                 }
@@ -172,9 +172,7 @@ export default function CruiseDining({ review }: { review: CruiseReview }) {
                     .join(' · ')}
                 </div>
                 {v.review && (
-                  <p className="mt-2 text-base leading-relaxed text-stone-700">
-                    {v.review}
-                  </p>
+                  <p className="mt-2 text-base leading-relaxed">{v.review}</p>
                 )}
               </FoldCard>
             ))}
@@ -199,7 +197,7 @@ export default function CruiseDining({ review }: { review: CruiseReview }) {
 
 const WORTH_TEXT: Record<string, string> = {
   yes: 'text-success',
-  once: 'text-amber-900',
+  once: 'text-foreground',
   skip: 'text-destructive',
 }
 
@@ -224,7 +222,10 @@ function VenueCards({
         // An odd one out spans the row as a side-by-side card, so no gap
         const wide = venues.length % 2 === 1 && i === venues.length - 1
         return (
-          <div key={v._key} className={`min-w-0 ${wide ? 'md:col-span-2' : ''}`}>
+          <div
+            key={v._key}
+            className={`min-w-0 ${wide ? 'md:col-span-2' : ''}`}
+          >
             <VenueCard venue={v} cabin={cabin} wide={wide} />
           </div>
         )
@@ -265,7 +266,7 @@ function VenueCard({
   const plainDishes = dishes.filter((d) => !d.photo?.asset)
 
   return (
-    <article className="min-w-0 overflow-hidden rounded-[20px] border-[3px] border-border-bold bg-card">
+    <article className="min-w-0 overflow-hidden rounded-2xl bg-background">
       <h4 className="md:hidden">
         <button
           type="button"
@@ -299,10 +300,10 @@ function VenueCard({
             </span>
           </span>
           {typeof v.rating === 'number' && (
-            <ScoreCircle score={v.rating} size="sm" />
+            <ScoreBadge score={v.rating} size="sm" />
           )}
           <ChevronDown
-            className={`h-5 w-5 shrink-0 text-primary transition-transform ${expanded ? 'rotate-180' : ''}`}
+            className={`h-5 w-5 shrink-0 transition-transform ${expanded ? 'rotate-180' : ''}`}
             aria-hidden="true"
           />
         </button>
@@ -337,15 +338,15 @@ function VenueCard({
               sizes="(min-width: 768px) 600px, 100vw"
               className="relative h-full w-full object-contain"
             />
-            <div className="absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-2xl bg-white/95 py-2 pl-4 pr-2.5 text-stone-900 shadow-lg md:inset-x-4 md:bottom-4">
+            <div className="absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-2xl bg-white py-2 pl-4 pr-2.5 md:inset-x-4 md:bottom-4">
               <div className="min-w-0 flex-1">
-                <Eyebrow className="text-success">Best dish</Eyebrow>
+                <Eyebrow>Best dish</Eyebrow>
                 <div className="text-base font-extrabold md:text-lg">
                   {v.bestDish}
                 </div>
               </div>
               {typeof bestScore === 'number' && (
-                <ScoreCircle score={bestScore} size="sm" />
+                <ScoreBadge score={bestScore} size="sm" />
               )}
             </div>
           </div>
@@ -363,13 +364,15 @@ function VenueCard({
                 </div>
               ) : null}
             </div>
-            {typeof v.rating === 'number' && <ScoreCircle score={v.rating} />}
+            {typeof v.rating === 'number' && <ScoreBadge score={v.rating} />}
           </div>
 
           <div className="mt-3 flex flex-wrap gap-2">
-            <Pill>{costLabel(v, cabin)}</Pill>
+            <Pill className="bg-white text-foreground">
+              {costLabel(v, cabin)}
+            </Pill>
             {v.venueType && (
-              <Pill className="bg-primary-soft-background text-stone-700">
+              <Pill className="bg-white text-foreground">
                 {VENUE_TYPE[v.venueType]}
               </Pill>
             )}
@@ -377,16 +380,14 @@ function VenueCard({
           </div>
 
           {v.bestDish && !hero && (
-            <div className="mt-4 rounded-xl bg-primary-soft-background px-3.5 py-2.5">
-              <Eyebrow className="text-success">Best dish</Eyebrow>
+            <div className="mt-4 rounded-xl bg-white px-3.5 py-2.5">
+              <Eyebrow>Best dish</Eyebrow>
               <div className="text-base font-bold">{v.bestDish}</div>
             </div>
           )}
 
           {v.review && (
-            <p className="mt-3 text-base leading-relaxed text-stone-700">
-              {v.review}
-            </p>
+            <p className="mt-3 text-base leading-relaxed">{v.review}</p>
           )}
 
           {(dishes.length > 0 || menu.length > 0) && (
@@ -397,10 +398,10 @@ function VenueCard({
                   aria-expanded={open}
                   aria-controls={listId}
                   onClick={() => setOpen((o) => !o)}
-                  className={`flex min-h-12 w-full items-center justify-center gap-1.5 rounded-xl border-2 border-border-bold px-4 text-sm font-bold transition-colors sm:min-h-11 sm:w-auto ${
+                  className={`flex min-h-12 w-full items-center justify-center gap-1.5 rounded-[10px] px-4 text-base font-bold transition-colors sm:min-h-11 sm:w-auto ${
                     open
-                      ? 'bg-foreground text-background'
-                      : 'bg-card hover:bg-muted'
+                      ? 'bg-foreground text-white'
+                      : 'bg-white hover:bg-pastel-butter'
                   }`}
                 >
                   {dishCount(dishes)}
@@ -414,7 +415,7 @@ function VenueCard({
                 <MenuViewer
                   files={menu}
                   restaurant={v.name}
-                  triggerClassName="inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-border-bold bg-card px-4 text-sm font-bold transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  triggerClassName="inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-white px-4 text-base font-bold transition-colors hover:bg-pastel-butter focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 />
               )}
             </div>
@@ -426,7 +427,7 @@ function VenueCard({
                 <ul className="grid grid-cols-2 gap-x-2.5 gap-y-4 lg:grid-cols-3">
                   {photoDishes.map((d) => (
                     <li key={d._key} className="min-w-0">
-                      <div className="relative overflow-hidden rounded-xl bg-muted">
+                      <div className="relative overflow-hidden rounded-xl bg-white">
                         <SanityImage
                           image={d.photo as any}
                           width={480}
@@ -436,8 +437,8 @@ function VenueCard({
                           className="aspect-[4/3] w-full object-cover"
                         />
                         {typeof d.rating === 'number' && (
-                          <span className="absolute right-1.5 top-1.5 rounded-full ring-2 ring-white">
-                            <ScoreCircle score={d.rating} size="sm" />
+                          <span className="absolute right-1.5 top-1.5">
+                            <ScoreBadge score={d.rating} size="sm" />
                           </span>
                         )}
                       </div>
@@ -469,7 +470,7 @@ function VenueCard({
                         )}
                       </div>
                       {typeof d.rating === 'number' && (
-                        <ScoreCircle score={d.rating} size="sm" />
+                        <ScoreBadge score={d.rating} size="sm" />
                       )}
                     </li>
                   ))}

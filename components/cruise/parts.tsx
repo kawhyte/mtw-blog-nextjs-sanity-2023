@@ -1,5 +1,5 @@
 import SanityImage from 'components/SanityImage'
-import { scoreCircleClass, scoreTextClass } from 'components/ui/score-circle'
+import { chipColor } from 'components/ui/score-chip'
 import { calculateRating } from 'lib/calculateRating'
 import type { CruiseReview } from 'lib/sanity.queries'
 import { youtubeEmbed } from 'lib/youtubeEmbed'
@@ -8,8 +8,8 @@ import { type ReactNode, useId, useState } from 'react'
 
 // Small building blocks shared by the cruise review sections
 
-/** A 0 to 10 score as the site's 5-point circle, coloured by its band */
-export function ScoreCircle({
+/** A 0 to 10 score as the site's 5-point pastel chip */
+export function ScoreBadge({
   score,
   size = 'md',
 }: {
@@ -18,22 +18,22 @@ export function ScoreCircle({
 }) {
   const { displayRating, textRating } = calculateRating({ s: score }, { s: 1 })
   const box = {
-    sm: 'h-10 w-10 text-sm',
-    md: 'h-12 w-12 text-base',
-    lg: 'h-14 w-14 text-lg',
+    sm: 'h-9 min-w-11 text-lg',
+    md: 'h-10 min-w-13.5 text-[1.375rem]',
+    lg: 'h-12 min-w-15 text-2xl',
   }[size]
   return (
     <span
       role="img"
       aria-label={`Rated ${displayRating} out of 5, ${textRating}`}
-      className={`font-heading-family flex shrink-0 items-center justify-center rounded-full pt-[0.15em] font-extrabold ${box} ${scoreCircleClass(textRating)}`}
+      className={`flex shrink-0 items-center justify-center rounded-[10px] px-2 font-bold leading-none tracking-tight text-pastel-ink ${box} ${chipColor(displayRating)}`}
     >
       {displayRating}
     </span>
   )
 }
 
-/** Score circle plus its word, e.g. "4.1 Great · Cabin score" */
+/** Score chip plus its word, e.g. "4.1 Great · Cabin score" */
 export function ScoreWithLabel({
   score,
   label,
@@ -44,13 +44,9 @@ export function ScoreWithLabel({
   const { textRating } = calculateRating({ s: score }, { s: 1 })
   return (
     <div className="flex items-center gap-3">
-      <ScoreCircle score={score} size="lg" />
+      <ScoreBadge score={score} size="lg" />
       <div>
-        <div
-          className={`font-heading-family text-base font-extrabold ${scoreTextClass(textRating)}`}
-        >
-          {textRating}
-        </div>
+        <div className="text-lg font-bold">{textRating}</div>
         <div className="text-sm text-muted-foreground">{label}</div>
       </div>
     </div>
@@ -73,8 +69,8 @@ export function CruiseSection({
 }) {
   return (
     <section id={id} className="scroll-mt-32 pt-14 md:pt-24">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-border-bold pb-4 md:mb-8">
-        <h2 className="text-section font-extrabold md:text-page">{title}</h2>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-section font-extrabold">{title}</h2>
         {typeof score === 'number' && scoreLabel && (
           <ScoreWithLabel score={score} label={scoreLabel} />
         )}
@@ -87,11 +83,9 @@ export function CruiseSection({
 export function OurTake({ text }: { text?: string }) {
   if (!text) return null
   return (
-    <div className="rounded-2xl bg-primary-soft-background px-5 py-4 md:px-6 md:py-5">
+    <div className="rounded-2xl bg-background p-5 md:p-6">
       <Eyebrow>Our take</Eyebrow>
-      <p className="mt-1.5 text-base font-semibold leading-relaxed md:text-lg">
-        {text}
-      </p>
+      <p className="mt-1.5 text-base leading-relaxed md:text-lg">{text}</p>
     </div>
   )
 }
@@ -103,23 +97,23 @@ export function Eyebrow({
   children: ReactNode
   className?: string
 }) {
-  return (
-    <div
-      className={`text-xs font-extrabold uppercase tracking-[0.1em] ${className}`}
-    >
-      {children}
-    </div>
-  )
+  return <div className={`text-base ${className}`}>{children}</div>
 }
 
 /*
  * Only "bold" (money, comparisons) is a box. Everything else is an open
  * group under a thin rule, so the section reads as one page instead of a
- * wall of cards. A tone shows only as the coloured icon in its title.
+ * wall of cards. A tone shows only as the coloured icon in its title, and
+ * `tint` is kept for the pros and cons, as on the other reviews.
  */
 const CARD_TONES = {
-  bold: 'rounded-2xl border-[3px] border-border-bold bg-card p-4 md:p-5',
-  open: 'border-t-2 border-border pt-4',
+  bold: 'rounded-2xl bg-background p-5 md:p-6',
+  open: 'border-t border-border pt-5',
+}
+
+const CARD_TINTS = {
+  green: 'h-full rounded-2xl bg-[#e8fbe9] p-5 md:p-6',
+  peach: 'h-full rounded-2xl bg-[#fff1e8] p-5 md:p-6',
 }
 
 export type CardTone = 'bold' | 'plain' | 'green' | 'red' | 'amber'
@@ -137,7 +131,10 @@ const TONE_ICON: Record<CardTone, ReactNode> = {
     />
   ),
   amber: (
-    <Lightbulb className="h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
+    <Lightbulb
+      className="h-5 w-5 shrink-0 text-foreground"
+      aria-hidden="true"
+    />
   ),
 }
 
@@ -146,16 +143,18 @@ export const toneIcon = (tone: CardTone) => TONE_ICON[tone]
 
 export function Card({
   tone = 'bold',
+  tint,
   className = '',
   children,
 }: {
   tone?: CardTone
+  tint?: keyof typeof CARD_TINTS
   className?: string
   children: ReactNode
 }) {
   return (
     <div
-      className={`min-w-0 ${boxed(tone) ? CARD_TONES.bold : CARD_TONES.open} ${className}`}
+      className={`min-w-0 ${tint ? CARD_TINTS[tint] : boxed(tone) ? CARD_TONES.bold : CARD_TONES.open} ${className}`}
     >
       {children}
     </div>
@@ -203,14 +202,14 @@ export function Bullets({ items }: { items?: string[] }) {
 
 export function Pill({
   children,
-  className = 'border border-border bg-card text-foreground',
+  className = 'bg-background text-foreground',
 }: {
   children: ReactNode
   className?: string
 }) {
   return (
     <span
-      className={`inline-flex min-h-7 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-bold ${className}`}
+      className={`inline-flex min-h-7 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-sm font-bold ${className}`}
     >
       {children}
     </span>
@@ -243,7 +242,7 @@ export function SectionVideos({
             className={`shrink-0 snap-start ${isShort ? 'w-[200px] md:w-[220px]' : 'w-full max-w-xl'}`}
           >
             <div
-              className={`overflow-hidden rounded-2xl border-[3px] border-border-bold bg-border-bold ${isShort ? 'aspect-[9/16]' : 'aspect-video'}`}
+              className={`overflow-hidden rounded-2xl bg-muted ${isShort ? 'aspect-[9/16]' : 'aspect-video'}`}
             >
               <iframe
                 src={src}
@@ -307,10 +306,10 @@ export function FoldCard({
   return (
     // Phones: a plain tap row. Tablets up: an open group (or a box for "bold")
     <div
-      className={`min-w-0 rounded-2xl border-2 border-border bg-card ${
+      className={`min-w-0 rounded-2xl bg-background ${
         boxed(tone)
-          ? 'md:border-[3px] md:border-border-bold md:p-5'
-          : 'md:rounded-none md:border-0 md:border-t-2 md:bg-transparent md:pt-4'
+          ? 'md:p-6'
+          : 'md:rounded-none md:border-t md:border-border md:bg-transparent md:pt-5'
       }`}
     >
       <h3 className="text-lg font-extrabold md:hidden">
@@ -324,7 +323,7 @@ export function FoldCard({
           >
             {heading}
             <ChevronDown
-              className={`h-5 w-5 shrink-0 text-primary transition-transform ${open ? 'rotate-180' : ''}`}
+              className={`h-5 w-5 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`}
               aria-hidden="true"
             />
           </button>
@@ -387,7 +386,7 @@ export function SectionPhotos({
             aria-label={`${p.caption || p.alt || 'Photo'}. Open all photos`}
             className="group block w-full text-left"
           >
-            <span className="block aspect-[4/3] overflow-hidden rounded-2xl border-[3px] border-border-bold bg-border-bold">
+            <span className="block aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
               <SanityImage
                 image={p as any}
                 width={800}
