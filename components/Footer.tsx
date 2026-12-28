@@ -1,6 +1,8 @@
-import { ArrowUp, Instagram, Youtube } from 'lucide-react'
+import { Instagram, Youtube } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
+
+import BackToTop from './BackToTop'
 
 // Same sections as the navbar, plus search
 const FOOTER_LINKS = [
@@ -111,13 +113,7 @@ export default function Footer() {
                 Kenny
               </a>
             </p>
-            <a
-              href="#"
-              className="flex min-h-11 items-center gap-1 font-bold text-foreground hover:text-primary"
-            >
-              Back to top
-              <ArrowUp className="h-4 w-4" aria-hidden="true" />
-            </a>
+            <BackToTop />
           </div>
         </div>
       </footer>
