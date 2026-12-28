@@ -1,5 +1,6 @@
 import HighlightText from 'components/HighlightText'
 import { cardName, monthFormatter } from 'components/listing/ListingCard'
+import { HOVER_ZOOM } from 'components/PreviewImage'
 import SanityImage from 'components/SanityImage'
 import type { SearchItem } from 'lib/searchResults'
 import Link from 'next/link'
@@ -39,7 +40,7 @@ export default function SearchResultItem({
             height={480}
             alt=""
             sizes="(min-width: 768px) 25vw, 76px"
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            className={`h-full w-full object-cover ${HOVER_ZOOM}`}
           />
         )}
       </div>

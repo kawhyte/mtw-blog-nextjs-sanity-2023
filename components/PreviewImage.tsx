@@ -1,0 +1,38 @@
+import Image, { ImageProps } from 'next/image'
+
+/**
+ * Hover zoom for a photo inside a `group` with overflow-hidden. will-change
+ * keeps the photo on its own layer, so it isn't redrawn (a visible twitch)
+ * when the zoom starts and ends.
+ */
+export const HOVER_ZOOM =
+  'transition-[scale] duration-300 ease-out will-change-[scale] group-hover:scale-[1.03]'
+
+interface PreviewImageProps extends Omit<
+  ImageProps,
+  'blurDataURL' | 'placeholder'
+> {
+  /** Tiny Sanity preview, shown until the photo arrives */
+  lqip?: string
+}
+
+/**
+ * next/image that shows the blurry Sanity preview until the photo is ready,
+ * then swaps it in place. No load animation on purpose: the server can't know
+ * which photos the browser already has, so any starting state (blurred, zoomed
+ * or faded) makes loaded photos flicker on every page view.
+ */
+export default function PreviewImage({
+  lqip,
+  alt,
+  ...props
+}: PreviewImageProps) {
+  return (
+    <Image
+      {...props}
+      alt={alt}
+      placeholder={lqip ? 'blur' : 'empty'}
+      blurDataURL={lqip}
+    />
+  )
+}

@@ -2,6 +2,7 @@ import ListingHeader, {
   type ListingHeaderTab,
 } from 'components/listing/ListingHeader'
 import PaginationComponent from 'components/PaginationComponent'
+import { HOVER_ZOOM } from 'components/PreviewImage'
 import SanityImage from 'components/SanityImage'
 import { pastelLink } from 'components/ui/pastel-styles'
 import type { GuideListingItem } from 'lib/guideListing'
@@ -138,7 +139,7 @@ export default function GuidesBrowse({
                   alt={featured.title}
                   sizes="(min-width: 1280px) 720px, (min-width: 768px) 58vw, 100vw"
                   priority
-                  className="absolute inset-0 h-full w-full object-cover group-hover:scale-[1.02]"
+                  className={`absolute inset-0 h-full w-full object-cover ${HOVER_ZOOM}`}
                 />
               )}
             </div>

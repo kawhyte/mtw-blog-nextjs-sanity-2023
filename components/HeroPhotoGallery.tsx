@@ -2,8 +2,8 @@
 
 import { urlForImage } from 'lib/sanity.image'
 import { Camera } from 'lucide-react'
-import Image from 'next/image'
-import { useState } from 'react'
+
+import PreviewImage from './PreviewImage'
 
 interface HeroPhotoGalleryProps {
   images: any[]
@@ -11,35 +11,6 @@ interface HeroPhotoGalleryProps {
   /** Drop the outer container padding, for layouts that already provide it
       (e.g. the hotel review column, so the photos line up with the panel) */
   bare?: boolean
-}
-
-const FadeImage = ({
-  image,
-  className,
-  src,
-  alt,
-  ...props
-}: {
-  image: any
-  className?: string
-  src: string
-  alt: string
-  [key: string]: any
-}) => {
-  const [isLoaded, setIsLoaded] = useState(false)
-  const lqip = image?.asset?.metadata?.lqip
-
-  return (
-    <Image
-      src={src}
-      alt={alt}
-      placeholder={lqip ? 'blur' : 'empty'}
-      blurDataURL={lqip}
-      onLoad={() => setIsLoaded(true)}
-      className={`transition-all duration-700 ease-in-out ${isLoaded ? 'blur-0 scale-100' : 'blur-xl scale-105'} ${className ?? ''}`}
-      {...props}
-    />
-  )
 }
 
 /**
@@ -76,8 +47,8 @@ export default function HeroPhotoGallery({
     <div className={bare ? 'relative' : 'container mx-auto px-4 py-8 relative'}>
       {/* Mobile: Main image only */}
       <div className="relative h-96 md:hidden pastel:overflow-hidden pastel:rounded-2xl">
-        <FadeImage
-          image={mainImage}
+        <PreviewImage
+          lqip={mainImage.asset?.metadata?.lqip}
           src={
             urlForImage(mainImage)
               ?.width(1600)
@@ -99,8 +70,8 @@ export default function HeroPhotoGallery({
         className={`hidden md:grid h-[550px] gap-2 overflow-hidden rounded-xl pastel:rounded-2xl ${otherImages.length > 0 ? 'grid-cols-2' : 'grid-cols-1'}`}
       >
         <div className="relative">
-          <FadeImage
-            image={mainImage}
+          <PreviewImage
+            lqip={mainImage.asset?.metadata?.lqip}
             src={
               urlForImage(mainImage)
                 ?.width(otherImages.length > 0 ? 2000 : 2400)
@@ -128,8 +99,8 @@ export default function HeroPhotoGallery({
                   key={image._key ?? index}
                   className={`relative ${tile.className}`}
                 >
-                  <FadeImage
-                    image={image}
+                  <PreviewImage
+                    lqip={image.asset?.metadata?.lqip}
                     src={
                       urlForImage(image)
                         ?.width(tile.width)

@@ -90,7 +90,7 @@ export default function CoverImage(props: CoverImageProps) {
           className={cn(
             'w-full object-cover object-center brightness-[0.85] rounded-t-[28px]',
             {
-              ' relative z-20 transition-all ': slug,
+              ' relative z-20': slug,
             },
           )}
           width={1200}

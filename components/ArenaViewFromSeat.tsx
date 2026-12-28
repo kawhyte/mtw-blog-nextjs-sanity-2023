@@ -3,9 +3,9 @@
 import { urlForImage } from 'lib/sanity.image'
 import { GalleryImageItem } from 'lib/sanity.queries'
 import dynamic from 'next/dynamic'
-import Image from 'next/image'
 import { useState } from 'react'
 
+import PreviewImage from './PreviewImage'
 import VideoPlayer from './Youtube'
 
 const ImageGallery = dynamic(() => import('./ImageGallery'), {
@@ -37,35 +37,6 @@ interface ArenaViewFromSeatProps {
 
 // Small photos under the big one (the last shows "+N" when there are more)
 const MAX_THUMBS = 4
-
-const FadeImage = ({
-  image,
-  className,
-  src,
-  alt,
-  ...props
-}: {
-  image: any
-  className?: string
-  src: string
-  alt: string
-  [key: string]: any
-}) => {
-  const [isLoaded, setIsLoaded] = useState(false)
-  const lqip = image?.asset?.metadata?.lqip
-
-  return (
-    <Image
-      src={src}
-      alt={alt}
-      placeholder={lqip ? 'blur' : 'empty'}
-      blurDataURL={lqip}
-      onLoad={() => setIsLoaded(true)}
-      className={`transition-all duration-700 ease-in-out ${isLoaded ? 'blur-0 scale-100' : 'blur-xl scale-105'} ${className ?? ''}`}
-      {...props}
-    />
-  )
-}
 
 export default function ArenaViewFromSeat({
   viewFromSeat,
@@ -154,8 +125,8 @@ export default function ArenaViewFromSeat({
           aria-label={lead.caption || lead.alt || 'View from our seat'}
           className="group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl bg-muted focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary sm:aspect-[16/10]"
         >
-          <FadeImage
-            image={lead}
+          <PreviewImage
+            lqip={lead.asset?.metadata?.lqip}
             src={
               urlForImage(lead)
                 ?.width(1600)
@@ -209,8 +180,8 @@ export default function ArenaViewFromSeat({
                       : 'aspect-[4/3] rounded-xl'
                   }`}
                 >
-                  <FadeImage
-                    image={photo}
+                  <PreviewImage
+                    lqip={photo.asset?.metadata?.lqip}
                     src={
                       (fewThumbs
                         ? urlForImage(photo)?.width(800).height(1000)
