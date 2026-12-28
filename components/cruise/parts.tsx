@@ -1,8 +1,9 @@
 import SanityImage from 'components/SanityImage'
 import { chipColor } from 'components/ui/score-chip'
+import YoutubePlayer from 'components/YoutubePlayer'
 import { calculateRating } from 'lib/calculateRating'
 import type { CruiseReview } from 'lib/sanity.queries'
-import { youtubeEmbed } from 'lib/youtubeEmbed'
+import { parseYoutubeUrl } from 'lib/youtubeEmbed'
 import { AlertTriangle, Check, ChevronDown, Lightbulb } from 'lucide-react'
 import { type ReactNode, useId, useState } from 'react'
 
@@ -235,24 +236,18 @@ export function SectionVideos({
   return (
     <div className="flex snap-x items-start gap-4 overflow-x-auto pb-2 md:flex-wrap md:overflow-visible md:pb-0">
       {videos.map((v) => {
-        const { src, isShort } = youtubeEmbed(v.url)
+        const { id, isShort } = parseYoutubeUrl(v.url)
+        if (!id) return null
         return (
           <figure
             key={v._key}
             className={`shrink-0 snap-start ${isShort ? 'w-[200px] md:w-[220px]' : 'w-full max-w-xl'}`}
           >
-            <div
-              className={`overflow-hidden rounded-2xl bg-muted ${isShort ? 'aspect-[9/16]' : 'aspect-video'}`}
-            >
-              <iframe
-                src={src}
-                title={v.title || 'Cruise video'}
-                loading="lazy"
-                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="h-full w-full"
-              />
-            </div>
+            <YoutubePlayer
+              id={id}
+              title={v.title || 'Cruise video'}
+              vertical={isShort}
+            />
             {v.title && (
               <figcaption className="mt-2 text-sm font-bold">
                 {v.title}

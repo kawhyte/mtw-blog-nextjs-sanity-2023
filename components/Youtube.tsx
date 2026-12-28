@@ -1,12 +1,10 @@
 // components/VideoPlayer.tsx
-import dynamic from 'next/dynamic'
+import { parseYoutubeUrl } from 'lib/youtubeEmbed'
 import Script from 'next/script'
 import React, { useCallback, useEffect, useMemo, useRef } from 'react' // Import useCallback
 
 import SectionTitle from './SectionTitle' // Adjust path if needed
-
-// Dynamically import ReactPlayer, disable SSR
-const ReactPlayer = dynamic(() => import('react-player/lazy'), { ssr: false })
+import YoutubePlayer from './YoutubePlayer'
 
 // Define the props for the component
 interface VideoPlayerProps {
@@ -24,18 +22,6 @@ interface VideoPlayerProps {
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || ''
 
-function extractYouTubeId(url: string): string | null {
-  const patterns = [
-    /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
-    /youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/,
-  ]
-  for (const pattern of patterns) {
-    const match = url.match(pattern)
-    if (match?.[1]) return match[1]
-  }
-  return null
-}
-
 // Declare the global instgrm object type for TypeScript
 declare global {
   interface Window {
@@ -48,7 +34,7 @@ declare global {
 }
 
 /**
- * A component to display a single YouTube video responsively using ReactPlayer
+ * A component to display a single YouTube video responsively with our own play button,
  * or an Instagram post/reel using the official embed code (without caption).
  */
 const VideoPlayer: React.FC<VideoPlayerProps> = ({ url, title, videoName, documentDate, videoDescription }) => {
@@ -107,7 +93,8 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ url, title, videoName, docume
     return null
   }
 
-  const youtubeId = !isInstagram ? extractYouTubeId(url) : null
+  const { id: youtubeId, isShort } = parseYoutubeUrl(url)
+  if (!isInstagram && !youtubeId) return null
 
   // --- Render Component ---
   return (
@@ -150,7 +137,7 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ url, title, videoName, docume
           </div>
         )}
 
-        {/* Conditional Rendering: Instagram Embed or ReactPlayer */}
+        {/* Conditional Rendering: Instagram Embed or YouTube */}
         {isInstagram ? (
           // --- Instagram Embed ---
           // Use url as key to force re-render on url change if necessary
@@ -203,21 +190,14 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ url, title, videoName, docume
             />
           </div>
         ) : (
-          // --- YouTube Player (ReactPlayer) ---
-          <div className="relative mx-auto w-full max-w-4xl overflow-hidden rounded-lg shadow-xl aspect-video">
-            <ReactPlayer
-              url={url}
-              width="100%"
-              height="100%"
-              controls={true}
-              loop={false}
-              muted={false}
-              playing={false}
-              className="absolute left-0 top-0"
-              // Consider adding light={true} for performance boost (shows thumbnail first)
-              // light={true}
+          youtubeId && (
+            <YoutubePlayer
+              id={youtubeId}
+              title={title || videoName || 'Meet the Whytes video'}
+              vertical={isShort}
+              className={`mx-auto ${isShort ? 'max-w-[315px]' : 'max-w-4xl'}`}
             />
-          </div>
+          )
         )}
       </div>
     </section>

@@ -1,13 +1,7 @@
-/**
- * YouTube only plays inside a page from its /embed/ address. Shorts are tall,
- * so they are flagged to get a 9:16 player.
- */
-export const youtubeEmbed = (url: string) => {
+/** The video id in any YouTube link. Shorts are tall, so they get a 9:16 player. */
+export const parseYoutubeUrl = (url: string) => {
   const match = url.match(
-    /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|(shorts)\/|embed\/))([\w-]{11})/,
+    /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|(shorts)\/|embed\/|live\/))([\w-]{11})/,
   )
-  return {
-    src: match ? `https://www.youtube.com/embed/${match[2]}` : url,
-    isShort: Boolean(match?.[1]),
-  }
+  return { id: match?.[2] ?? null, isShort: Boolean(match?.[1]) }
 }
