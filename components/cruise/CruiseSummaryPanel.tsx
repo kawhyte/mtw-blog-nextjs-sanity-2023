@@ -124,7 +124,7 @@ export default function CruiseSummaryPanel({
       {sailAgain && (
         <div className="rounded-2xl bg-pastel-cream p-4">
           <Eyebrow>Would we sail again?</Eyebrow>
-          <div className="mt-0.5 text-lg font-bold">{sailAgain.label}</div>
+          <div className="mt-0.5 text-lg font-bold">{sailAgain}</div>
           {review.wouldSailAgainNote && (
             <p className="mt-0.5 text-sm leading-relaxed">
               {review.wouldSailAgainNote}

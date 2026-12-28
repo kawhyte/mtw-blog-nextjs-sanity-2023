@@ -74,14 +74,11 @@ export const BEST_FOR: Record<string, string> = {
   loyalty: 'Loyalty points runs',
 }
 
-export const SAIL_AGAIN: Record<
-  string,
-  { label: string; tone: 'success' | 'warning' | 'destructive' }
-> = {
-  yes: { label: 'Yes, absolutely', tone: 'success' },
-  conditional: { label: 'Yes, with conditions', tone: 'warning' },
-  maybe: { label: 'Maybe', tone: 'warning' },
-  no: { label: 'No', tone: 'destructive' },
+export const SAIL_AGAIN: Record<string, string> = {
+  yes: 'Yes, absolutely',
+  conditional: 'Yes, with conditions',
+  maybe: 'Maybe',
+  no: 'No',
 }
 
 export const RATING_LABELS: [string, string][] = [
