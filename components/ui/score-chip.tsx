@@ -22,7 +22,7 @@ export default function ScoreChip({
     <span
       role="img"
       aria-label={`Rated ${display} out of 5, ${textRating}`}
-      className={`absolute left-2.5 top-2.5 z-30 flex h-8.5 min-w-11.5 items-center justify-center rounded-[9px] px-2 text-lg font-bold leading-none text-foreground ${chipColor(display)}`}
+      className={`absolute left-2.5 top-2.5 z-30 flex h-10 min-w-13.5 items-center justify-center rounded-[10px] px-2.5 text-[1.375rem] font-bold leading-none tracking-tight text-pastel-ink ${chipColor(display)}`}
     >
       {display}
     </span>
