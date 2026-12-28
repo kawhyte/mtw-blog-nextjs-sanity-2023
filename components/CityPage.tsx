@@ -5,16 +5,10 @@ import BreadcrumbStructuredData from 'components/BreadcrumbStructuredData'
 import Footer from 'components/Footer'
 import SanityImage from 'components/SanityImage'
 import SectionTitle from 'components/SectionTitle'
+import { pastelLink } from 'components/ui/pastel-styles'
 import { diningTypeLabel } from 'lib/foodDining'
 import type { CityPageData, Settings } from 'lib/sanity.queries'
-import {
-  ArrowLeft,
-  Bed,
-  BookOpen,
-  MapPin,
-  Trophy,
-  Utensils,
-} from 'lucide-react'
+import { ArrowLeft, MapPin } from 'lucide-react'
 import Head from 'next/head'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
@@ -49,32 +43,30 @@ function ContentCard({
   return (
     <Link
       href={href}
-      className="group flex gap-3 rounded-2xl border-2 border-border bg-card p-3 shadow-brutalist-sm transition-all hover:scale-[1.01]"
+      className="group flex gap-3 rounded-2xl bg-background p-3 transition-colors hover:bg-pastel-butter"
     >
       {hasImage && (
-        <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg">
+        <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-lg">
           <SanityImage
             image={coverImage}
-            width={160}
-            height={128}
+            width={192}
+            height={160}
             alt={title}
             className="h-full w-full object-cover"
-            sizes="80px"
+            sizes="96px"
             loading="lazy"
           />
         </div>
       )}
       <div className="min-w-0 flex-1">
         {badge && (
-          <span className="mb-1 inline-flex rounded-full bg-secondary/10 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-secondary">
+          <span className="text-sm capitalize text-muted-foreground">
             {badge}
           </span>
         )}
-        <p className="line-clamp-2 text-sm font-bold text-foreground group-hover:underline decoration-primary decoration-dashed">
-          {title}
-        </p>
+        <p className="line-clamp-2 text-base font-bold leading-snug">{title}</p>
         {rating && (
-          <p className="mt-0.5 text-xs font-semibold text-foreground">
+          <p className="mt-0.5 text-sm font-semibold">
             <span aria-hidden="true">★</span> {rating.display}
             <span className="font-normal text-muted-foreground">
               {' '}
@@ -83,7 +75,7 @@ function ContentCard({
           </p>
         )}
         {subtitle && (
-          <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
+          <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">
             {subtitle}
           </p>
         )}
@@ -166,187 +158,192 @@ export default function CityPage({ location, data, settings }: CityPageProps) {
       <Layout preview={false}>
         <BlogHeader title={siteTitle} level={2} />
 
-        <article className="container mx-auto px-4 py-8 md:px-6 md:py-12 max-w-4xl">
-          {fromArena && (
-            <Link
-              href={`/arena/${fromArena.slug}`}
-              className="mb-5 inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-border-bold bg-card px-4 text-sm font-bold text-foreground transition-colors hover:bg-muted"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              Back to {fromArena.name}
-            </Link>
-          )}
+        <div className="theme-pastel bg-white text-foreground">
+          <article className="container mx-auto max-w-4xl px-4 py-8 md:px-6 md:py-12">
+            {fromArena && (
+              <Link
+                href={`/arena/${fromArena.slug}`}
+                className="mb-5 inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-background px-4 text-base font-bold text-foreground transition-colors hover:bg-pastel-butter"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                Back to {fromArena.name}
+              </Link>
+            )}
 
-          {/* Breadcrumb nav */}
-          <nav className="mb-6 flex items-center gap-1.5 text-sm text-muted-foreground flex-wrap">
-            <Link href="/" className="hover:text-foreground transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <Link
-              href="/arenas"
-              className="hover:text-foreground transition-colors"
-            >
-              Arenas
-            </Link>
-            <span>/</span>
-            <span className="text-foreground">{location}</span>
-          </nav>
+            {/* Breadcrumb nav */}
+            <nav className="mb-6 flex items-center gap-1.5 text-sm text-muted-foreground flex-wrap">
+              <Link
+                href="/"
+                className="hover:text-foreground transition-colors"
+              >
+                Home
+              </Link>
+              <span>/</span>
+              <Link
+                href="/arenas"
+                className="hover:text-foreground transition-colors"
+              >
+                Arenas
+              </Link>
+              <span>/</span>
+              <span className="text-foreground">{location}</span>
+            </nav>
 
-          {/* Hero */}
-          <div className="mb-10">
-            <div className="flex items-center gap-2 mb-3 text-muted-foreground">
-              <MapPin className="h-4 w-4 shrink-0" />
-              <span className="text-sm">{location}</span>
+            {/* Hero */}
+            <div className="mb-10">
+              <div className="flex items-center gap-2 mb-3 text-muted-foreground">
+                <MapPin className="h-4 w-4 shrink-0" />
+                <span className="text-sm">{location}</span>
+              </div>
+              <h1 className="mb-4 text-page font-extrabold tracking-tight">
+                {cityName} NBA Game Day Guide
+              </h1>
+              <p className="text-muted-foreground text-lg leading-relaxed">
+                Everything you need for your {cityName} basketball trip: arena
+                tips, hotels we&apos;ve stayed in, food we&apos;ve tried, and
+                travel guides from real NBA fans.
+              </p>
             </div>
-            <h1 className="text-page font-bold mb-4">
-              {cityName} NBA Game Day Guide
-            </h1>
-            <p className="text-muted-foreground text-lg leading-relaxed">
-              Everything you need for your {cityName} basketball trip: arena
-              tips, hotels we&apos;ve stayed in, food we&apos;ve tried, and
-              travel guides from real NBA fans.
-            </p>
-          </div>
 
-          {/* ARENA SECTION */}
-          {hasArena && (
-            <section className="mb-12">
-              <SectionTitle
-                header={`${data.arenas.length > 1 ? 'The Arenas' : 'The Arena'}${visitedArena ? '' : ' (On Our List)'}`}
-                flush
-              />
-              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {data.arenas.map((arena) => (
-                  <Link
-                    key={arena._id}
-                    href={`/arena/${arena.slug}`}
-                    className="group relative flex flex-col overflow-hidden rounded-3xl border-[3px] border-border-bold bg-border-bold shadow-brutalist transition-all hover:scale-105 hover:-translate-y-1"
-                  >
-                    {arena.arenaImage?.asset?._ref && (
-                      <SanityImage
-                        image={arena.arenaImage}
-                        width={600}
-                        height={280}
-                        alt={arena.name || 'Arena'}
-                        className="h-48 w-full object-cover brightness-[0.85]"
-                        sizes="(max-width: 640px) 100vw, 50vw"
-                        loading="eager"
-                      />
-                    )}
-                    <div className="flex-1 bg-card p-4">
-                      {!arena.visited && (
-                        <span className="mb-2 inline-flex rounded-full border border-muted px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                          On Our Bucket List
+            {/* ARENA SECTION */}
+            {hasArena && (
+              <section className="mb-12">
+                <SectionTitle
+                  header={`${data.arenas.length > 1 ? 'The Arenas' : 'The Arena'}${visitedArena ? '' : ' (On Our List)'}`}
+                  flush
+                />
+                <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {data.arenas.map((arena) => (
+                    <Link
+                      key={arena._id}
+                      href={`/arena/${arena.slug}`}
+                      className="group relative flex flex-col overflow-hidden rounded-2xl bg-background"
+                    >
+                      {arena.arenaImage?.asset && (
+                        <SanityImage
+                          image={arena.arenaImage}
+                          width={600}
+                          height={280}
+                          alt={arena.name || 'Arena'}
+                          className="h-48 w-full object-cover"
+                          sizes="(max-width: 640px) 100vw, 50vw"
+                          loading="eager"
+                        />
+                      )}
+                      <div className="flex-1 p-5">
+                        {!arena.visited && (
+                          <span className="mb-2 inline-flex rounded-lg bg-white px-2.5 py-1 text-sm font-semibold">
+                            On our bucket list
+                          </span>
+                        )}
+                        {arena.visited && (
+                          <span className="mb-2 inline-flex rounded-lg bg-pastel-green px-2.5 py-1 text-sm font-semibold text-pastel-ink">
+                            Visited
+                          </span>
+                        )}
+                        <h2 className="text-lg font-bold">{arena.name}</h2>
+                        {arena.excerpt && (
+                          <p className="mt-1 text-sm text-muted-foreground line-clamp-2">
+                            {arena.excerpt}
+                          </p>
+                        )}
+                        <span
+                          className={`mt-3 inline-block font-bold ${pastelLink}`}
+                        >
+                          {arena.visited
+                            ? 'Read our review'
+                            : 'See what we know'}
                         </span>
-                      )}
-                      {arena.visited && (
-                        <span className="mb-2 inline-flex items-center gap-1 rounded-full bg-secondary/10 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-secondary">
-                          <Trophy className="h-3 w-3" /> Visited
-                        </span>
-                      )}
-                      <h2 className="text-lg font-bold group-hover:underline decoration-primary decoration-dashed">
-                        {arena.name}
-                      </h2>
-                      {arena.excerpt && (
-                        <p className="mt-1 text-sm text-muted-foreground line-clamp-2">
-                          {arena.excerpt}
-                        </p>
-                      )}
-                      <span className="mt-3 block text-sm font-semibold text-primary">
-                        {arena.visited
-                          ? 'Read our review →'
-                          : 'See what we know →'}
-                      </span>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          )}
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
 
-          {/* HOTELS SECTION */}
-          {hasHotels && (
-            <section className="mb-12">
-              <SectionTitle header="Where We Stayed" flush />
-              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {data.hotels.map((hotel) => (
-                  <ContentCard
-                    key={hotel._id}
-                    title={hotel.title || ''}
-                    slug={hotel.slug || ''}
-                    href={`/hotel/${hotel.slug}`}
-                    coverImage={hotel.coverImage}
-                    subtitle={hotel.seoExcerpt}
-                    badge={hotel.category || 'Hotel'}
-                    rating={hotel.rating}
-                  />
-                ))}
-              </div>
-              <Link
-                href="/hotels"
-                className="mt-4 inline-block text-sm font-semibold text-primary hover:underline"
-              >
-                See all hotel reviews →
-              </Link>
-            </section>
-          )}
+            {/* HOTELS SECTION */}
+            {hasHotels && (
+              <section className="mb-12">
+                <SectionTitle header="Where We Stayed" flush />
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {data.hotels.map((hotel) => (
+                    <ContentCard
+                      key={hotel._id}
+                      title={hotel.title || ''}
+                      slug={hotel.slug || ''}
+                      href={`/hotel/${hotel.slug}`}
+                      coverImage={hotel.coverImage}
+                      subtitle={hotel.seoExcerpt}
+                      badge={hotel.category || 'Hotel'}
+                      rating={hotel.rating}
+                    />
+                  ))}
+                </div>
+                <Link
+                  href="/hotels"
+                  className={`mt-5 inline-block font-bold ${pastelLink}`}
+                >
+                  See all hotel reviews
+                </Link>
+              </section>
+            )}
 
-          {/* FOOD SECTION */}
-          {hasFood && (
-            <section className="mb-12">
-              <SectionTitle header="Where We Ate" flush />
-              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {data.food.map((review) => (
-                  <ContentCard
-                    key={review._id}
-                    title={review.title || ''}
-                    slug={review.slug || ''}
-                    href={`/food/${review.slug}`}
-                    coverImage={review.coverImage}
-                    subtitle={review.seoExcerpt}
-                    badge={diningTypeLabel(review.diningType)}
-                    rating={review.rating}
-                  />
-                ))}
-              </div>
-              <Link
-                href="/food"
-                className="mt-4 inline-block text-sm font-semibold text-primary hover:underline"
-              >
-                See all food reviews →
-              </Link>
-            </section>
-          )}
+            {/* FOOD SECTION */}
+            {hasFood && (
+              <section className="mb-12">
+                <SectionTitle header="Where We Ate" flush />
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {data.food.map((review) => (
+                    <ContentCard
+                      key={review._id}
+                      title={review.title || ''}
+                      slug={review.slug || ''}
+                      href={`/food/${review.slug}`}
+                      coverImage={review.coverImage}
+                      subtitle={review.seoExcerpt}
+                      badge={diningTypeLabel(review.diningType)}
+                      rating={review.rating}
+                    />
+                  ))}
+                </div>
+                <Link
+                  href="/food"
+                  className={`mt-5 inline-block font-bold ${pastelLink}`}
+                >
+                  See all food reviews
+                </Link>
+              </section>
+            )}
 
-          {/* GUIDES SECTION */}
-          {hasGuides && (
-            <section className="mb-12">
-              <SectionTitle header="Travel Guides" flush />
-              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {data.guides.map((guide) => (
-                  <ContentCard
-                    key={guide._id}
-                    title={guide.title || ''}
-                    slug={guide.slug || ''}
-                    href={`/guide/${guide.slug}`}
-                    coverImage={guide.coverImage}
-                    subtitle={guide.summary}
-                    badge="Guide"
-                  />
-                ))}
-              </div>
-            </section>
-          )}
+            {/* GUIDES SECTION */}
+            {hasGuides && (
+              <section className="mb-12">
+                <SectionTitle header="Travel Guides" flush />
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {data.guides.map((guide) => (
+                    <ContentCard
+                      key={guide._id}
+                      title={guide.title || ''}
+                      slug={guide.slug || ''}
+                      href={`/guide/${guide.slug}`}
+                      coverImage={guide.coverImage}
+                      subtitle={guide.summary}
+                      badge="Guide"
+                    />
+                  ))}
+                </div>
+              </section>
+            )}
 
-          {/* Empty state */}
-          {!hasHotels && !hasFood && !hasGuides && (
-            <p className="text-muted-foreground">
-              More {cityName} content coming soon. Follow along as we add hotel
-              reviews, food guides, and more.
-            </p>
-          )}
-        </article>
+            {/* Empty state */}
+            {!hasHotels && !hasFood && !hasGuides && (
+              <p className="text-muted-foreground">
+                More {cityName} content coming soon. Follow along as we add
+                hotel reviews, food guides, and more.
+              </p>
+            )}
+          </article>
+        </div>
         <Footer />
       </Layout>
     </>

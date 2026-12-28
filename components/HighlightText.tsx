@@ -23,7 +23,10 @@ export default function HighlightText({
     <>
       {parts.map((part, i) =>
         i % 2 === 1 ? (
-          <mark key={i} className="rounded-sm bg-primary/15 text-inherit">
+          <mark
+            key={i}
+            className="rounded-sm bg-primary/15 text-inherit pastel:bg-pastel-butter"
+          >
             {part}
           </mark>
         ) : (
