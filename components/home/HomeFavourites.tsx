@@ -75,7 +75,7 @@ export default function HomeFavourites({
               className={`min-h-10.5 rounded-[10px] px-4 text-base font-bold transition-colors ${
                 t.id === active.id
                   ? 'bg-foreground text-white'
-                  : 'bg-white text-foreground hover:bg-pastel-butter'
+                  : 'bg-background text-foreground hover:bg-pastel-butter'
               }`}
             >
               {t.label}

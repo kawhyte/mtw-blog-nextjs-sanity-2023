@@ -1,3 +1,4 @@
+import { pastelArrow, pastelLink } from 'components/ui/pastel-styles'
 import {
   INSTAGRAM_POST_COUNT,
   type InstagramFeed,
@@ -129,8 +130,7 @@ export default function HomeInstagram() {
     : Array.from({ length: shape.length }, () => null)
   const start = posts ? active : 0
 
-  const arrowClass =
-    'flex h-10 w-10 items-center justify-center rounded-full border-2 border-border-bold bg-card text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
+  const arrowClass = `${pastelArrow} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`
 
   return (
     <section
@@ -155,7 +155,7 @@ export default function HomeInstagram() {
             href={PROFILE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="-my-3 whitespace-nowrap py-3 text-sm font-bold text-pink-700 hover:underline"
+            className={`-my-3 whitespace-nowrap py-3 font-bold ${pastelLink}`}
           >
             @mtwtravel <span aria-hidden="true">↗</span>
           </a>

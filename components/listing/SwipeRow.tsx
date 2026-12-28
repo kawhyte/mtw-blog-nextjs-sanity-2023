@@ -1,3 +1,4 @@
+import { pastelArrow, pastelLink } from 'components/ui/pastel-styles'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
 import { ReactNode, useCallback, useEffect, useRef, useState } from 'react'
@@ -70,7 +71,7 @@ export default function SwipeRow({
   }
 
   const arrowClass = pastel
-    ? 'flex h-10.5 w-10.5 items-center justify-center rounded-[10px] bg-white text-foreground transition-colors enabled:hover:bg-pastel-butter disabled:cursor-default disabled:opacity-45'
+    ? pastelArrow
     : 'flex h-10 w-10 items-center justify-center rounded-full border-2 bg-card transition-colors enabled:border-border-bold enabled:text-foreground enabled:hover:bg-muted disabled:cursor-default disabled:border-border disabled:text-muted-foreground/50'
 
   return (
@@ -112,9 +113,7 @@ export default function SwipeRow({
                 ? { target: '_blank', rel: 'noopener noreferrer' }
                 : {})}
               className={`-my-3 whitespace-nowrap py-3 font-bold ${
-                pastel
-                  ? 'text-base underline decoration-primary decoration-2 underline-offset-[5px] hover:text-primary'
-                  : 'text-sm text-pink-700 hover:underline'
+                pastel ? pastelLink : 'text-sm text-pink-700 hover:underline'
               }`}
             >
               {shortLinkLabel ? (

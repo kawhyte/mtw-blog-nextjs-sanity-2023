@@ -93,88 +93,92 @@ export default function IndexPage({
         </Head>
 
         <BlogHeader level={1} />
-        {/* First sections with the pastel look; the rest of the site follows */}
         <div className="theme-pastel bg-background text-foreground">
           <HomeHero arenas={heroArenas} quest={quest} />
           <div className="container mx-auto max-w-7xl px-4 md:px-6 py-7 md:py-10">
             <HomeQuickLinks counts={counts} />
           </div>
+        </div>
 
-          {hasFavourites && (
-            <div className="container mx-auto max-w-7xl px-4 pb-10 pt-5 md:px-6 md:pb-16 md:pt-6">
+        {/* White from here down, so the rankings don't read as part of the hero */}
+        <div className="theme-pastel bg-white text-foreground">
+          <div className="container mx-auto flex max-w-7xl flex-col gap-12 px-4 pt-12 md:gap-16 md:px-6 md:pt-16">
+            {hasFavourites && (
               <HomeFavourites
                 arenas={favouriteArenas}
                 hotels={favouriteHotels}
                 food={favouriteFood}
               />
-            </div>
-          )}
-        </div>
+            )}
 
-        <div className="container mx-auto flex max-w-7xl flex-col gap-12 px-4 pt-12 md:gap-16 md:px-6 md:pt-16">
-          {latestArenas.length > 0 && (
-            <SwipeRow
-              roomy
-              title="Latest arena visits"
-              subtitle="Our newest reviews from the quest."
-              linkLabel={`All ${counts.arenas} arenas`}
-              shortLinkLabel={`All ${counts.arenas}`}
-              linkHref="/arenas"
-            >
-              {latestArenas.map((arena) => (
-                <ListingCard
-                  key={arena._id}
-                  item={arena}
-                  href={`/arena/${arena.slug}`}
-                  meta={[arena.location, month(arena.date)]
-                    .filter(Boolean)
-                    .join(' · ')}
-                  showMonth={false}
-                  inRow
-                  roomy
-                />
-              ))}
-            </SwipeRow>
-          )}
+            {latestArenas.length > 0 && (
+              <SwipeRow
+                roomy
+                pastel
+                title="Latest arena visits"
+                subtitle="Our newest reviews from the quest."
+                linkLabel={`All ${counts.arenas} arenas`}
+                shortLinkLabel={`All ${counts.arenas}`}
+                linkHref="/arenas"
+              >
+                {latestArenas.map((arena) => (
+                  <ListingCard
+                    key={arena._id}
+                    item={arena}
+                    href={`/arena/${arena.slug}`}
+                    meta={[arena.location, month(arena.date)]
+                      .filter(Boolean)
+                      .join(' · ')}
+                    showMonth={false}
+                    inRow
+                    roomy
+                    pastel
+                  />
+                ))}
+              </SwipeRow>
+            )}
 
-          {fresh.length > 0 && (
-            <SwipeRow
-              roomy
-              id="fresh"
-              title="Fresh from the road"
-              subtitle="New hotel, food, cruise and guide posts."
-            >
-              {fresh.map(({ kind, item, readMinutes }) => (
-                <ListingCard
-                  key={item._id}
-                  item={item}
-                  href={`${FRESH[kind].path}/${item.slug}`}
-                  meta={[FRESH[kind].label, item.location]
-                    .filter(Boolean)
-                    .join(' · ')}
-                  detail={
-                    kind === 'guide'
-                      ? [`${readMinutes} min read`, month(item.date)]
-                          .filter(Boolean)
-                          .join(' · ')
-                      : undefined
-                  }
-                  inRow
-                  roomy
-                />
-              ))}
-            </SwipeRow>
-          )}
+            {fresh.length > 0 && (
+              <SwipeRow
+                roomy
+                pastel
+                id="fresh"
+                title="Fresh from the road"
+                subtitle="New hotel, food, cruise and guide posts."
+              >
+                {fresh.map(({ kind, item, readMinutes }) => (
+                  <ListingCard
+                    key={item._id}
+                    item={item}
+                    href={`${FRESH[kind].path}/${item.slug}`}
+                    meta={[FRESH[kind].label, item.location]
+                      .filter(Boolean)
+                      .join(' · ')}
+                    detail={
+                      kind === 'guide'
+                        ? [`${readMinutes} min read`, month(item.date)]
+                            .filter(Boolean)
+                            .join(' · ')
+                        : undefined
+                    }
+                    inRow
+                    roomy
+                    pastel
+                  />
+                ))}
+              </SwipeRow>
+            )}
 
-          <HomeAboutGear gear={gear} gearCount={counts.gear} />
+            <HomeAboutGear gear={gear} gearCount={counts.gear} />
 
-          <HomeVideos
-            videos={youtubeVideos}
-            shorts={youtubeShorts}
-            featuredVideo={settings?.featuredVideo}
-          />
+            <HomeVideos
+              videos={youtubeVideos}
+              shorts={youtubeShorts}
+              featuredVideo={settings?.featuredVideo}
+            />
 
-          {showInstagram && <HomeInstagram />}
+            {showInstagram && <HomeInstagram />}
+          </div>
         </div>
       </Layout>
       <Footer />

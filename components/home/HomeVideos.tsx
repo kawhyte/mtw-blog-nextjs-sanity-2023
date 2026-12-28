@@ -116,6 +116,7 @@ export default function HomeVideos({
     <>
       <SwipeRow
         roomy
+        pastel
         title="Watch us on YouTube"
         subtitle="Walking tours, arena visits and trip highlights."
         linkLabel="Our channel"
@@ -130,6 +131,7 @@ export default function HomeVideos({
       {shorts.length > 0 && (
         <SwipeRow
           roomy
+          pastel
           title="Latest Shorts"
           subtitle="Quick looks at arenas, food and hotels."
           linkLabel="All Shorts"
