@@ -30,7 +30,7 @@ export default function QuickBiteRanking({
     .map(({ dish }) => dish)
 
   return (
-    <section className="mb-10">
+    <section>
       <SectionTitle header="Our ranking" flush />
       <ol className="flex flex-col gap-4">
         {ranked.map((dish, i) => {
@@ -40,16 +40,16 @@ export default function QuickBiteRanking({
           return (
             <li
               key={dish._key ?? i}
-              className="flex items-start gap-4 rounded-2xl border-2 border-border p-3"
+              className="flex items-start gap-4 rounded-2xl bg-background p-4"
             >
               <span
-                className="font-heading-family flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-foreground text-base font-extrabold text-background"
+                className={`flex h-10.5 min-w-10.5 shrink-0 items-center justify-center rounded-[10px] px-2 text-xl font-bold leading-none tracking-tight text-foreground ${i === 0 ? 'bg-pastel-butter' : 'bg-white'}`}
                 aria-label={`Number ${i + 1}`}
               >
-                {i + 1}
+                #{i + 1}
               </span>
               {dish.asset && (
-                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border-2 border-border-bold bg-border-bold sm:h-24 sm:w-24">
+                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-white sm:h-24 sm:w-24">
                   <SanityImage
                     image={dish}
                     width={240}
@@ -68,7 +68,7 @@ export default function QuickBiteRanking({
                     </span>
                   )}
                   {chefsKiss && (
-                    <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-bold text-foreground">
+                    <span className="rounded-md bg-white px-2 py-0.5 text-sm font-bold text-foreground">
                       Chef’s kiss
                     </span>
                   )}

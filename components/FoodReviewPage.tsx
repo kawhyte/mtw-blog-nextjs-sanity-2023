@@ -9,7 +9,6 @@ import { formatDate } from 'components/PostDate'
 import PostPageHead from 'components/PostPageHead'
 import PostTitle from 'components/PostTitle'
 import ProConList from 'components/ProConList'
-import SectionTitle from 'components/SectionTitle'
 import VideoPlayer from 'components/Youtube'
 import { usePhotoGallery } from 'hooks/usePhotoGallery'
 import { calculateRating } from 'lib/calculateRating'
@@ -37,7 +36,6 @@ import {
   Sparkles,
   SprayCan,
   Star,
-  Tag,
   Timer,
   Utensils,
 } from 'lucide-react'
@@ -58,7 +56,6 @@ import RevisitStories from './review/RevisitStories'
 import ReviewRating from './ReviewRating'
 import ReviewStructuredData from './ReviewStructuredData'
 import RevisitTimeline from './RevisitTimeline'
-import { Section } from './ui/Section'
 
 export interface FoodReviewPageProps {
   preview?: boolean
@@ -70,8 +67,8 @@ export interface FoodReviewPageProps {
 }
 
 const FOOD_RATING_LABELS: Record<string, string> = {
-  Flavor_and_Taste: 'Flavor & Taste',
-  Food_Value: 'Food Value',
+  Flavor_and_Taste: 'Flavor & taste',
+  Food_Value: 'Food value',
   Restaurant_Service: 'Service',
   Memorability: 'Atmosphere',
   Presentation_on_Plate: 'Presentation',
@@ -80,8 +77,8 @@ const FOOD_RATING_LABELS: Record<string, string> = {
 }
 
 const TAKEOUT_RATING_LABELS: Record<string, string> = {
-  tasteAndFlavor: 'Taste & Flavor',
-  foodValue: 'Food Value',
+  tasteAndFlavor: 'Taste & flavor',
+  foodValue: 'Food value',
   overallSatisfaction: 'Satisfaction',
   presentation: 'Presentation',
   packaging: 'Packaging',
@@ -91,7 +88,7 @@ const TAKEOUT_RATING_LABELS: Record<string, string> = {
 const QUICKBITE_RATING_LABELS: Record<string, string> = {
   flavor: 'Flavor',
   value: 'Value',
-  getAgain: 'Would Get Again',
+  getAgain: 'Would get again',
   waitTime: 'Wait',
 }
 
@@ -284,147 +281,152 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
       <Layout preview={preview} loading={loading}>
         <BlogHeader title={title} level={2} />
 
-        <article className="container mx-auto max-w-7xl px-4 pb-28 pt-6 md:px-6 md:pt-10 xl:pb-12">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-sm text-muted-foreground mb-6 flex-wrap"
-          >
-            <Link href="/" className="hover:text-foreground transition-colors">
-              Home
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 shrink-0" />
-            <Link
-              href="/food"
-              className="hover:text-foreground transition-colors"
+        <div className="theme-pastel bg-white text-foreground">
+          <article className="container mx-auto max-w-7xl px-4 pb-28 pt-6 md:px-6 md:pt-10 xl:pb-12">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-1.5 text-sm text-muted-foreground mb-6 flex-wrap"
             >
-              Food Reviews
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 shrink-0" />
-            <span className="text-foreground line-clamp-1">
-              {foodReview.title}
-            </span>
-          </nav>
+              <Link
+                href="/"
+                className="hover:text-foreground transition-colors"
+              >
+                Home
+              </Link>
+              <ChevronRight className="h-3.5 w-3.5 shrink-0" />
+              <Link
+                href="/food"
+                className="hover:text-foreground transition-colors"
+              >
+                Food Reviews
+              </Link>
+              <ChevronRight className="h-3.5 w-3.5 shrink-0" />
+              <span className="text-foreground line-clamp-1">
+                {foodReview.title}
+              </span>
+            </nav>
 
-          {/* Same layout as the hotel review: photos and the review on the
+            {/* Same layout as the hotel review: photos and the review on the
               right; the summary panel sticks in the left column on large
               screens. On phones the DOM order is photos → panel → review. */}
-          <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[340px_minmax(0,1fr)] xl:gap-10">
-            {galleryImages.length > 0 && (
-              <div className="min-w-0 xl:col-start-2 xl:row-start-1">
-                <HeroPhotoGallery
-                  images={heroImages}
-                  onShowAllPhotos={openAllPhotos}
-                  bare
-                />
-              </div>
-            )}
-
-            <aside className="self-start xl:sticky xl:top-24 xl:col-start-1 xl:row-span-2 xl:row-start-1">
-              <ReviewSummaryPanel
-                title={reviewTitle}
-                placeName={placeName}
-                location={foodReview.location}
-                score={
-                  overall
-                    ? {
-                        displayRating: overall.displayRating,
-                        textRating: overall.textRating,
-                      }
-                    : undefined
-                }
-                chips={chips}
-                footnote={
-                  bestDish ? (
-                    <>
-                      <span className="font-bold text-primary">
-                        Must order:{' '}
-                      </span>
-                      {bestDish.name!.trim()}
-                      {dishPrice(bestDish) ? ` · ${dishPrice(bestDish)}` : ''}
-                    </>
-                  ) : undefined
-                }
-                revisit={revisitSummary(
-                  foodReview.revisits,
-                  originalRatingResult?.displayRating,
-                  overall?.displayRating,
-                )}
-                arenasInCity={arenasInCity}
-                cityGuideHref={
-                  arenasInCity[0]?.location
-                    ? `/city/${locationToSlug(arenasInCity[0].location)}`
-                    : undefined
-                }
-              />
-            </aside>
-
-            <div className="min-w-0 xl:col-start-2 xl:row-start-2">
-              {/* Restaurant Summary hidden, excerpt2 not rendered to avoid duplicate content SEO issues */}
-              {verdictText && (
-                <section className="mb-8 flex flex-col gap-3">
-                  <span className="text-xs font-bold tracking-[0.14em] text-primary">
-                    OUR TAKE
-                  </span>
-                  <p
-                    className={`font-heading-family font-extrabold leading-tight text-foreground ${
-                      foodReview.verdictHeadline
-                        ? 'text-section md:text-page'
-                        : 'text-title'
-                    }`}
-                  >
-                    {verdictText}
-                  </p>
-                </section>
+            <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[340px_minmax(0,1fr)] xl:gap-10">
+              {galleryImages.length > 0 && (
+                <div className="min-w-0 xl:col-start-2 xl:row-start-1">
+                  <HeroPhotoGallery
+                    images={heroImages}
+                    onShowAllPhotos={openAllPhotos}
+                    bare
+                  />
+                </div>
               )}
 
-              {/* Quick bites lead with what we ate, ranked */}
-              {isQuickBite && <QuickBiteRanking dishes={dishes} />}
-
-              {effectiveRating && (
-                <ReviewRating
-                  ratings={effectiveRating}
-                  ratingIcons={currentRatingIcons}
-                  labels={labelMap}
-                  title="Ratings at a glance"
-                  reviewType="food"
-                  variant="glance"
-                  firstVisitRatings={
-                    baseRating as Record<string, number | undefined> | undefined
+              <aside className="self-start xl:sticky xl:top-24 xl:col-start-1 xl:row-span-2 xl:row-start-1">
+                <ReviewSummaryPanel
+                  title={reviewTitle}
+                  placeName={placeName}
+                  location={foodReview.location}
+                  score={
+                    overall
+                      ? {
+                          displayRating: overall.displayRating,
+                          textRating: overall.textRating,
+                        }
+                      : undefined
                   }
-                  firstVisitLabel="First visit"
+                  chips={chips}
+                  footnote={
+                    bestDish ? (
+                      <>
+                        <span className="font-bold text-foreground">
+                          Must order:{' '}
+                        </span>
+                        {bestDish.name!.trim()}
+                        {dishPrice(bestDish) ? ` · ${dishPrice(bestDish)}` : ''}
+                      </>
+                    ) : undefined
+                  }
+                  revisit={revisitSummary(
+                    foodReview.revisits,
+                    originalRatingResult?.displayRating,
+                    overall?.displayRating,
+                  )}
+                  arenasInCity={arenasInCity}
+                  cityGuideHref={
+                    arenasInCity[0]?.location
+                      ? `/city/${locationToSlug(arenasInCity[0].location)}`
+                      : undefined
+                  }
                 />
-              )}
+              </aside>
 
-              {timelineEntries.length > 0 &&
-                originalRatingResult &&
-                foodReview.date && (
-                  <Section spacing="tight" as="div">
-                    <RevisitTimeline
-                      originalDate={foodReview.date}
-                      originalDisplayRating={originalRatingResult.displayRating}
-                      originalTextRating={originalRatingResult.textRating}
-                      originalColor={originalRatingResult.color ?? '#6B7280'}
-                      entries={timelineEntries}
-                    />
-                  </Section>
+              <div className="flex min-w-0 flex-col gap-12 xl:col-start-2 xl:row-start-2 md:gap-16 [&>aside]:my-0 [&>section]:my-0 [&_.container]:px-0">
+                {/* Restaurant Summary hidden, excerpt2 not rendered to avoid duplicate content SEO issues */}
+                {verdictText && (
+                  <section className="flex flex-col gap-3">
+                    <span className="text-base text-muted-foreground">
+                      Our take
+                    </span>
+                    <p
+                      className={`font-heading-family font-extrabold leading-tight text-foreground ${
+                        foodReview.verdictHeadline
+                          ? 'text-title md:text-section'
+                          : 'text-title'
+                      }`}
+                    >
+                      {verdictText}
+                    </p>
+                  </section>
                 )}
 
-              <ProConList
-                positives={foodReview.positives}
-                negatives={foodReview.negatives}
-                verdict2={foodReview.verdict}
-                layout="verdictFirst"
-              />
+                {/* Quick bites lead with what we ate, ranked */}
+                {isQuickBite && <QuickBiteRanking dishes={dishes} />}
 
-              {/* The tip card has its own margin (same 40px gap as the
-                  sections around it), no extra wrapper */}
-              <HelpfulTip tip={foodReview.tip} />
+                {effectiveRating && (
+                  <ReviewRating
+                    ratings={effectiveRating}
+                    ratingIcons={currentRatingIcons}
+                    labels={labelMap}
+                    title="Ratings at a glance"
+                    reviewType="food"
+                    variant="glance"
+                    firstVisitRatings={
+                      baseRating as
+                        Record<string, number | undefined> | undefined
+                    }
+                    firstVisitLabel="First visit"
+                  />
+                )}
 
-              {!isQuickBite && dishes.length > 0 && (
-                <section className="my-10">
-                  <SectionTitle header="What we ordered" flush />
+                {timelineEntries.length > 0 &&
+                  originalRatingResult &&
+                  foodReview.date && (
+                    <div>
+                      <RevisitTimeline
+                        originalDate={foodReview.date}
+                        originalDisplayRating={
+                          originalRatingResult.displayRating
+                        }
+                        originalTextRating={originalRatingResult.textRating}
+                        originalColor={originalRatingResult.color ?? '#6B7280'}
+                        entries={timelineEntries}
+                      />
+                    </div>
+                  )}
+
+                <ProConList
+                  positives={foodReview.positives}
+                  negatives={foodReview.negatives}
+                  verdict2={foodReview.verdict}
+                  layout="verdictFirst"
+                />
+
+                <HelpfulTip tip={foodReview.tip} />
+
+                {!isQuickBite && dishes.length > 0 && (
                   <SwipeRow
-                    title={`${dishes.length} ${
+                    pastel
+                    title="What we ordered"
+                    subtitle={`${dishes.length} ${
                       dishes.length === 1 ? 'dish' : 'dishes'
                     } & drinks`}
                   >
@@ -432,80 +434,81 @@ function FoodReviewPageContent(props: FoodReviewPageProps) {
                       <DishCard key={dish._key ?? i} dish={dish} />
                     ))}
                   </SwipeRow>
-                </section>
-              )}
+                )}
 
-              {/* Skip the article block when there's no write-up, so it
+                {/* Skip the article block when there's no write-up, so it
                   doesn't leave an empty gap */}
-              {foodReview.content && foodReview.content.length > 0 && (
-                <Section spacing="tight" as="div">
-                  <PostBody content={foodReview.content} />
-                </Section>
-              )}
+                {foodReview.content && foodReview.content.length > 0 && (
+                  <div>
+                    <PostBody content={foodReview.content} flush />
+                  </div>
+                )}
 
-              {/* Full revisit write-ups; Visit History links down here */}
-              {timelineEntries.length > 0 && originalRatingResult && (
-                <Section spacing="tight" as="div">
-                  <RevisitStories
-                    entries={timelineEntries}
-                    originalDisplayRating={originalRatingResult.displayRating}
-                    onOpenPhotos={openVisitPhotos}
-                    originalDate={foodReview.date}
-                  />
-                </Section>
-              )}
+                {/* Full revisit write-ups; Visit History links down here */}
+                {timelineEntries.length > 0 && originalRatingResult && (
+                  <div>
+                    <RevisitStories
+                      entries={timelineEntries}
+                      originalDisplayRating={originalRatingResult.displayRating}
+                      onOpenPhotos={openVisitPhotos}
+                      originalDate={foodReview.date}
+                    />
+                  </div>
+                )}
 
-              {foodReview.tags && foodReview.tags.length > 0 && (
-                <div className="mt-2 flex flex-wrap items-center gap-2 border-t-2 border-border pt-5">
-                  <span className="mr-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">
-                    <Tag className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    Tagged
-                  </span>
-                  {/* Each tag opens search results for it (search matches tags) */}
-                  {foodReview.tags.map((tag) => (
-                    <Link
-                      key={tag}
-                      href={`/search?q=${encodeURIComponent(tag)}`}
-                      className="inline-flex min-h-9 items-center rounded-full border-2 border-border bg-card px-3 text-sm font-medium capitalize text-foreground transition-colors hover:border-primary hover:text-primary"
-                    >
-                      {tag}
-                    </Link>
-                  ))}
-                </div>
-              )}
+                {foodReview.tags && foodReview.tags.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="mr-1 text-base text-muted-foreground">
+                      Tagged
+                    </span>
+                    {/* Each tag opens search results for it (search matches tags) */}
+                    {foodReview.tags.map((tag) => (
+                      <Link
+                        key={tag}
+                        href={`/search?q=${encodeURIComponent(tag)}`}
+                        className="inline-flex min-h-11 items-center rounded-[10px] bg-background px-4 text-base font-bold capitalize text-foreground transition-colors hover:bg-pastel-butter"
+                      >
+                        {tag}
+                      </Link>
+                    ))}
+                  </div>
+                )}
 
-              <NearestArenaLink arena={foodReview.nearestArena} flush />
+                <NearestArenaLink arena={foodReview.nearestArena} flush />
 
-              {foodReview.youtube && (
-                <Section spacing="tight" as="div">
-                  <VideoPlayer
-                    url={foodReview.youtube}
-                    videoName={`${foodReview.title} video`}
-                    documentDate={foodReview.date}
-                    videoDescription={
-                      foodReview.seoExcerpt ||
-                      `Our review of ${foodReview.title} in ${foodReview.location}.`
-                    }
-                  />
-                </Section>
-              )}
-
-              {(galleryImages.length > 0 || visitPhotoGroups.length > 0) && (
-                <ImageGallery
-                  images={galleryImages}
-                  visitGroups={visitPhotoGroups}
-                  visitFilter={galleryVisit}
-                  onVisitFilterChange={setGalleryVisit}
-                  isOpen={isOpen}
-                  openModal={openModal}
-                  closeModal={closeModal}
-                  showInlineGrid={false}
-                />
-              )}
+                {foodReview.youtube && (
+                  <div>
+                    <VideoPlayer
+                      url={foodReview.youtube}
+                      videoName={`${foodReview.title} video`}
+                      documentDate={foodReview.date}
+                      videoDescription={
+                        foodReview.seoExcerpt ||
+                        `Our review of ${foodReview.title} in ${foodReview.location}.`
+                      }
+                    />
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-        </article>
-        <ReviewActionBar placeName={placeName} location={foodReview.location} />
+            {(galleryImages.length > 0 || visitPhotoGroups.length > 0) && (
+              <ImageGallery
+                images={galleryImages}
+                visitGroups={visitPhotoGroups}
+                visitFilter={galleryVisit}
+                onVisitFilterChange={setGalleryVisit}
+                isOpen={isOpen}
+                openModal={openModal}
+                closeModal={closeModal}
+                showInlineGrid={false}
+              />
+            )}
+          </article>
+          <ReviewActionBar
+            placeName={placeName}
+            location={foodReview.location}
+          />
+        </div>
         <Footer />
       </Layout>
     </div>
