@@ -16,6 +16,7 @@ import {
   Pill,
   ScoreCircle,
   SectionVideos,
+  toneIcon,
 } from './parts'
 
 type Filter = 'all' | 'extra' | 'included' | 'cabin-perk'
@@ -140,7 +141,7 @@ export default function CruiseDining({ review }: { review: CruiseReview }) {
               ? 'Included in the fare unless a price is shown.'
               : 'Included in the fare.'}
           </p>
-          <div className="mt-4 grid items-start gap-2.5 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
+          <div className="mt-4 grid items-start gap-2.5 md:grid-cols-2 md:gap-x-10 md:gap-y-6 lg:grid-cols-3">
             {everyday.map((v) => (
               <FoldCard
                 key={v._key}
@@ -183,7 +184,10 @@ export default function CruiseDining({ review }: { review: CruiseReview }) {
 
       {!!review.diningWatchOuts?.length && (
         <Card tone="red">
-          <CardTitle>Dining watch-outs</CardTitle>
+          <CardTitle>
+            {toneIcon('red')}
+            Dining watch-outs
+          </CardTitle>
           <Bullets items={review.diningWatchOuts} />
         </Card>
       )}
@@ -206,7 +210,7 @@ function costLabel(v: CruiseDiningVenue, cabin?: string) {
   return 'Included'
 }
 
-/** Two stacked columns, so a tall open card leaves no gap beside it */
+/** Rows of two, read left to right, so pairs line up and nothing is left hanging */
 function VenueCards({
   venues,
   cabin,
@@ -215,12 +219,16 @@ function VenueCards({
   cabin?: string
 }) {
   return (
-    <div className="mt-4 gap-6 md:columns-2">
-      {venues.map((v) => (
-        <div key={v._key} className="mb-2.5 break-inside-avoid md:mb-6">
-          <VenueCard venue={v} cabin={cabin} />
-        </div>
-      ))}
+    <div className="mt-4 grid items-start gap-2.5 md:grid-cols-2 md:gap-6">
+      {venues.map((v, i) => {
+        // An odd one out spans the row as a side-by-side card, so no gap
+        const wide = venues.length % 2 === 1 && i === venues.length - 1
+        return (
+          <div key={v._key} className={`min-w-0 ${wide ? 'md:col-span-2' : ''}`}>
+            <VenueCard venue={v} cabin={cabin} wide={wide} />
+          </div>
+        )
+      })}
     </div>
   )
 }
@@ -236,9 +244,12 @@ function dishCount(dishes: NonNullable<CruiseDiningVenue['dishes']>) {
 function VenueCard({
   venue: v,
   cabin,
+  wide = false,
 }: {
   venue: CruiseDiningVenue
   cabin?: string
+  /** Tablets up: photo on the left, text on the right, across the full row */
+  wide?: boolean
 }) {
   const [open, setOpen] = useState(false)
   // Phones list the restaurants as short rows; tapping one opens its card
@@ -298,12 +309,14 @@ function VenueCard({
       </h4>
       <div
         id={`venue-${v._key}`}
-        className={`md:block ${expanded ? '' : 'hidden'}`}
+        className={`${wide && hero ? 'md:grid md:grid-cols-2' : 'md:block'} ${expanded ? '' : 'hidden'}`}
       >
         {hero && (
           // Whole photo, never cropped: phone shots are mostly portrait, so a
           // blurred copy fills the sides instead of zooming into the plate
-          <div className="relative h-[300px] overflow-hidden bg-muted md:h-[380px]">
+          <div
+            className={`relative h-[300px] overflow-hidden bg-muted md:h-[380px] ${wide ? 'md:h-full md:min-h-[380px]' : ''}`}
+          >
             {/* Blur lives on the wrapper so SanityImage's load fade can't undo it */}
             <div
               aria-hidden="true"
