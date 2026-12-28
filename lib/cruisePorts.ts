@@ -4,6 +4,8 @@
 
 export interface CruisePort {
   name: string
+  /** Only the US and Canada need it: see lib/countrySearch.ts */
+  country?: 'US' | 'CA'
   airports: string[]
   terminals?: string[]
 }
@@ -11,23 +13,27 @@ export interface CruisePort {
 export const CRUISE_PORTS: CruisePort[] = [
   {
     name: 'Los Angeles (San Pedro)',
+    country: 'US',
     airports: ['Los Angeles (LAX)', 'Long Beach (LGB)', 'Orange County (SNA)', 'Burbank (BUR)'],
     terminals: ['World Cruise Center (Berths 91 to 93)'],
   },
   {
     name: 'Long Beach',
+    country: 'US',
     airports: ['Long Beach (LGB)', 'Los Angeles (LAX)', 'Orange County (SNA)'],
     terminals: ['Long Beach Cruise Terminal'],
   },
-  { name: 'San Diego', airports: ['San Diego (SAN)'] },
+  { name: 'San Diego', country: 'US', airports: ['San Diego (SAN)'] },
   {
     name: 'Seattle',
+    country: 'US',
     airports: ['Seattle Tacoma (SEA)'],
     terminals: ['Pier 66 (Bell Street)', 'Pier 91 (Smith Cove)'],
   },
-  { name: 'Vancouver', airports: ['Vancouver (YVR)'], terminals: ['Canada Place'] },
+  { name: 'Vancouver', country: 'CA', airports: ['Vancouver (YVR)'], terminals: ['Canada Place'] },
   {
     name: 'Miami',
+    country: 'US',
     airports: ['Miami (MIA)', 'Fort Lauderdale (FLL)'],
     terminals: [
       'Terminal A', 'Terminal AA', 'Terminal B', 'Terminal C', 'Terminal D', 'Terminal E',
@@ -36,6 +42,7 @@ export const CRUISE_PORTS: CruisePort[] = [
   },
   {
     name: 'Fort Lauderdale (Port Everglades)',
+    country: 'US',
     airports: ['Fort Lauderdale (FLL)', 'Miami (MIA)'],
     terminals: [
       'Terminal 2', 'Terminal 4', 'Terminal 18', 'Terminal 19', 'Terminal 21',
@@ -44,27 +51,30 @@ export const CRUISE_PORTS: CruisePort[] = [
   },
   {
     name: 'Port Canaveral (Orlando)',
+    country: 'US',
     airports: ['Orlando (MCO)', 'Melbourne (MLB)', 'Orlando Sanford (SFB)'],
     terminals: ['Terminal 1', 'Terminal 3', 'Terminal 5', 'Terminal 6', 'Terminal 8', 'Terminal 10'],
   },
-  { name: 'Tampa', airports: ['Tampa (TPA)'] },
+  { name: 'Tampa', country: 'US', airports: ['Tampa (TPA)'] },
   {
     name: 'Galveston',
+    country: 'US',
     airports: ['Houston Hobby (HOU)', 'Houston Bush (IAH)'],
     terminals: ['Terminal 10', 'Terminal 16', 'Terminal 25'],
   },
-  { name: 'New Orleans', airports: ['New Orleans (MSY)'] },
-  { name: 'Mobile', airports: ['Mobile (MOB)', 'Pensacola (PNS)'] },
-  { name: 'Baltimore', airports: ['Baltimore (BWI)'] },
+  { name: 'New Orleans', country: 'US', airports: ['New Orleans (MSY)'] },
+  { name: 'Mobile', country: 'US', airports: ['Mobile (MOB)', 'Pensacola (PNS)'] },
+  { name: 'Baltimore', country: 'US', airports: ['Baltimore (BWI)'] },
   {
     name: 'New York (Manhattan)',
+    country: 'US',
     airports: ['LaGuardia (LGA)', 'New York JFK (JFK)', 'Newark (EWR)'],
   },
-  { name: 'New York (Brooklyn)', airports: ['New York JFK (JFK)', 'LaGuardia (LGA)', 'Newark (EWR)'] },
-  { name: 'Cape Liberty (Bayonne)', airports: ['Newark (EWR)', 'New York JFK (JFK)', 'LaGuardia (LGA)'] },
-  { name: 'Boston', airports: ['Boston (BOS)'] },
-  { name: 'San Juan', airports: ['San Juan (SJU)'] },
-  { name: 'Honolulu', airports: ['Honolulu (HNL)'] },
+  { name: 'New York (Brooklyn)', country: 'US', airports: ['New York JFK (JFK)', 'LaGuardia (LGA)', 'Newark (EWR)'] },
+  { name: 'Cape Liberty (Bayonne)', country: 'US', airports: ['Newark (EWR)', 'New York JFK (JFK)', 'LaGuardia (LGA)'] },
+  { name: 'Boston', country: 'US', airports: ['Boston (BOS)'] },
+  { name: 'San Juan', country: 'US', airports: ['San Juan (SJU)'] },
+  { name: 'Honolulu', country: 'US', airports: ['Honolulu (HNL)'] },
   { name: 'Barcelona', airports: ['Barcelona (BCN)'] },
   { name: 'Civitavecchia (Rome)', airports: ['Rome Fiumicino (FCO)'] },
   { name: 'Southampton', airports: ['London Heathrow (LHR)', 'Southampton (SOU)'] },

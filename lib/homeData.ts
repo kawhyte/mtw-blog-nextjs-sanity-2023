@@ -18,7 +18,7 @@ export interface HomeArena extends ListingItem {
 
 export type FreshKind = 'hotel' | 'food' | 'guide' | 'cruise'
 
-/** One of the newest posts for "Fresh from the road" */
+/** One of the latest visits for "Fresh from the road" */
 export interface FreshItem {
   kind: FreshKind
   item: ListingItem
@@ -160,19 +160,17 @@ export function questProgress(
   }
 }
 
-/** The newest hotel, food, cruise and guide posts, newest first */
+/**
+ * Our latest trips as hotel, food, cruise and guide cards, newest visit first:
+ * the same date the card shows (the sailing for a cruise, the guide's own date)
+ */
 export function freshFromTheRoad(
   hotels: ListingItem[],
   food: ListingItem[],
   guides: GuideListingItem[],
   cruises: CruiseListingItem[],
-  limit = 8,
+  limit = 12,
 ): FreshItem[] {
-  // Only the latest sailing: cruise reviews get edited for months, and the
-  // older ones would keep jumping back into the row
-  const cruise = [...cruises].sort((a, b) =>
-    (b.date ?? '').localeCompare(a.date ?? ''),
-  )[0]
   const all: FreshItem[] = [
     ...hotels.map((item) => ({
       kind: 'hotel' as const,
@@ -180,9 +178,11 @@ export function freshFromTheRoad(
       readMinutes: null,
     })),
     ...food.map((item) => ({ kind: 'food' as const, item, readMinutes: null })),
-    ...(cruise
-      ? [{ kind: 'cruise' as const, item: cruise, readMinutes: null }]
-      : []),
+    ...cruises.map((item) => ({
+      kind: 'cruise' as const,
+      item,
+      readMinutes: null,
+    })),
     ...guides.map((guide) => ({
       kind: 'guide' as const,
       item: {
@@ -198,11 +198,9 @@ export function freshFromTheRoad(
       readMinutes: guide.readMinutes,
     })),
   ]
-  // A cruise card's date is its sailing, often months before the review goes
-  // up, so it takes its place by when it was posted instead
-  const newest = ({ kind, item }: FreshItem) =>
-    (kind === 'cruise' && cruise?.postedAt) || item.date || ''
-  return all.sort((a, b) => newest(b).localeCompare(newest(a))).slice(0, limit)
+  return all
+    .sort((a, b) => (b.item.date ?? '').localeCompare(a.item.date ?? ''))
+    .slice(0, limit)
 }
 
 export const toHomeGear = (gear: Essential[], limit = 4): HomeGear[] =>

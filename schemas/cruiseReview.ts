@@ -835,7 +835,7 @@ export default defineType({
             }),
             defineField({ name: 'amount', title: 'Amount Paid ($, all guests)', type: 'number', validation: (rule) => rule.required().min(0) }),
             defineField({ name: 'regularPrice', title: 'Regular Price ($, optional)', type: 'number', description: 'Fill in if you bought on sale, so readers see the saving.' }),
-            defineField({ name: 'bookedWhen', title: 'Booked', type: 'string', options: { list: BOOKED_WHEN_OPTIONS, layout: 'radio' } }),
+            defineField({ name: 'bookedWhen', title: 'Booked', type: 'string', description: 'For our records, not shown on the site.', options: { list: BOOKED_WHEN_OPTIONS, layout: 'radio' } }),
             defineField({ name: 'includesGratuity', title: 'Includes 18% gratuity?', type: 'boolean' }),
             defineField({ name: 'worthIt', title: 'Worth It?', type: 'string', options: { list: WORTH_IT_OPTIONS, layout: 'radio' } }),
             defineField({ name: 'note', title: 'Note', type: 'string' }),

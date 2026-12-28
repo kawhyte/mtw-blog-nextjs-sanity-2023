@@ -9,7 +9,6 @@ import VideoPlayer from 'components/Youtube'
 import {
   BED,
   BED_OUTLETS,
-  BOOKED_WHEN,
   CROWD,
   CROWD_AGE,
   cruiseCost,
@@ -403,15 +402,8 @@ export function CostSection({ review }: Props) {
                     key={item._key}
                     className="flex items-baseline gap-3 border-t border-border py-2.5"
                   >
-                    <div className="min-w-0 flex-1">
-                      <div className="text-base font-semibold">
-                        {item.label}
-                      </div>
-                      {item.bookedWhen && (
-                        <div className="text-sm text-muted-foreground">
-                          {BOOKED_WHEN[item.bookedWhen]}
-                        </div>
-                      )}
+                    <div className="min-w-0 flex-1 text-base font-semibold">
+                      {item.label}
                     </div>
                     <div className="font-heading-family whitespace-nowrap text-base font-extrabold">
                       {money(item.amount)}

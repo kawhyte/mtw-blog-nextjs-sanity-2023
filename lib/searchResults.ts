@@ -51,6 +51,15 @@ export const SEARCH_GROUPS: { kind: SearchKind; label: string; noun: string }[] 
   { kind: 'guide', label: 'Guides', noun: 'guides' },
 ]
 
+/**
+ * The same groups for a country search ("United States", the homepage flags):
+ * where we stayed and ate first, since every arena already has its own page
+ */
+export const COUNTRY_SEARCH_GROUPS = [
+  ...SEARCH_GROUPS.filter((group) => group.kind !== 'arena'),
+  ...SEARCH_GROUPS.filter((group) => group.kind === 'arena'),
+]
+
 const ROUTES: Record<SearchKind, string> = {
   arena: '/arena',
   hotel: '/hotel',
