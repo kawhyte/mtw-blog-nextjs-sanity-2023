@@ -242,11 +242,6 @@ export const WIFI_PLAN: Record<string, string> = {
   premium: 'Premium',
 }
 
-export const BOOKED_WHEN: Record<string, string> = {
-  'pre-cruise': 'Before sailing',
-  onboard: 'Onboard',
-}
-
 export const LINES: Record<string, string> = {
   short: 'Short',
   moderate: 'Moderate',
