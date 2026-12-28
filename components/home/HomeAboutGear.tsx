@@ -178,7 +178,7 @@ export default function HomeAboutGear({
       </section>
 
       {gear.length > 0 && (
-        <section className="flex flex-col gap-5 rounded-3xl bg-pastel-cream p-6 md:gap-6 md:p-10">
+        <section className="flex flex-col gap-5 rounded-3xl bg-pastel-mint p-6 md:gap-6 md:p-10">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-title font-extrabold tracking-tight md:text-section">
               What we pack
@@ -193,26 +193,41 @@ export default function HomeAboutGear({
           <p className="text-base">
             Tried-and-tested gear for game days, cruises and day trips.
           </p>
-          <ul className="grid grid-cols-4 gap-3">
+          {/* One row per item: photo, name and price, then why we pack it.
+              Each row opens that item on the gear page. */}
+          <ul className="flex flex-col">
             {gear.map((item) => (
-              <li key={item._id}>
+              <li key={item._id} className="border-t border-foreground/10 first:border-t-0">
                 <Link
-                  href="/essentials"
-                  className="flex min-w-0 flex-col gap-1.5 hover:text-primary"
+                  href={`/essentials#gear-${item._id}`}
+                  className="group flex min-w-0 items-center gap-4 py-3"
                 >
-                  <span className="flex aspect-square items-center lg:aspect-[3/4] justify-center overflow-hidden rounded-2xl bg-white">
+                  <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white md:h-[72px] md:w-[72px]">
                     {item.image && (
                       <SanityImage
                         image={item.image}
-                        width={200}
-                        alt={item.name}
-                        sizes="120px"
+                        width={160}
+                        alt=""
+                        sizes="72px"
                         className="h-4/5 w-4/5 object-contain"
                       />
                     )}
                   </span>
-                  <span className="text-xs font-semibold leading-snug md:text-sm">
-                    {item.name}
+                  <span className="flex min-w-0 flex-col gap-0.5">
+                    <span className="text-base font-bold leading-snug group-hover:text-primary group-hover:underline">
+                      {item.name}
+                      {item.price && (
+                        <span className="font-semibold text-foreground/80">
+                          {' '}
+                          · ${Number.isInteger(item.price) ? item.price : item.price.toFixed(2)}
+                        </span>
+                      )}
+                    </span>
+                    {item.why && (
+                      <span className="line-clamp-2 text-sm leading-snug text-foreground/80">
+                        {item.why}
+                      </span>
+                    )}
                   </span>
                 </Link>
               </li>
