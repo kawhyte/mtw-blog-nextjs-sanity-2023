@@ -3,10 +3,12 @@ import Image, { ImageProps } from 'next/image'
 /**
  * Hover zoom for a photo inside a `group` with overflow-hidden. will-change
  * keeps the photo on its own layer, so it isn't redrawn (a visible twitch)
- * when the zoom starts and ends.
+ * when the zoom starts and ends. The 0.02deg tilt is invisible but needed:
+ * Firefox rounds an untilted photo to whole pixels, so a slow zoom moves in
+ * jerks.
  */
 export const HOVER_ZOOM =
-  'transition-[scale] duration-300 ease-out will-change-[scale] group-hover:scale-[1.03]'
+  'transition-[scale] duration-300 ease-out will-change-[scale] rotate-[0.02deg] group-hover:scale-[1.03]'
 
 interface PreviewImageProps extends Omit<
   ImageProps,
