@@ -70,7 +70,7 @@ export default function SwipeRow({
   }
 
   const arrowClass = pastel
-    ? 'flex h-10.5 w-10.5 items-center justify-center rounded-[10px] bg-white text-foreground transition-colors enabled:hover:bg-pastel-butter disabled:cursor-default disabled:opacity-45'
+    ? 'flex h-10.5 w-10.5 items-center justify-center rounded-[10px] bg-background text-foreground transition-colors enabled:hover:bg-pastel-butter disabled:cursor-default disabled:opacity-45'
     : 'flex h-10 w-10 items-center justify-center rounded-full border-2 bg-card transition-colors enabled:border-border-bold enabled:text-foreground enabled:hover:bg-muted disabled:cursor-default disabled:border-border disabled:text-muted-foreground/50'
 
   return (

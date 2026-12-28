@@ -101,11 +101,11 @@ export default function IndexPage({
           </div>
         </div>
 
-        {/* Its own pink band, so the rankings don't read as part of the hero */}
+        {/* White, so the rankings don't read as part of the blue hero */}
 
         {hasFavourites && (
-          <div className="theme-pastel bg-pastel-blush text-foreground">
-            <div className="container mx-auto max-w-7xl px-4 py-10 md:px-6 md:py-16">
+          <div className="theme-pastel bg-white text-foreground">
+            <div className="container mx-auto max-w-7xl px-4 pt-10 md:px-6 md:pt-16">
               <HomeFavourites
                 arenas={favouriteArenas}
                 hotels={favouriteHotels}
