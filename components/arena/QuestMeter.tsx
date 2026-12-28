@@ -15,7 +15,7 @@ const CLOSE = 3
 
 /** Colour of segment i: 0% primary on the first, 100% on the last */
 const segmentColor = (i: number, total: number) =>
-  `color-mix(in oklab, hsl(var(--primary)) ${Math.round((i / Math.max(total - 1, 1)) * 100)}%, currentColor)`
+  `color-mix(in oklab, var(--color-primary) ${Math.round((i / Math.max(total - 1, 1)) * 100)}%, currentColor)`
 
 export default function QuestMeter({
   visited,
