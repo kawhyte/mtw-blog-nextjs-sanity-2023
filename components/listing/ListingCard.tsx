@@ -6,6 +6,8 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { getRankBadgeStyle } from 'utils/arena/rankBadgeStyles'
 
+import { pastelPhotoRing } from '@/components/ui/pastel-styles'
+
 // Same home timezone as PostDate, so server and browser agree on the month
 export const monthFormatter = new Intl.DateTimeFormat('en-US', {
   month: 'short',
@@ -72,7 +74,8 @@ export default function ListingCard({
           : 'min-w-0'
       }`}
     >
-      <div className="relative aspect-square overflow-hidden rounded-2xl border-[3px] border-border-bold bg-border-bold pastel:border-0 pastel:bg-muted">
+      {/* Pastel look: no frame, just a faint navy hairline (pastelPhotoRing) */}
+      <div className={`relative aspect-square overflow-hidden rounded-2xl border-[3px] border-border-bold bg-border-bold pastel:border-0 pastel:bg-muted ${pastelPhotoRing}`}>
         {item.coverImage?.asset && (
           <SanityImage
             image={item.coverImage}

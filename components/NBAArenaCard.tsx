@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import React from 'react'
 
+import { pastelPhotoRing } from '@/components/ui/pastel-styles'
 import ScoreChip from '@/components/ui/score-chip'
 
 import { formatDate } from './PostDate'
@@ -59,7 +60,7 @@ const NBAArenaCard = React.memo(function NBAArenaCard({
   const card = (
     <>
       <div
-        className={`relative aspect-square w-26 shrink-0 overflow-hidden rounded-2xl bg-muted sm:aspect-[8/5] sm:w-full ${
+        className={`relative aspect-square w-26 shrink-0 overflow-hidden rounded-2xl bg-muted sm:aspect-[8/5] sm:w-full ${pastelPhotoRing} ${
           visited ? '' : 'grayscale'
         }`}
       >
