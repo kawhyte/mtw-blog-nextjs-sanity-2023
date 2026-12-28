@@ -27,10 +27,10 @@ export default function NearestArenaLink({
   const hasImage = arena.arenaImage?.asset?._ref || arena.arenaImage?.asset?._id
 
   return (
-    <section className="py-8 md:py-12">
-      <SectionTitle header="NBA Arena Nearby" flush={flush} />
+    <section className="py-8 pastel:py-0 md:py-12">
+      <SectionTitle header="NBA arena nearby" flush={flush} />
       <div className={flush ? '' : 'container mx-auto px-4 md:px-6'}>
-        <Card className="max-w-2xl border-2 border-border shadow-brutalist-sm">
+        <Card className="max-w-2xl border-2 border-border shadow-brutalist-sm pastel:rounded-2xl pastel:border-0 pastel:bg-background pastel:shadow-none">
           <CardContent className="p-4 sm:p-6">
             <div className="flex items-start gap-4">
               {hasImage && (
@@ -51,7 +51,7 @@ export default function NearestArenaLink({
               )}
 
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1">
+                <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1 pastel:hidden">
                   NBA Arena Nearby
                 </p>
                 <h3 className="text-lg font-bold text-foreground leading-tight mb-2">
@@ -67,9 +67,10 @@ export default function NearestArenaLink({
 
                 <Link
                   href={`/arena/${arena.slug}`}
-                  className="text-sm font-semibold text-primary hover:underline"
+                  className="text-sm font-semibold text-primary hover:underline pastel:text-base pastel:font-bold pastel:text-foreground pastel:underline pastel:decoration-primary pastel:decoration-2 pastel:underline-offset-[5px] pastel:hover:text-primary"
                 >
-                  Read our arena review &rarr;
+                  Read our arena review{' '}
+                  <span className="pastel:hidden">&rarr;</span>
                 </Link>
               </div>
             </div>

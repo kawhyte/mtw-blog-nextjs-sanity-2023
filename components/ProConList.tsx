@@ -72,14 +72,14 @@ export const InfoBox = ({
       text: 'text-success',
       shadow: 'shadow-success/10',
       iconBg: 'bg-success/10',
-      pastel: 'pastel:bg-pastel-green/25',
+      pastel: 'pastel:bg-[#e8fbe9]',
     },
     destructive: {
       border: 'border-destructive',
       text: 'text-destructive',
       shadow: 'shadow-destructive/10',
       iconBg: 'bg-destructive/10',
-      pastel: 'pastel:bg-pastel-peach/25',
+      pastel: 'pastel:bg-[#fff1e8]',
     },
     primary: {
       border: 'border-success',

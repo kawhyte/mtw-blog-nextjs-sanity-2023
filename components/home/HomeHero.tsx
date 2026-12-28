@@ -7,8 +7,7 @@ import Link from 'next/link'
 
 const city = (location: string | null) => location?.split(',')[0].trim()
 
-const photoFrame =
-  'relative block overflow-hidden border-[3px] border-border-bold bg-border-bold'
+const photoFrame = 'relative block overflow-hidden bg-muted'
 
 /** "38 of 39 arenas visited", the bar, and the cities still to go */
 function QuestProgress({ quest }: { quest: HomeQuest }) {

@@ -67,13 +67,13 @@ export default function ThenNowSlider({
                   setActive(i)
                   setPct(50)
                 }}
-                className={`flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-1.5 pr-3.5 text-sm font-bold transition-colors ${
+                className={`flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-1.5 pr-3.5 text-sm font-bold transition-colors pastel:rounded-[10px] ${
                   on
-                    ? 'bg-foreground text-background'
-                    : 'bg-muted text-foreground hover:bg-border'
+                    ? 'bg-foreground text-background pastel:text-white'
+                    : 'bg-muted text-foreground hover:bg-border pastel:bg-white pastel:hover:bg-pastel-butter'
                 }`}
               >
-                <span className="h-8 w-8 overflow-hidden rounded-full">
+                <span className="h-8 w-8 overflow-hidden rounded-full pastel:rounded-md">
                   <SanityImage
                     image={p.after}
                     width={64}
@@ -114,10 +114,10 @@ export default function ThenNowSlider({
           />
         </div>
 
-        <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-gray-900/75 px-3 py-1 text-xs font-extrabold text-white shadow">
+        <span className="pointer-events-none absolute left-3 top-3 rounded-full pastel:rounded-lg bg-gray-900/75 px-3 py-1 text-xs font-extrabold text-white shadow">
           {beforeLabel}
         </span>
-        <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-extrabold text-gray-900 shadow">
+        <span className="pointer-events-none absolute right-3 top-3 rounded-full pastel:rounded-lg bg-white px-3 py-1 text-xs font-extrabold text-gray-900 shadow">
           {afterLabel}
         </span>
 
@@ -148,7 +148,6 @@ export default function ThenNowSlider({
           <ChevronLeft className="h-4 w-4" strokeWidth={2.5} />
           <ChevronRight className="-ml-1 h-4 w-4" strokeWidth={2.5} />
         </div>
-
       </div>
 
       {(pair.caption || pair.label) && (

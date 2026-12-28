@@ -19,7 +19,7 @@ export default function ScoreChangePill({
   const diff = roundScore(parseFloat(to) - parseFloat(from))
   return (
     <span
-      className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-full bg-muted py-1 pl-3 pr-1.5 text-sm font-semibold tabular-nums text-foreground ${className}`}
+      className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-full bg-muted py-1 pl-3 pr-1.5 text-sm font-semibold tabular-nums text-foreground pastel:rounded-lg pastel:bg-white ${className}`}
     >
       <span className="sr-only">Overall score went from </span>
       {from}

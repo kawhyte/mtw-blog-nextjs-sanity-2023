@@ -1,4 +1,5 @@
-import { ArrowDown, History } from 'lucide-react'
+import { pastelLink } from 'components/ui/pastel-styles'
+import { History } from 'lucide-react'
 
 import ScoreChangePill from './ScoreChangePill'
 
@@ -12,7 +13,7 @@ import ScoreChangePill from './ScoreChangePill'
 /** Small "Apr 2021 stay" chip for a section heading */
 export function VisitDateChip({ label }: { label: string }) {
   return (
-    <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-muted px-2.5 py-0.5 text-xs font-bold normal-case tracking-normal text-muted-foreground">
+    <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-muted px-2.5 py-0.5 text-xs font-bold normal-case tracking-normal text-muted-foreground pastel:rounded-lg pastel:text-sm">
       <History className="h-3 w-3" aria-hidden="true" />
       {label}
     </span>
@@ -37,27 +38,26 @@ export function FirstStayNote({
   score,
 }: FirstStayNoteProps) {
   return (
-    <div className="mt-10 flex items-start gap-3 rounded-2xl border border-border bg-primary-soft-background p-4 sm:px-5">
+    <div className="flex items-start gap-3 rounded-2xl bg-background p-4 sm:px-5">
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-card text-foreground">
         <History className="h-[18px] w-[18px]" aria-hidden="true" />
       </span>
       <div className="flex flex-col gap-1">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <p className="text-[15px] font-extrabold text-foreground">
+          <p className="text-lg font-bold text-foreground">
             From our first stay, {month}
           </p>
           {score && <ScoreChangePill from={score.first} to={score.now} />}
         </div>
-        <p className="text-sm leading-relaxed text-foreground/80">
+        <p className="text-base leading-relaxed">
           The verdict, likes, tech and amenities below are from that visit.
           Prices, Wi-Fi and amenities may have changed since.
         </p>
         <a
           href={revisitHref}
-          className="inline-flex min-h-[44px] items-center gap-1 self-start text-sm font-bold text-primary hover:underline"
+          className={`inline-flex min-h-11 items-center self-start font-bold ${pastelLink}`}
         >
           See our {revisitMonth} revisit
-          <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
         </a>
       </div>
     </div>

@@ -166,10 +166,10 @@ function RevisitEntry({
         {entry.summary && entry.notes && entry.notes.length > 0 && (
           <a
             href={`#${revisitAnchor(entry.visitDate)}`}
-            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-primary hover:underline"
+            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-primary hover:underline pastel:text-base pastel:text-foreground pastel:underline pastel:decoration-primary pastel:decoration-2 pastel:underline-offset-[5px] pastel:hover:text-primary"
           >
             Read the full revisit
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 pastel:hidden">
               <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
           </a>

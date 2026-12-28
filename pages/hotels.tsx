@@ -63,18 +63,21 @@ export default function Page(props: PageProps) {
       />
       <Layout preview={false} loading={false}>
         <BlogHeader level={1} />
-        <ListingBrowse
-          items={hotels}
-          basePath="/hotels"
-          itemPath="/hotel"
-          title="Hotel Reviews"
-          intro={(count) =>
-            `${count} stays, honestly rated, from beds to breakfast.`
-          }
-          kindTabs={KIND_TABS}
-          allTitle="All hotel reviews"
-          noun="stays"
-        />
+        <div className="theme-pastel bg-white text-foreground">
+          <ListingBrowse
+            pastel
+            items={hotels}
+            basePath="/hotels"
+            itemPath="/hotel"
+            title="Hotel Reviews"
+            intro={(count) =>
+              `${count} stays, honestly rated, from beds to breakfast.`
+            }
+            kindTabs={KIND_TABS}
+            allTitle="All hotel reviews"
+            noun="stays"
+          />
+        </div>
         <Footer />
       </Layout>
     </>

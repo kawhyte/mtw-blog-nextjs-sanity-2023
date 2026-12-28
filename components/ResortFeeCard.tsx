@@ -1,4 +1,4 @@
-import { CheckCircle2, MinusCircle, Receipt, XCircle } from 'lucide-react'
+import { CheckCircle2, MinusCircle, XCircle } from 'lucide-react'
 
 interface ResortFeeData {
   amount?: number
@@ -8,17 +8,17 @@ interface ResortFeeData {
 
 const worthItConfig = {
   yes: {
-    label: 'Worth It',
+    label: 'Worth it',
     Icon: CheckCircle2,
     className: 'text-success',
   },
   partially: {
-    label: 'Partially Worth It',
+    label: 'Partially worth it',
     Icon: MinusCircle,
     className: 'text-warning',
   },
   no: {
-    label: 'Not Worth It',
+    label: 'Not worth it',
     Icon: XCircle,
     className: 'text-destructive',
   },
@@ -31,10 +31,9 @@ export default function ResortFeeCard({ data }: { data: ResortFeeData }) {
   const worthIt = data.worthIt ? worthItConfig[data.worthIt] : null
 
   return (
-    <div className="rounded-2xl border-2 border-amber-200 bg-card p-5 shadow-lg">
-      <div className="mb-3 flex items-center border-b border-border pb-3 font-bold uppercase tracking-wider text-warning">
-        <Receipt className="mr-3 h-5 w-5 shrink-0" />
-        Resort Fee
+    <div className="rounded-2xl bg-pastel-cream p-5 md:p-6">
+      <div className="mb-3 flex items-center text-lg font-bold tracking-tight text-foreground">
+        Resort fee
         {data.amount != null && (
           <span className="ml-auto text-title font-bold text-foreground leading-none">
             ${data.amount}
@@ -47,14 +46,12 @@ export default function ResortFeeCard({ data }: { data: ResortFeeData }) {
 
       {data.covers && data.covers.length > 0 && (
         <div className="mb-4">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-            Covers
-          </p>
+          <p className="mb-2 text-base text-muted-foreground">Covers</p>
           <div className="flex flex-wrap gap-2">
             {data.covers.map((item) => (
               <span
                 key={item}
-                className="rounded-full border border-border bg-muted px-3 py-1 text-sm text-muted-foreground"
+                className="rounded-lg bg-white px-3 py-1 text-sm font-semibold text-foreground"
               >
                 {item}
               </span>
