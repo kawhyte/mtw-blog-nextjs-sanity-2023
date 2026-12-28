@@ -60,9 +60,10 @@ export default function ArenasPage(props: PageProps) {
           description={[]}
           level={1}
         />
-        <ArenaQuestHero arenas={arenaPosts} />
-
-        <ArenaPageContent arenas={arenaPosts} />
+        <div className="theme-pastel bg-white text-foreground">
+          <ArenaQuestHero arenas={arenaPosts} />
+          <ArenaPageContent arenas={arenaPosts} />
+        </div>
 
         <Footer />
       </Layout>
