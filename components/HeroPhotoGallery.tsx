@@ -75,7 +75,7 @@ export default function HeroPhotoGallery({
   return (
     <div className={bare ? 'relative' : 'container mx-auto px-4 py-8 relative'}>
       {/* Mobile: Main image only */}
-      <div className="relative h-96 md:hidden pastel:overflow-hidden pastel:rounded-2xl pastel:border-[3px] pastel:border-border-bold">
+      <div className="relative h-96 md:hidden pastel:overflow-hidden pastel:rounded-2xl">
         <FadeImage
           image={mainImage}
           src={
@@ -96,7 +96,7 @@ export default function HeroPhotoGallery({
 
       {/* Desktop: 1 large photo + up to 4 small tiles; layout adapts to how many there are */}
       <div
-        className={`hidden md:grid h-[550px] gap-2 overflow-hidden rounded-xl pastel:rounded-2xl pastel:border-[3px] pastel:border-border-bold ${otherImages.length > 0 ? 'grid-cols-2' : 'grid-cols-1'}`}
+        className={`hidden md:grid h-[550px] gap-2 overflow-hidden rounded-xl pastel:rounded-2xl ${otherImages.length > 0 ? 'grid-cols-2' : 'grid-cols-1'}`}
       >
         <div className="relative">
           <FadeImage
