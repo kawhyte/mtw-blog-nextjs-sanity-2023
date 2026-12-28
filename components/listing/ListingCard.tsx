@@ -1,3 +1,4 @@
+import { HOVER_ZOOM } from 'components/FadeImage'
 import SanityImage from 'components/SanityImage'
 import type { ListingItem } from 'lib/reviewListing'
 import { RefreshCw } from 'lucide-react'
@@ -84,7 +85,7 @@ export default function ListingCard({
                 : '(min-width: 1280px) 300px, (min-width: 768px) 33vw, 50vw'
             }
             priority={priority}
-            className="h-full w-full object-cover group-hover:scale-[1.03]"
+            className={`h-full w-full object-cover ${HOVER_ZOOM}`}
           />
         )}
         {rank && showRank ? (

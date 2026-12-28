@@ -1,6 +1,7 @@
 import { urlForImage } from 'lib/sanity.image'
-import Image, { ImageProps } from 'next/image'
-import { useCallback, useState } from 'react'
+import type { ImageProps } from 'next/image'
+
+import FadeImage from './FadeImage'
 
 interface SanityImageAsset {
   _ref?: string
@@ -39,13 +40,6 @@ export default function SanityImage({
   className,
   ...props
 }: SanityImageProps) {
-  const [isLoaded, setIsLoaded] = useState(false)
-  // A cached image can finish loading before React hydrates, so onLoad never
-  // fires and it would stay blurred/zoomed, check `complete` on mount too.
-  const imgRef = useCallback((img: HTMLImageElement | null) => {
-    if (img?.complete && img.naturalWidth > 0) setIsLoaded(true)
-  }, [])
-
   if (!image?.asset?._ref && !image?.asset?._id) return null
 
   const lqip = image.asset?.metadata?.lqip
@@ -68,16 +62,13 @@ export default function SanityImage({
     600
 
   return (
-    <Image
+    <FadeImage
       src={src}
       width={intrinsicW}
       height={intrinsicH}
-      blurDataURL={lqip}
-      placeholder={lqip ? 'blur' : 'empty'}
+      lqip={lqip}
       alt={alt ?? image.alt ?? ''}
-      ref={imgRef}
-      onLoad={() => setIsLoaded(true)}
-      className={`transition-all duration-700 ease-in-out ${isLoaded ? 'blur-0 scale-100' : 'blur-xl scale-105'} ${className ?? ''}`}
+      className={className}
       {...props}
     />
   )

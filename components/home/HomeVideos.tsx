@@ -67,7 +67,7 @@ function VideoCard({
               fill
               unoptimized
               sizes={vertical ? '200px' : '400px'}
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
+              className="object-cover transition-[scale] duration-300 ease-out will-change-[scale] group-hover:scale-[1.03]"
             />
             <span className="absolute left-1/2 top-1/2 flex h-13 w-13 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 shadow-md transition-transform group-hover:scale-110">
               <Play

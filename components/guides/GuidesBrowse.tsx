@@ -1,3 +1,4 @@
+import { HOVER_ZOOM } from 'components/FadeImage'
 import ListingHeader, {
   type ListingHeaderTab,
 } from 'components/listing/ListingHeader'
@@ -138,7 +139,7 @@ export default function GuidesBrowse({
                   alt={featured.title}
                   sizes="(min-width: 1280px) 720px, (min-width: 768px) 58vw, 100vw"
                   priority
-                  className="absolute inset-0 h-full w-full object-cover group-hover:scale-[1.02]"
+                  className={`absolute inset-0 h-full w-full object-cover ${HOVER_ZOOM}`}
                 />
               )}
             </div>

@@ -2,8 +2,8 @@
 
 import { urlForImage } from 'lib/sanity.image'
 import { Camera } from 'lucide-react'
-import Image from 'next/image'
-import { useState } from 'react'
+
+import FadeImage from './FadeImage'
 
 interface HeroPhotoGalleryProps {
   images: any[]
@@ -11,35 +11,6 @@ interface HeroPhotoGalleryProps {
   /** Drop the outer container padding, for layouts that already provide it
       (e.g. the hotel review column, so the photos line up with the panel) */
   bare?: boolean
-}
-
-const FadeImage = ({
-  image,
-  className,
-  src,
-  alt,
-  ...props
-}: {
-  image: any
-  className?: string
-  src: string
-  alt: string
-  [key: string]: any
-}) => {
-  const [isLoaded, setIsLoaded] = useState(false)
-  const lqip = image?.asset?.metadata?.lqip
-
-  return (
-    <Image
-      src={src}
-      alt={alt}
-      placeholder={lqip ? 'blur' : 'empty'}
-      blurDataURL={lqip}
-      onLoad={() => setIsLoaded(true)}
-      className={`transition-all duration-700 ease-in-out ${isLoaded ? 'blur-0 scale-100' : 'blur-xl scale-105'} ${className ?? ''}`}
-      {...props}
-    />
-  )
 }
 
 /**
@@ -77,7 +48,7 @@ export default function HeroPhotoGallery({
       {/* Mobile: Main image only */}
       <div className="relative h-96 md:hidden pastel:overflow-hidden pastel:rounded-2xl">
         <FadeImage
-          image={mainImage}
+          lqip={mainImage.asset?.metadata?.lqip}
           src={
             urlForImage(mainImage)
               ?.width(1600)
@@ -100,7 +71,7 @@ export default function HeroPhotoGallery({
       >
         <div className="relative">
           <FadeImage
-            image={mainImage}
+            lqip={mainImage.asset?.metadata?.lqip}
             src={
               urlForImage(mainImage)
                 ?.width(otherImages.length > 0 ? 2000 : 2400)
@@ -129,7 +100,7 @@ export default function HeroPhotoGallery({
                   className={`relative ${tile.className}`}
                 >
                   <FadeImage
-                    image={image}
+                    lqip={image.asset?.metadata?.lqip}
                     src={
                       urlForImage(image)
                         ?.width(tile.width)

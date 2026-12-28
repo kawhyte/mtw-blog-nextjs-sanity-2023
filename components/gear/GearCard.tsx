@@ -1,3 +1,4 @@
+import { HOVER_ZOOM } from 'components/FadeImage'
 import SanityImage from 'components/SanityImage'
 import type { Essential } from 'lib/sanity.queries'
 
@@ -72,7 +73,7 @@ export default function GearCard({
             alt={item.name ?? 'Travel gear'}
             sizes="(min-width: 1024px) 290px, (min-width: 768px) 30vw, 45vw"
             priority={priority}
-            className="h-full w-full object-contain p-[8%] transition-transform duration-300 group-hover:scale-105"
+            className={`h-full w-full object-contain p-[8%] ${HOVER_ZOOM}`}
           />
         )}
         {item.featured && (

@@ -49,7 +49,7 @@ function ContentCard({
   return (
     <Link
       href={href}
-      className="group flex gap-3 rounded-2xl border-2 border-border bg-card p-3 shadow-brutalist-sm transition-all hover:scale-[1.01]"
+      className="group flex gap-3 rounded-2xl border-2 border-border bg-card p-3 shadow-brutalist-sm transition-[scale] duration-300 ease-out hover:scale-[1.01]"
     >
       {hasImage && (
         <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg">
@@ -221,7 +221,7 @@ export default function CityPage({ location, data, settings }: CityPageProps) {
                   <Link
                     key={arena._id}
                     href={`/arena/${arena.slug}`}
-                    className="group relative flex flex-col overflow-hidden rounded-3xl border-[3px] border-border-bold bg-border-bold shadow-brutalist transition-all hover:scale-105 hover:-translate-y-1"
+                    className="group relative flex flex-col overflow-hidden rounded-3xl border-[3px] border-border-bold bg-border-bold shadow-brutalist transition-[scale,translate] duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02]"
                   >
                     {arena.arenaImage?.asset?._ref && (
                       <SanityImage

@@ -8,9 +8,9 @@ import { blockText, headingId } from 'lib/headings'
 import { urlForImage } from 'lib/sanity.image'
 import { youtubeEmbed } from 'lib/youtubeEmbed'
 import { AlertTriangle, Info, Lightbulb, Sparkles } from 'lucide-react'
-import Image from 'next/image'
-import { memo, useState } from 'react'
+import { memo } from 'react'
 
+import FadeImage from './FadeImage'
 import {
   groupPhotos,
   PhotoCards,
@@ -27,7 +27,6 @@ import {
 import styles from './PostBody.module.css'
 
 const SampleImageComponent = ({ value }) => {
-  const [isLoaded, setIsLoaded] = useState(false)
   if (!value?.asset) return null
   const { width, height } = getImageDimensions(value)
   const lqip = value.asset?.metadata?.lqip
@@ -37,7 +36,7 @@ const SampleImageComponent = ({ value }) => {
   return (
     <figure className="image-container">
       <ZoomablePhoto image={value} className="w-full">
-        <Image
+        <FadeImage
           src={urlForImage(value)
             .width(targetWidth)
             .height(targetHeight)
@@ -47,10 +46,8 @@ const SampleImageComponent = ({ value }) => {
           width={width}
           height={height}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 70vw, 800px"
-          placeholder={lqip ? 'blur' : 'empty'}
-          blurDataURL={lqip}
-          onLoad={() => setIsLoaded(true)}
-          className={`single-image transition-all duration-700 ease-in-out ${isLoaded ? 'blur-0 scale-100' : 'blur-xl scale-105'}`}
+          lqip={lqip}
+          className="single-image"
           style={{ aspectRatio: width / height }}
         />
       </ZoomablePhoto>
