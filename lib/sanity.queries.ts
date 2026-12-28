@@ -1394,7 +1394,6 @@ export const cruiseListingQuery = groq`
     lineTier,
     nights,
     sailingDate,
-    "postedAt": coalesce(publishedAt, _updatedAt),
     "coverImage": coalesce(coverImage, heroPhotos[0]) { asset, hotspot, crop },
     cruiseRating
   }
