@@ -242,6 +242,13 @@ function dishCount(dishes: NonNullable<CruiseDiningVenue['dishes']>) {
   return rated ? `${total} tried, ${rated} rated` : `${total} tried`
 }
 
+/** Columns for a full-width dish list, picked so no photo sits alone in a row */
+function wideColumns(count: number) {
+  if (count % 5 === 0) return 'md:grid-cols-3 md:gap-x-4 lg:grid-cols-5'
+  if (count % 3 === 0 && count % 4 !== 0) return 'md:grid-cols-3 md:gap-x-4'
+  return 'md:grid-cols-4 md:gap-x-4'
+}
+
 function VenueCard({
   venue: v,
   cabin,
@@ -418,65 +425,78 @@ function VenueCard({
               )}
             </div>
           )}
+        </div>
 
-          {open && dishes.length > 0 && (
-            <div id={listId} className="mt-4">
-              {photoDishes.length > 0 && (
-                <ul className="grid grid-cols-2 gap-x-2.5 gap-y-4 lg:grid-cols-3">
-                  {photoDishes.map((d) => (
-                    <li key={d._key} className="min-w-0">
-                      <div className="relative overflow-hidden rounded-xl bg-white">
-                        <SanityImage
-                          image={d.photo as any}
-                          width={480}
-                          height={360}
-                          alt={d.photo?.alt || d.name || 'Dish'}
-                          sizes="(min-width: 1024px) 190px, (min-width: 768px) 170px, 50vw"
-                          className="aspect-[4/3] w-full object-cover"
-                        />
-                        {typeof d.rating === 'number' && (
-                          <span className="absolute right-1.5 top-1.5">
-                            <ScoreBadge score={d.rating} />
-                          </span>
-                        )}
+        {/* Outside the text column, so on a wide card the list opens under the
+            photo at full width instead of stretching the photo beside it */}
+        {open && dishes.length > 0 && (
+          <div
+            id={listId}
+            className={`px-4 pb-4 md:col-span-2 md:px-5 md:pb-5 ${wide && hero ? 'md:pt-5' : ''}`}
+          >
+            {photoDishes.length > 0 && (
+              <ul
+                className={`grid grid-cols-2 gap-x-2.5 gap-y-4 ${wide ? wideColumns(photoDishes.length) : 'lg:grid-cols-3'}`}
+              >
+                {photoDishes.map((d) => (
+                  <li key={d._key} className="min-w-0">
+                    <div className="relative overflow-hidden rounded-xl bg-white">
+                      <SanityImage
+                        image={d.photo as any}
+                        width={480}
+                        height={360}
+                        alt={d.photo?.alt || d.name || 'Dish'}
+                        sizes={
+                          wide
+                            ? '(min-width: 768px) 33vw, 50vw'
+                            : '(min-width: 1024px) 190px, (min-width: 768px) 170px, 50vw'
+                        }
+                        className="aspect-[4/3] w-full object-cover"
+                      />
+                      {typeof d.rating === 'number' && (
+                        <span className="absolute right-1.5 top-1.5">
+                          <ScoreBadge score={d.rating} />
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-1.5 text-base font-extrabold leading-snug">
+                      {d.name}
+                    </div>
+                    {d.note && (
+                      <div className="mt-0.5 text-sm leading-snug text-muted-foreground">
+                        {d.note}
                       </div>
-                      <div className="mt-1.5 text-base font-extrabold leading-snug">
-                        {d.name}
-                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {plainDishes.length > 0 && (
+              <ul
+                className={`${photoDishes.length > 0 ? 'mt-4' : ''} ${wide && plainDishes.length > 1 ? 'md:grid md:grid-cols-2 md:gap-x-10' : ''}`}
+              >
+                {plainDishes.map((d) => (
+                  <li
+                    key={d._key}
+                    className="flex items-center gap-3 border-t border-border py-3"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="text-base font-extrabold">{d.name}</div>
                       {d.note && (
                         <div className="mt-0.5 text-sm leading-snug text-muted-foreground">
                           {d.note}
                         </div>
                       )}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {plainDishes.length > 0 && (
-                <ul className={photoDishes.length > 0 ? 'mt-4' : ''}>
-                  {plainDishes.map((d) => (
-                    <li
-                      key={d._key}
-                      className="flex items-center gap-3 border-t border-border py-3"
-                    >
-                      <div className="min-w-0 flex-1">
-                        <div className="text-base font-extrabold">{d.name}</div>
-                        {d.note && (
-                          <div className="mt-0.5 text-sm leading-snug text-muted-foreground">
-                            {d.note}
-                          </div>
-                        )}
-                      </div>
-                      {typeof d.rating === 'number' && (
-                        <ScoreBadge score={d.rating} />
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          )}
-        </div>
+                    </div>
+                    {typeof d.rating === 'number' && (
+                      <ScoreBadge score={d.rating} />
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
       </div>
     </article>
   )

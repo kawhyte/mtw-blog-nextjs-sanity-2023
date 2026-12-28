@@ -188,25 +188,42 @@ export function Card({
   )
 }
 
-export function CardTitle({ children }: { children: ReactNode }) {
+export function CardTitle({
+  className = 'mb-3',
+  children,
+}: {
+  className?: string
+  children: ReactNode
+}) {
   return (
-    <h3 className="mb-3 flex items-center gap-2 text-lg font-extrabold md:text-title">
+    <h3
+      className={`flex items-center gap-2 text-lg font-extrabold md:text-title ${className}`}
+    >
       {children}
     </h3>
   )
 }
 
+/**
+ * Two topics side by side. The gap stays much wider than the one between
+ * facts inside a topic, so the two never read as one section.
+ */
+export const TOPIC_COLUMNS = 'lg:grid-cols-[3fr_2fr] lg:gap-16 xl:gap-20'
+
 export function Fact({
   label,
   value,
   sub,
+  ruled = false,
 }: {
   label: string
   value: ReactNode
   sub?: ReactNode
+  /** A line above, only for facts that aren't already under a group's rule */
+  ruled?: boolean
 }) {
   return (
-    <div className="min-w-0 border-t border-border pt-2.5">
+    <div className={`min-w-0 ${ruled ? 'border-t border-border pt-2.5' : ''}`}>
       <Eyebrow>{label}</Eyebrow>
       <div className="font-heading-family mt-1 text-lg font-extrabold leading-snug">
         {value}
@@ -294,6 +311,7 @@ export function FoldCard({
   tone = 'plain',
   title,
   aside,
+  subtitle,
   badge,
   foldable = true,
   children,
@@ -302,6 +320,8 @@ export function FoldCard({
   title: ReactNode
   /** Phones only: small line under the title, e.g. "6 tips" */
   aside?: ReactNode
+  /** Tablets up only: small line under the title, e.g. the venue */
+  subtitle?: ReactNode
   /** A pill or score: beside the title, or on phones above the open text */
   badge?: ReactNode
   /** false when there is nothing more to open, so phones show just the title */
@@ -354,11 +374,17 @@ export function FoldCard({
           </span>
         )}
       </h3>
-      <div className="hidden flex-wrap items-start justify-between gap-x-3 md:flex">
-        <CardTitle>
-          {icon}
-          {title}
-        </CardTitle>
+      {/* A long title pushes the badge to its own line, hence the row gap */}
+      <div className="mb-3 hidden flex-wrap items-start justify-between gap-x-3 gap-y-2 md:flex">
+        <div className="min-w-0">
+          <CardTitle className="">
+            {icon}
+            {title}
+          </CardTitle>
+          {subtitle && (
+            <div className="mt-1 text-sm text-muted-foreground">{subtitle}</div>
+          )}
+        </div>
         {badge}
       </div>
       <div
