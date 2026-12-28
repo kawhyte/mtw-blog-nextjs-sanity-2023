@@ -397,6 +397,10 @@
 .quest-slot {
   border-color: color-mix(in srgb, currentColor 55%, transparent);
 }
+/* Pastel hero (#120): the slot to go is white, like the white track it replaces */
+.theme-pastel .quest-slot {
+  background-color: #fff;
+}
 @keyframes quest-gap {
   50% {
     border-color: currentColor;
