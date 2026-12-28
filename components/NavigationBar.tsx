@@ -162,20 +162,20 @@ export default function Navbar() {
   }
 
   const iconButton =
-    'flex h-11 w-11 items-center justify-center rounded-full border-2 border-border bg-card text-foreground transition-colors hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+    'flex h-11 w-11 items-center justify-center rounded-[10px] bg-background text-foreground transition-colors hover:bg-pastel-butter focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
   return (
     <nav
       ref={navRef}
       aria-label="Main"
-      className="sticky top-0 z-50 w-full border-b border-border"
+      className="theme-pastel sticky top-0 z-50 w-full border-b border-border text-foreground"
     >
       {/* The frosted background sits on its own layer: a blur on the <nav>
           itself would make it the box that `fixed` children size against,
           and the phone menu below would open 0px tall */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-background/90 backdrop-blur"
+        className="absolute inset-0 -z-10 bg-white/90 backdrop-blur"
       />
       <div className="container mx-auto flex h-[68px] max-w-7xl items-center gap-4 px-4 md:px-6">
         <Link
@@ -192,7 +192,7 @@ export default function Navbar() {
             height={40}
             priority
           />
-          <span className="font-heading-family hidden text-lg font-extrabold tracking-tight text-foreground sm:inline">
+          <span className="font-heading-family hidden text-xl font-bold tracking-tight sm:inline">
             meet the whytes
           </span>
         </Link>
@@ -264,13 +264,13 @@ export default function Navbar() {
       {isMenuOpen && (
         <div
           id="mobile-menu"
-          className="fixed inset-x-0 bottom-0 top-[68px] z-40 overflow-y-auto bg-background lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-[68px] z-40 overflow-y-auto bg-white lg:hidden"
         >
           <div className="mx-auto flex max-w-xl flex-col gap-4 p-4">
             <button
               type="button"
               onClick={openSearch}
-              className="flex h-12 items-center gap-2.5 rounded-full border-2 border-border bg-card px-4 text-base text-muted-foreground"
+              className="flex h-12 items-center gap-2.5 rounded-[10px] bg-background px-4 text-base text-muted-foreground"
             >
               <Search className="h-[18px] w-[18px]" aria-hidden="true" />
               Search the site
@@ -285,9 +285,9 @@ export default function Navbar() {
                       aria-current={active ? 'page' : undefined}
                       onClick={() => setIsMenuOpen(false)}
                       className={cn(
-                        'flex min-h-14 items-center gap-3.5 rounded-2xl px-4 text-lg font-bold transition-colors',
+                        'flex min-h-14 items-center gap-3.5 rounded-[10px] px-4 text-lg font-bold transition-colors',
                         active
-                          ? 'bg-primary-soft-background text-primary'
+                          ? 'bg-background text-primary'
                           : 'text-foreground hover:bg-muted',
                       )}
                     >
@@ -304,7 +304,7 @@ export default function Navbar() {
                 )
               })}
             </ul>
-            <div className="mt-2 flex items-center gap-3 rounded-2xl bg-muted/60 p-4">
+            <div className="mt-2 flex items-center gap-3 rounded-2xl bg-pastel-cream p-4">
               <Image
                 className="rounded-[10px]"
                 src="/icon/icon.jpg"
@@ -313,7 +313,7 @@ export default function Navbar() {
                 width={36}
                 height={36}
               />
-              <p className="text-sm leading-snug text-muted-foreground">
+              <p className="text-sm leading-snug">
                 René &amp; Kenny, visiting and ranking every NBA and WNBA arena.
               </p>
             </div>
