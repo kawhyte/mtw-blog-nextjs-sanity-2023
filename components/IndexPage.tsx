@@ -93,26 +93,23 @@ export default function IndexPage({
         </Head>
 
         <BlogHeader level={1} />
-        {/* First section with the pastel look; the rest of the site follows */}
+        {/* First sections with the pastel look; the rest of the site follows */}
         <div className="theme-pastel bg-background text-foreground">
           <HomeHero arenas={heroArenas} quest={quest} />
           <div className="container mx-auto max-w-7xl px-4 md:px-6 py-7 md:py-10">
             <HomeQuickLinks counts={counts} />
           </div>
-        </div>
 
-        {/* A full-width linen band sets the rankings apart from the rows below */}
-        {hasFavourites && (
-          <div className="border-y border-border bg-primary-soft-background">
-            <div className="container mx-auto max-w-7xl px-4 md:px-6 py-10 md:py-16">
+          {hasFavourites && (
+            <div className="container mx-auto max-w-7xl px-4 pb-10 pt-5 md:px-6 md:pb-16 md:pt-6">
               <HomeFavourites
                 arenas={favouriteArenas}
                 hotels={favouriteHotels}
                 food={favouriteFood}
               />
             </div>
-          </div>
-        )}
+          )}
+        </div>
 
         <div className="container mx-auto flex max-w-7xl flex-col gap-12 px-4 pt-12 md:gap-16 md:px-6 md:pt-16">
           {latestArenas.length > 0 && (

@@ -57,6 +57,7 @@ export default function HomeFavourites({
   return (
     <SwipeRow
       roomy
+      pastel
       key={active.id}
       title="Whytes’ favourites"
       subtitle={`Our ${FAVOURITES_COUNT} highest-rated arenas, stays and meals.`}
@@ -71,10 +72,10 @@ export default function HomeFavourites({
               type="button"
               aria-pressed={t.id === active.id}
               onClick={() => setTab(t.id)}
-              className={`min-h-10 rounded-full px-4 text-sm font-bold transition-colors ${
+              className={`min-h-10.5 rounded-[10px] px-4 text-base font-bold transition-colors ${
                 t.id === active.id
-                  ? 'bg-foreground text-background'
-                  : 'border-2 border-border bg-card text-foreground hover:border-foreground/40'
+                  ? 'bg-foreground text-white'
+                  : 'bg-white text-foreground hover:bg-pastel-butter'
               }`}
             >
               {t.label}
@@ -94,6 +95,7 @@ export default function HomeFavourites({
           showMonth={false}
           inRow
           roomy
+          pastel
         />
       ))}
     </SwipeRow>

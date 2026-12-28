@@ -1,20 +1,8 @@
 import { monthFormatter } from 'components/listing/ListingCard'
 import SanityImage from 'components/SanityImage'
-import { PhotoScore } from 'components/ui/score-circle'
+import ScoreChip from 'components/ui/score-chip'
 import type { HomeArena, HomeQuest } from 'lib/homeData'
 import Link from 'next/link'
-
-/** The small score circle, in the top-left corner of each photo */
-function ScoreChip({ arena }: { arena: HomeArena }) {
-  if (!arena.rating) return null
-  return (
-    <PhotoScore
-      score={arena.rating.value}
-      textRating={arena.rating.text}
-      className="left-2.5 top-2.5"
-    />
-  )
-}
 
 const city = (location: string | null) => location?.split(',')[0].trim()
 
@@ -120,7 +108,12 @@ export default function HomeHero({
                 priority
                 className="h-full w-full object-cover"
               />
-              <ScoreChip arena={lead} />
+              {lead.rating && (
+                <ScoreChip
+                  score={lead.rating.value}
+                  textRating={lead.rating.text}
+                />
+              )}
               <span className="absolute inset-x-0 bottom-0 flex flex-col bg-linear-to-t from-black/75 to-transparent px-3.5 pb-3 pt-10 text-white lg:px-4.5 lg:pb-4">
                 {leadMonth && (
                   <span className="text-xs font-extrabold tracking-[0.12em] opacity-85 lg:text-xs">
@@ -147,7 +140,12 @@ export default function HomeHero({
                   sizes="220px"
                   className="h-full w-full object-cover"
                 />
-                <ScoreChip arena={arena} />
+                {arena.rating && (
+                  <ScoreChip
+                    score={arena.rating.value}
+                    textRating={arena.rating.text}
+                  />
+                )}
                 <span className="absolute inset-x-0 bottom-0 truncate bg-linear-to-t from-black/75 to-transparent px-3.5 pb-2.5 pt-8 text-sm font-bold text-white">
                   {arena.title}
                 </span>

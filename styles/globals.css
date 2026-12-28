@@ -215,8 +215,10 @@
   --color-border-bold: hsl(var(--border-bold));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
-  /* Pastel look: soft hover fill and darker primary */
+  /* Pastel look: score chips, #1 tab, soft hover fill, and a darker primary */
+  --color-pastel-green: #a5efa7;
   --color-pastel-butter: #ffe88f;
+  --color-pastel-peach: #ffc9a3;
   --color-primary-hover: #a31d4d;
 
   --color-card: hsl(var(--card));
@@ -318,6 +320,8 @@
     --font-body: 'Familjen Grotesk', system-ui, sans-serif;
     --color-background: #edf6fd;
     --color-foreground: #34407a;
+    --color-muted-foreground: #56618f;
+    --color-border-bold: #34407a;
     --color-primary: #c2255c;
     --color-ring: #c2255c;
     font-family: var(--font-body);
