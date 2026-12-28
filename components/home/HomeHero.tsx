@@ -76,12 +76,12 @@ export default function HomeHero({
             >
               See the arena rankings
             </Link>
-            <Link
+            <a
               href="#fresh"
               className="inline-flex h-13 items-center justify-center whitespace-nowrap rounded-[10px] bg-card px-6 text-base font-bold transition-colors hover:bg-pastel-butter"
             >
               Our latest trips
-            </Link>
+            </a>
           </div>
         </div>
 

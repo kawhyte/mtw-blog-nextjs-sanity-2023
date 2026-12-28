@@ -6,7 +6,7 @@ import {
 import { getImageDimensions } from '@sanity/asset-utils'
 import { blockText, headingId } from 'lib/headings'
 import { urlForImage } from 'lib/sanity.image'
-import { youtubeEmbed } from 'lib/youtubeEmbed'
+import { parseYoutubeUrl } from 'lib/youtubeEmbed'
 import { AlertTriangle, Info, Lightbulb, Sparkles } from 'lucide-react'
 import { memo } from 'react'
 
@@ -25,6 +25,7 @@ import {
 } from './PhotoViewer'
 import styles from './PostBody.module.css'
 import PreviewImage from './PreviewImage'
+import YoutubePlayer from './YoutubePlayer'
 
 const SampleImageComponent = ({ value }) => {
   if (!value?.asset) return null
@@ -155,22 +156,16 @@ function PostBody({
 
       videoEmbed: ({ value }) => {
         if (!value?.url) return null
-        const { src, isShort } = youtubeEmbed(value.url)
+        const { id, isShort } = parseYoutubeUrl(value.url)
+        if (!id) return null
         return (
           <figure className="my-8 not-prose">
-            <div
-              className={`relative mx-auto w-full overflow-hidden rounded-xl shadow-lg ${
-                isShort ? 'aspect-[9/16] max-w-[315px]' : 'aspect-video'
-              }`}
-            >
-              <iframe
-                src={src}
-                title={value.title || 'Embedded video'}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="absolute inset-0 w-full h-full"
-              />
-            </div>
+            <YoutubePlayer
+              id={id}
+              title={value.title || 'Embedded video'}
+              vertical={isShort}
+              className={isShort ? 'mx-auto max-w-[315px]' : ''}
+            />
             {value.caption && (
               <figcaption className="text-xs text-muted-foreground text-center mt-2">
                 {value.caption}

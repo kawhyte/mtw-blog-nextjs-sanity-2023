@@ -28,6 +28,7 @@ import {
   WIFI_VERDICT,
 } from 'lib/cruiseFormat'
 import type { CruiseReview } from 'lib/sanity.queries'
+import { parseYoutubeUrl } from 'lib/youtubeEmbed'
 import { Check, ChevronDown, Plane, Tv, Wifi, X } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useState } from 'react'
@@ -216,8 +217,7 @@ export function CabinSection({ review, photos }: Props) {
   ].filter(Boolean) as [string, string, string?][]
   const perks = review.perks
   const hasPerks = has(perks?.included) || has(perks?.notIncluded)
-  const isShort =
-    review.youtube && /youtube\.com\/shorts\//.test(review.youtube)
+  const isShort = !!review.youtube && parseYoutubeUrl(review.youtube).isShort
   const hasAnything =
     review.cabinTake ||
     facts.length ||
@@ -256,17 +256,11 @@ export function CabinSection({ review, photos }: Props) {
 
   const video = review.youtube && (
     <div id="cabin-tour" className="scroll-mt-32">
-      {isShort ? (
-        <ShortPlayer
-          url={review.youtube}
-          title={`${cabinName || 'Cabin'} tour`}
-        />
-      ) : (
-        <VideoPlayer
-          url={review.youtube}
-          videoDescription={review.seoExcerpt}
-        />
-      )}
+      <VideoPlayer
+        url={review.youtube}
+        videoName={`${cabinName || 'Cabin'} tour`}
+        videoDescription={review.seoExcerpt}
+      />
     </div>
   )
 
@@ -344,24 +338,6 @@ export function CabinSection({ review, photos }: Props) {
       {!isShort && video}
       <SectionVideos review={review} section="cabin" />
     </CruiseSection>
-  )
-}
-
-/** YouTube Shorts are tall, so they get a 9:16 player instead of 16:9 */
-function ShortPlayer({ url, title }: { url: string; title: string }) {
-  const id = url.match(/shorts\/([a-zA-Z0-9_-]{11})/)?.[1]
-  if (!id) return null
-  return (
-    <div className="mx-auto aspect-[9/16] w-full max-w-[270px] overflow-hidden rounded-2xl bg-muted">
-      <iframe
-        src={`https://www.youtube-nocookie.com/embed/${id}`}
-        title={title}
-        loading="lazy"
-        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-        allowFullScreen
-        className="h-full w-full"
-      />
-    </div>
   )
 }
 
