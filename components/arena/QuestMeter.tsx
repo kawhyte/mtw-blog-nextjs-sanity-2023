@@ -4,13 +4,18 @@
  * end is close (3 or fewer left) the empty slots breathe twice, so the eye
  * lands on what's still to go. Plays once; reduced motion shows it still.
  *
- * Colour comes from the text colour around it (currentColor), so a palette
- * change to the hero or the page recolours the bar with no edits here.
+ * The segments fade from the text colour around the bar (currentColor) to the
+ * palette's primary, which the very last arena gets in full. So a palette
+ * change recolours the bar with no edits here.
  */
 
 // Past this many arenas the segments get too thin to read, so it's one bar
 const MAX_SEGMENTS = 60
 const CLOSE = 3
+
+/** Colour of segment i: 0% primary on the first, 100% on the last */
+const segmentColor = (i: number, total: number) =>
+  `color-mix(in oklab, hsl(var(--primary)) ${Math.round((i / Math.max(total - 1, 1)) * 100)}%, currentColor)`
 
 export default function QuestMeter({
   visited,
@@ -57,7 +62,12 @@ export default function QuestMeter({
           <span
             key={i}
             className={`quest-seg min-w-0 flex-1 rounded-[2px] bg-current ${ends}`}
-            style={{ '--i': i } as React.CSSProperties}
+            style={
+              {
+                '--i': i,
+                backgroundColor: segmentColor(i, total),
+              } as React.CSSProperties
+            }
           />
         ) : (
           <span
