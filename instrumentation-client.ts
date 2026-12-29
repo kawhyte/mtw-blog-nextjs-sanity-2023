@@ -1,3 +1,4 @@
+import { isOwnBrowser } from 'lib/ownVisits'
 import { posthogHost, posthogKey } from 'lib/posthog'
 import { reportError, startSendingErrors } from 'lib/trackErrors'
 
@@ -32,6 +33,11 @@ async function start() {
     // Errors are caught by the listeners below, which also see the ones thrown
     // before PostHog has loaded
     capture_exceptions: false,
+    // Our own visits aren't counted, but errors we run into still are
+    ...(isOwnBrowser() && {
+      capture_pageview: false,
+      capture_pageleave: false,
+    }),
   })
   startSendingErrors((error) => posthog.captureException(error))
 }

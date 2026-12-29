@@ -262,7 +262,8 @@ function Report({ data }: { data: Traffic }) {
       </Panel>
       <Text size={1} muted>
         No cookies are used, so someone who comes back on another day counts as
-        a new visitor.
+        a new visitor. Your own visits aren&apos;t counted in any browser where
+        you&apos;ve opened this Studio.
       </Text>
     </Stack>
   )
