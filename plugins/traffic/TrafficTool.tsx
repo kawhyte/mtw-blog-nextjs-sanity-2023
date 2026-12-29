@@ -349,8 +349,7 @@ export function TrafficTool({ tool }: { tool: Tool<TrafficToolOptions> }) {
                 <Text weight="medium">{problem.error}</Text>
                 {problem.needsSetup && (
                   <Text size={1}>
-                    It needs the PostHog project key and project ID, and the
-                    POSTHOG_PERSONAL_API_KEY setting in Vercel.
+                    Add POSTHOG_PERSONAL_API_KEY in Vercel, then redeploy.
                   </Text>
                 )}
               </Stack>
