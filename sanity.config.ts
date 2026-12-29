@@ -12,6 +12,7 @@ import { productionUrl } from 'plugins/productionUrl'
 import { ScheduledBadge } from 'plugins/scheduledBadge'
 import { settingsPlugin, settingsStructure } from 'plugins/settings'
 import { StudioLogo } from 'plugins/StudioLogo'
+import { trafficTool } from 'plugins/traffic'
 import { defineConfig } from 'sanity'
 import { deskTool } from 'sanity/desk'
 import { unsplashImageAsset } from 'sanity-plugin-asset-source-unsplash'
@@ -119,6 +120,8 @@ export default defineConfig({
     // Enhanced Media Management - Browse, manage and refine your Sanity assets
     // Provides both a standalone media browser and enhanced asset selection
     media(),
+    // The "Traffic" tab: visitors, top pages and errors from PostHog
+    trafficTool({ apiVersion, previewSecretId }),
     // Vision lets you query your content with GROQ in the studio
     // https://www.sanity.io/docs/the-vision-plugin
     visionTool({ defaultApiVersion: apiVersion }),

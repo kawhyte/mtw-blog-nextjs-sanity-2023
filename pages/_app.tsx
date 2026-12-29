@@ -8,6 +8,7 @@ import { AppProps } from 'next/app'
 import Head from 'next/head'
 import Script from 'next/script'
 
+import ErrorReporter from '../components/ErrorReporter'
 import NProgressBar from '../components/NProgressBar'
 
 const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID
@@ -43,7 +44,9 @@ export default function App({ Component, pageProps }: AppProps) {
       <NProgressBar />
       <SpeedInsights />
       <main>
-        <Component {...pageProps} />
+        <ErrorReporter>
+          <Component {...pageProps} />
+        </ErrorReporter>
       </main>
     </>
   )
