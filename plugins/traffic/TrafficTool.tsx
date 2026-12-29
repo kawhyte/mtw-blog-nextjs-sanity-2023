@@ -279,31 +279,37 @@ export function TrafficTool({ tool }: { tool: Tool<TrafficToolOptions> }) {
   const [loading, setLoading] = useState(true)
   const latest = useRef(0)
 
-  const load = useCallback(async () => {
-    // Switching between 7 and 30 days quickly: only the last answer counts
-    const request = ++latest.current
-    setLoading(true)
-    let next: Traffic | null = null
-    let failed: TrafficError | null = null
-    try {
-      const secret = await getSecret(client, previewSecretId, true)
-      const res = await fetch(`/api/traffic?days=${length}`, {
-        headers: { 'x-studio-secret': secret ?? '' },
-      })
-      const body = await res.json()
-      if (res.ok) next = body
-      else failed = body
-    } catch {
-      failed = { error: 'Could not load the numbers. Try again in a minute.' }
-    }
-    if (request !== latest.current) return
-    setData(next)
-    setProblem(failed)
-    setLoading(false)
-  }, [client, previewSecretId, length])
+  const load = useCallback(
+    async (fresh: boolean) => {
+      // Switching between 7 and 30 days quickly: only the last answer counts
+      const request = ++latest.current
+      setLoading(true)
+      let next: Traffic | null = null
+      let failed: TrafficError | null = null
+      try {
+        const secret = await getSecret(client, previewSecretId, true)
+        const res = await fetch(
+          `/api/traffic?days=${length}${fresh ? '&fresh=1' : ''}`,
+          {
+            headers: { 'x-studio-secret': secret ?? '' },
+          },
+        )
+        const body = await res.json()
+        if (res.ok) next = body
+        else failed = body
+      } catch {
+        failed = { error: 'Could not load the numbers. Try again in a minute.' }
+      }
+      if (request !== latest.current) return
+      setData(next)
+      setProblem(failed)
+      setLoading(false)
+    },
+    [client, previewSecretId, length],
+  )
 
   useEffect(() => {
-    load()
+    load(false)
   }, [load])
 
   return (
@@ -330,7 +336,7 @@ export function TrafficTool({ tool }: { tool: Tool<TrafficToolOptions> }) {
               icon={RefreshIcon}
               aria-label="Refresh"
               disabled={loading}
-              onClick={load}
+              onClick={() => load(true)}
             />
             {data && (
               <Button
