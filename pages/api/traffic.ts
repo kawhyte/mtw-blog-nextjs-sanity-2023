@@ -26,7 +26,7 @@ export type Traffic = {
 
 export type TrafficError = { error: string; needsSetup?: boolean }
 
-async function query(hogql: string): Promise<any[][]> {
+async function query(hogql: string, fresh: boolean): Promise<any[][]> {
   const res = await fetch(
     `${posthogAppHost}/api/projects/${posthogProjectId}/query/`,
     {
@@ -35,7 +35,11 @@ async function query(hogql: string): Promise<any[][]> {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${process.env.POSTHOG_PERSONAL_API_KEY}`,
       },
-      body: JSON.stringify({ query: { kind: 'HogQLQuery', query: hogql } }),
+      body: JSON.stringify({
+        query: { kind: 'HogQLQuery', query: hogql },
+        // PostHog reuses recent answers unless told not to
+        refresh: fresh ? 'force_blocking' : 'blocking',
+      }),
       signal: AbortSignal.timeout(45000),
     },
   )
@@ -90,6 +94,7 @@ export default async function handler(
 ) {
   res.setHeader('Cache-Control', 'private, no-store')
   const length = req.query.days === '7' ? 7 : 30
+  const fresh = req.query.fresh === '1'
 
   try {
     if (!(await isFromStudio(req))) {
@@ -112,18 +117,23 @@ export default async function handler(
       await Promise.all([
         query(
           `select toString(toDate(timestamp)) as day, count(), count(distinct person_id) from events where event = '$pageview' and ${since(length * 2)} group by day order by day limit 100`,
+          fresh,
         ),
         query(
           `select properties.$pathname as path, count() as views, count(distinct person_id) from events where ${views} group by path order by views desc limit 10`,
+          fresh,
         ),
         query(
           `select properties.$referring_domain as source, count(distinct person_id) as visitors from events where ${views} and coalesce(properties.$referring_domain, '') not like '%meetthewhytes.com' group by source order by visitors desc limit 10`,
+          fresh,
         ),
         query(
           `select properties.$exception_issue_id as issue, any(properties.$exception_types), any(properties.$exception_values), any(properties.$pathname), count() as times, toString(max(timestamp)) from events where event = '$exception' and ${since(length)} group by issue order by max(timestamp) desc limit 10`,
+          fresh,
         ),
         query(
           `select count() from events where event = '$exception' and ${since(length)}`,
+          fresh,
         ),
       ])
 
