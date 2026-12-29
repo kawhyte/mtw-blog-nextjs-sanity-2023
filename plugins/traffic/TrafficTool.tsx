@@ -69,7 +69,8 @@ function Panel(props: { title: string; children: ReactNode }) {
   return (
     <Card padding={4} radius={3} border>
       <Stack space={4}>
-        <Heading as="h2" size={1}>
+        {/* Not an h2 tag: the site's own h2 color is unreadable in dark mode */}
+        <Heading role="heading" aria-level={2} size={1}>
           {props.title}
         </Heading>
         {props.children}
@@ -311,7 +312,7 @@ export function TrafficTool({ tool }: { tool: Tool<TrafficToolOptions> }) {
         <Stack space={4}>
           <Flex align="center" gap={2} wrap="wrap">
             <Box style={{ marginRight: 'auto' }}>
-              <Heading as="h1" size={2}>
+              <Heading role="heading" aria-level={1} size={2}>
                 Traffic
               </Heading>
             </Box>
